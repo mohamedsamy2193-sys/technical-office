@@ -384,6 +384,60 @@ tr.row-warn td{background:#fff8ea}
   }
 }
 
+/* ---------- تبويبة واحدة فوق + خطوات جوّه ---------- */
+.dept-bar{
+  display:flex; gap:4px; padding:0 14px; background:#0b2f52;
+  border-top:1px solid rgba(255,255,255,.12);
+}
+.dept-bar .dept-tab{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:12px 20px 10px; color:#fff; text-decoration:none; font-weight:700; font-size:15px;
+  border-bottom:3px solid #b9761c; background:rgba(255,255,255,.06);
+  border-radius:10px 10px 0 0;
+}
+.steps{
+  position:sticky; top:0; z-index:22; display:flex; gap:8px; align-items:center;
+  background:#eef3f8; border-bottom:1px solid #dbe4ee; padding:10px 14px;
+  overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none;
+  box-shadow:0 2px 8px rgba(16,24,40,.05);
+}
+.steps::-webkit-scrollbar{display:none}
+.steps button{
+  appearance:none; border:1px solid #cfdae6; background:#fff; color:#0b2f52;
+  border-radius:999px; padding:7px 12px; font:inherit; font-size:13px; font-weight:600;
+  display:inline-flex; align-items:center; gap:7px; white-space:nowrap; cursor:pointer;
+  min-height:38px;
+}
+.steps button b{
+  display:inline-flex; width:20px; height:20px; border-radius:50%; background:#dbe4ee;
+  color:#0b2f52; font-size:11.5px; align-items:center; justify-content:center; font-weight:700;
+}
+.steps button.active{ background:#0b2f52; color:#fff; border-color:#0b2f52; }
+.steps button.active b{ background:#b9761c; color:#fff; }
+.steps button:hover{ border-color:#155a94; }
+
+.stepnav{
+  position:sticky; bottom:0; z-index:30; display:flex; align-items:center; justify-content:space-between;
+  gap:10px; background:#fff; border:1px solid #dbe4ee; border-radius:14px;
+  padding:10px 12px; margin:16px 0 4px; box-shadow:0 -8px 22px rgba(16,24,40,.08);
+}
+.stepnav .btn{ min-height:42px; }
+.stepnav .step-pos{ font-size:12.5px; color:#5a6b7c; font-weight:600; text-align:center; flex:1 1 auto; }
+@media (max-width:640px){
+  .steps{ padding:8px 10px; gap:6px; }
+  .steps button{ padding:6px 10px; font-size:12.5px; min-height:36px; }
+  .steps{ justify-content:space-between; }
+  .steps button span{ display:none; }
+  .steps button{ padding:6px 0; width:38px; justify-content:center; }
+  .steps button b{ background:#dbe4ee; }
+  main{ padding-bottom:104px; }
+  .stepnav{ gap:6px; padding:8px; border-radius:12px; }
+  .stepnav .btn{ padding:10px 12px; font-size:13.5px; }
+  .stepnav .step-pos{ font-size:11.5px; }
+  .dept-bar .dept-tab{ padding:10px 16px 8px; font-size:14px; }
+}
+#panel-docs .fld select, #panel-docs .fld input { width: 100%; }
+
 </style>
 </head>
 <body>
@@ -426,14 +480,8 @@ tr.row-warn td{background:#fff8ea}
       <button class="btn small ghost" id="btnBackup">نسخة احتياطية</button>
     </div>
   </div>
-  <nav class="tabs" id="tabs">
-    <button data-tab="project" class="active">المشروع</button>
-    <button data-tab="boq">المقايسة</button>
-    <button data-tab="board">لوح التندر</button>
-    <button data-tab="takeoff">حصر الكميات</button>
-    <button data-tab="pricing">تحليل الأسعار</button>
-    <button data-tab="library">مكتبة الأسعار</button>
-    <button data-tab="help">الدليل</button>
+  <nav class="dept-bar" id="deptbar">
+    <a class="dept-tab active" href="#project" data-dept="tender">التندر</a>
   </nav>
 </header>
 
@@ -447,8 +495,8 @@ tr.row-warn td{background:#fff8ea}
   <section class="tab-panel active" id="panel-project">
     <div class="notice">
       <strong>المشروع هو اللي بيجمع كل حاجة.</strong>
-      بترفع مستندات التندر (المقايسة، العقد، كراسة الشروط)، والأداة بتقرا منها البنود.
-      حصر الكميات والتسعير ولوح التندر كلهم بيشتغلوا على بنود المشروع ده بالظبط — البند اللي مش في مستنداته مش هيظهر.
+      بترفع مستندات التندر (المقايسة، العقد، الشروط، ولوح التندر نفسه)، والأداة بتقرا منها البنود وحالتها.
+      حصر الكميات والتسعير شغالين على بنود المشروع ده بالظبط — البند اللي مش في مستنداته مش هيظهر.
     </div>
 
     <div class="card no-print">
@@ -467,28 +515,6 @@ tr.row-warn td{background:#fff8ea}
           <label class="fld"><span>تاريخ فتح المظاريف</span><input id="pj-opening" type="date"></label>
           <label class="fld"><span>القيمة التقديرية (ج.م)</span><input id="pj-value" type="number" min="0" step="0.01" inputmode="decimal" placeholder="الرقم اللي في كراسة الشروط"></label>
           <label class="fld"><span>صلاحية العطاء (يوم)</span><input id="pj-biddays" type="number" min="45" max="90" step="1" inputmode="numeric" placeholder="45 – 90"></label>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-head"><h2>مستندات التندر</h2><span class="kv" id="pj-docs-count"></span></div>
-      <div class="card-body">
-        <div class="bar no-print">
-          <label class="fld" style="flex:0 0 auto"><span>ارفع مستند</span>
-            <span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-              <label class="btn ghost" style="display:inline-flex;align-items:center">اختار ملف
-                <input id="pj-file" type="file" accept=".xlsx,.csv,.txt,.docx,.pdf" multiple style="display:none"></label>
-              <span class="kv" id="pj-file-name"></span>
-            </span></label>
-          <span class="kv" style="flex:1 1 240px">xlsx / csv / docx بتتقرا بنودها آليًا. PDF بيتسجل في المستندات وبتلصق بنوده بنفسك.</span>
-        </div>
-        <div class="kv" id="pj-msg" style="margin-top:6px"></div>
-        <div class="table-wrap" style="margin-top:8px">
-          <table class="min stack">
-            <thead><tr><th>المستند</th><th>النوع</th><th>الحجم</th><th>اتضاف</th><th>البنود</th><th class="no-print"></th></tr></thead>
-            <tbody id="pj-docs"></tbody>
-          </table>
         </div>
       </div>
     </div>
@@ -515,6 +541,47 @@ tr.row-warn td{background:#fff8ea}
       <div class="card-body" id="pj-refs"></div>
     </details>
   </section>
+
+  <!-- ==================== مستندات التندر ==================== -->
+  <section class="tab-panel" id="panel-docs">
+    <div class="notice">
+      <strong>ارفع مستندات التندر اللي جاية من الجهة.</strong>
+      المقايسة (xlsx أو csv أو Word) بتتقرا بنودها آليًا وبتنزل في الخطوة اللي بعدها عشان تراجعها.
+      أي مستند تاني (PDF، صورة، عقد) بيتسجل هنا، وبنوده بتلصقها بنفسك.
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>مستندات التندر</h2><span class="kv" id="pj-docs-count"></span></div>
+      <div class="card-body">
+        <div class="bar no-print">
+          <label class="fld" style="flex:0 0 210px"><span>نوع المستند</span>
+            <select id="pj-role">
+              <option value="boq">مقايسة (بنود بكميات)</option>
+              <option value="board">لوح تندر (حالات ومواعيد)</option>
+              <option value="contract">عقد</option>
+              <option value="specs">شروط ومواصفات</option>
+              <option value="other">مستند تاني</option>
+            </select></label>
+          <label class="fld" style="flex:0 0 auto"><span>ارفع مستند</span>
+            <span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <label class="btn ghost" style="display:inline-flex;align-items:center">اختار ملف
+                <input id="pj-file" type="file" accept=".xlsx,.csv,.txt,.docx,.pdf" multiple style="display:none"></label>
+              <span class="kv" id="pj-file-name"></span>
+            </span></label>
+          <span class="kv" style="flex:1 1 240px">اختار نوع المستند الأول. المقايسة ولوح التندر بيتقروا آليًا (xlsx / csv / docx)، والـ PDF بيتسجل وتلصق بنوده أو تحدد حالته بإيدك.</span>
+        </div>
+        <div class="kv" id="pj-msg" style="margin-top:6px"></div>
+        <div class="table-wrap" style="margin-top:8px">
+          <table class="min stack">
+            <thead><tr><th>المستند</th><th>النوع</th><th>الحجم</th><th>اتضاف</th><th>البنود</th><th class="no-print"></th></tr></thead>
+            <tbody id="pj-docs"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
 
   <!-- ==================== حصر الكميات ==================== -->
   <section class="tab-panel" id="panel-takeoff">
@@ -1006,20 +1073,13 @@ tr.row-warn td{background:#fff8ea}
   </section>
 
   <!-- ==================== لوح التندر ==================== -->
+  <!-- لوح التندر: مستند بيتقرا، وحالته بتظهر مع بنود المشروع -->
   <section class="tab-panel" id="panel-board">
-    <div class="notice warn">
-      <strong>اللوح بيشتغل على بنود المقايسة.</strong>
-      كل سطر مربوط ببند من تبويب المقايسة، ولو الكمية اتغيرت هناك اللوح بيقولك إن فيه فرق.
-      الحالة والمواعيد بتحفظ تلقائي على الجهاز.
-    </div>
-
-    <div class="card">
+    <div class="card" id="bd-card">
       <div class="card-head">
-        <h2>لوح التندر</h2>
+        <h2>حالة البنود ومواعيدها</h2>
         <div class="row-actions">
-          <button class="btn ghost small" id="bd-sync">أضف بنود المقايسة</button>
           <button class="btn ghost small" id="bd-csv">تصدير CSV</button>
-          <button class="btn ghost small danger" id="bd-clear">مسح اللوح</button>
         </div>
       </div>
       <div class="card-body"><div class="bar" id="bd-sum"></div></div>
@@ -1367,8 +1427,9 @@ var TAB_TITLES = {
   pricing: 'تحليل الأسعار',
   library: 'مكتبة الأسعار',
   help: 'طريقة الحساب',
-  project: 'المشروع',
-  boq: 'المقايسة',
+  project: 'بيانات المشروع',
+  docs: 'مستندات التندر',
+  boq: 'مراجعة بنود المقايسة',
   board: 'لوح التندر'
 };
 
@@ -2449,6 +2510,7 @@ function renderAll() {
 function init() {
   load();
   projAfterLoad();
+  initSteps();
   initTabs();
   initHashTab();
   initPrint();
@@ -2998,13 +3060,24 @@ function bdStatusLabel(id) {
   return s ? s.label : id;
 }
 
+function bdEnsure() {
+  var items = boqItems(), rows = bdRows(), have = {};
+  rows.forEach(function (r) { have[r.itemId] = 1; });
+  items.forEach(function (it) {
+    if (!have[it.id]) rows.push({ id: uid('bd'), itemId: it.id, status: 'new', due: '', note: '', qtyAtAdd: it.qty });
+  });
+  return rows;
+}
+
 function renderBoard() {
   var body = $('bd-body');
   if (!body) return;
-  var rows = bdRows();
+  var rows = bdEnsure().filter(function (r) {
+    return boqItems().some(function (x) { return x.id === r.itemId; });
+  });
   if (!rows.length) {
     body.innerHTML = '<tr><td colspan="7" class="c" style="padding:18px;color:#6b7a89">' +
-      'اللوح فاضي. اضغط «أضف بنود المقايسة» عشان السطور تطلع من المقايسة.</td></tr>';
+      'مفيش بنود في المشروع لسه. أول ما البنود تدخل، حالتها ومواعيدها بتظهر هنا لوحدها.</td></tr>';
   } else {
     body.innerHTML = rows.map(function (r) {
       var it = boqItem(r.itemId);
@@ -3055,6 +3128,133 @@ function bdSync() {
   });
   renderBoard();
   toast(added ? arN(added, AR.item) + ' ' + arV(added, 'اتضاف', 'اتضافوا', 'اتضافوا') + ' للوح' : 'كل البنود موجودة على اللوح');
+}
+
+/* ---------- مستند لوح التندر: بنطابق صفوفه مع بنود المشروع ---------- */
+var BD_COLS = [
+  { k: 'code',   keys: ['كود', 'الكود', 'رقم البند', 'code'] },
+  { k: 'desc',   keys: ['وصف', 'البند', 'البيان', 'الوصف', 'description', 'item description'] },
+  { k: 'status', keys: ['حالة', 'الحالة', 'الموقف', 'الوضع', 'status'] },
+  { k: 'due',    keys: ['استحقاق', 'الاستحقاق', 'موعد', 'الموعد', 'تاريخ', 'deadline', 'due', 'date'] },
+  { k: 'note',   keys: ['ملاحظة', 'ملاحظات', 'ملحوظة', 'note', 'notes', 'remark'] }
+];
+
+var BD_WORDS = [
+  { k: 'won',     w: ['فايز', 'فوز', 'won', 'awarded', 'اترسى'] },
+  { k: 'lost',    w: ['خسر', 'مرفوض', 'lost', 'rejected', 'استبعد'] },
+  { k: 'sent',    w: ['اتقدم', 'مقدم', 'تم التقديم', 'sent', 'submitted'] },
+  { k: 'ready',   w: ['جاهز', 'ready', 'مكتمل'] },
+  { k: 'pricing', w: ['تسعير', 'قيد التسعير', 'تحت التسعير', 'pricing', 'in progress', 'جاري'] },
+  { k: 'new',     w: ['جديد', 'لسه', 'new', 'لم يبدأ', 'not started'] }
+];
+
+function bdStatusFrom(text) {
+  var t = String(text || '').toLowerCase();
+  if (!t) return null;
+  for (var i = 0; i < BD_WORDS.length; i++) {
+    for (var j = 0; j < BD_WORDS[i].w.length; j++) {
+      if (t.indexOf(String(BD_WORDS[i].w[j]).toLowerCase()) > -1) return BD_WORDS[i].k;
+    }
+  }
+  return null;
+}
+
+function bdDate(v) {
+  var s = arDigits(String(v == null ? '' : v)).trim();
+  if (!s) return '';
+  var m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(s);
+  if (m) return m[1] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[3]).slice(-2);
+  m = /^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2,4})$/.exec(s);
+  if (m) {
+    var y = m[3].length === 2 ? ('20' + m[3]) : m[3];
+    return y + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[1]).slice(-2);
+  }
+  var n = toNum(s);
+  if (n && n > 20000 && n < 90000) {
+    var d = new Date(Math.round((n - 25569) * 86400000));
+    if (!isNaN(d)) {
+      var p = function (x) { return ('0' + x).slice(-2); };
+      return d.getUTCFullYear() + '-' + p(d.getUTCMonth() + 1) + '-' + p(d.getUTCDate());
+    }
+  }
+  return '';
+}
+
+function normTxt(x) {
+  return arDigits(String(x == null ? '' : x)).toLowerCase()
+    .replace(/[\u064B-\u0652\u0640]/g, '')
+    .replace(/[\s\-\.,،:;\/\\()\[\]]+/g, ' ')
+    .trim();
+}
+
+function findCol(row, keys) {
+  if (!row) return -1;
+  for (var i = 0; i < row.length; i++) {
+    var cell = normTxt(row[i]);
+    if (!cell) continue;
+    for (var j = 0; j < keys.length; j++) {
+      var k = normTxt(keys[j]);
+      if (k && cell.indexOf(k) > -1) return i;
+    }
+  }
+  return -1;
+}
+
+function analyseBoard(rows) {
+  var width = 0;
+  rows.forEach(function (r) { if (r && r.length > width) width = r.length; });
+  if (!width) return { error: true };
+  var best = -1, bestMap = null, bestScore = 0;
+  for (var r = 0; r < Math.min(rows.length, 12); r++) {
+    var map = {}, score = 0;
+    BD_COLS.forEach(function (c) {
+      var hit = findCol(rows[r], c.keys);
+      if (hit > -1) { map[c.k] = hit; score++; }
+    });
+    if (score > bestScore) { bestScore = score; best = r; bestMap = map; }
+  }
+  if (bestScore < 2) return { error: true };
+  var items = boqItems(), applied = 0, matched = 0, lines = 0;
+  for (var i = best + 1; i < rows.length; i++) {
+    var row = rows[i] || [];
+    var code = bestMap.code != null ? String(row[bestMap.code] || '').trim() : '';
+    var desc = bestMap.desc != null ? String(row[bestMap.desc] || '').trim() : '';
+    if (!code && !desc) continue;
+    lines++;
+    var it = null;
+    if (code) {
+      it = items.filter(function (x) { return normTxt(x.code) === normTxt(code); })[0] || null;
+    }
+    if (!it && desc) {
+      var nd = normTxt(desc);
+      it = items.filter(function (x) { return nd && normTxt(x.desc) === nd; })[0] || null;
+      if (!it) {
+        it = items.filter(function (x) {
+          var xd = normTxt(x.desc);
+          return nd && xd && (xd.indexOf(nd) > -1 || nd.indexOf(xd) > -1) && Math.min(xd.length, nd.length) > 8;
+        })[0] || null;
+      }
+    }
+    if (!it) continue;
+    matched++;
+    var row2 = bdEnsure().filter(function (x) { return x.itemId === it.id; })[0];
+    if (!row2) continue;
+    var touched = false;
+    if (bestMap.status != null) {
+      var st = bdStatusFrom(row[bestMap.status]);
+      if (st) { row2.status = st; touched = true; }
+    }
+    if (bestMap.due != null) {
+      var dd = bdDate(row[bestMap.due]);
+      if (dd) { row2.due = dd; touched = true; }
+    }
+    if (bestMap.note != null) {
+      var nt = String(row[bestMap.note] == null ? '' : row[bestMap.note]).trim();
+      if (nt) { row2.note = nt; touched = true; }
+    }
+    if (touched) applied++;
+  }
+  return { lines: lines, matched: matched, applied: applied, headerRow: best };
 }
 
 /* ---------- أحداث ---------- */
@@ -3156,13 +3356,7 @@ function initBoq() {
 
 function initBoard() {
   if (!$('bd-body')) return;
-  $('bd-sync').addEventListener('click', bdSync);
-  $('bd-clear').addEventListener('click', function () {
-    if (!bdRows().length) return;
-    if (!confirm('مسح اللوح كله؟')) return;
-    bdRows().length = 0;
-    renderBoard();
-  });
+  if ($('bd-sync')) $('bd-sync').addEventListener('click', bdSync);
   $('bd-csv').addEventListener('click', function () {
     var rows = [['البند', 'الوحدة', 'الكمية', 'الحالة', 'الاستحقاق', 'ملاحظة']];
     bdRows().forEach(function (r) {
@@ -3201,6 +3395,121 @@ function initBoard() {
     }, 220);
   });
   renderBoard();
+}
+
+/* ==================================================================
+   خطوات التندر: تبويبة واحدة فوق، وجوّه الشغل خطوات بالترتيب.
+   ================================================================== */
+var STEPS = [
+  { id: 'project', n: 'المشروع',      h: 'بيانات المشروع',        next: 'ارفع مستندات التندر' },
+  { id: 'docs',    n: 'المستندات',    h: 'مستندات التندر',        next: 'راجع بنود المقايسة' },
+  { id: 'boq',     n: 'البنود',       h: 'مراجعة بنود المقايسة',  next: 'ابدأ حصر الكميات' },
+  { id: 'takeoff', n: 'حصر الكميات',  h: 'حصر الكميات وحالة البنود', next: 'سعّر البنود' },
+  { id: 'pricing', n: 'التسعير',      h: 'تحليل الأسعار',         next: 'راجع مكتبة الأسعار' },
+  { id: 'library', n: 'المكتبة',      h: 'مكتبة الأسعار',         next: 'اقرا الدليل' },
+  { id: 'help',    n: 'الدليل',       h: 'الدليل',                next: '' }
+];
+
+function stepIndex(id) {
+  for (var i = 0; i < STEPS.length; i++) if (STEPS[i].id === id) return i;
+  return 0;
+}
+
+function stepNow() {
+  var p = document.querySelector('.tab-panel.active');
+  return p ? p.id.replace('panel-', '') : STEPS[0].id;
+}
+
+function goStep(id) {
+  if (id === 'board') id = 'takeoff';
+  var b = document.querySelector('#tabs button[data-tab="' + id + '"]');
+  if (!b) return;
+  b.click();
+  try { if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id); } catch (e) {}
+}
+
+function syncStep() {
+  var id = stepNow(), i = stepIndex(id);
+  all('#tabs button').forEach(function (b) {
+    b.classList.toggle('active', b.getAttribute('data-tab') === id);
+  });
+  var pos = 'الخطوة ' + (i + 1) + ' من ' + STEPS.length + ' · ' + STEPS[i].h;
+  all('.step-pos').forEach(function (el) { el.textContent = pos; });
+  all('.stepnav').forEach(function (nav) {
+    var sid = nav.getAttribute('data-step');
+    var back = nav.querySelector('[data-go="prev"]');
+    var fwd = nav.querySelector('[data-go="next"]');
+    if (back) back.disabled = (sid === STEPS[0].id);
+    if (fwd) {
+      var nx = STEPS[stepIndex(sid) + 1];
+      fwd.style.display = nx ? '' : 'none';
+      if (nx) fwd.textContent = nx.n + ' ←';
+    }
+  });
+  var cur = document.querySelector('#tabs button[data-tab="' + id + '"]');
+  if (cur && cur.scrollIntoView) {
+    try { cur.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {}
+  }
+}
+
+function initSteps() {
+  var main = document.querySelector('main');
+  if (!main) return;
+  var nav = document.createElement('nav');
+  nav.className = 'tabs steps';
+  nav.id = 'tabs';
+  nav.setAttribute('aria-label', 'خطوات التندر');
+  nav.innerHTML = STEPS.map(function (s, i) {
+    return '<button data-tab="' + s.id + '"' + (i === 0 ? ' class="active"' : '') + '>' +
+      '<b>' + (i + 1) + '</b><span>' + s.n + '</span></button>';
+  }).join('');
+  main.insertBefore(nav, main.firstChild);
+
+  /* لوح التندر مش شاشة لوحده: حالته بتظهر مع بنود الحصر */
+  var bdc = document.getElementById('bd-card');
+  var host = document.getElementById('panel-takeoff');
+  var anchor = document.getElementById('boq-card');
+  if (bdc && host) {
+    if (anchor && anchor.parentNode === host) host.insertBefore(bdc, anchor.nextSibling);
+    else host.appendChild(bdc);
+    var old = document.getElementById('panel-board');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+  }
+
+  STEPS.forEach(function (s, i) {
+    var panel = document.getElementById('panel-' + s.id);
+    if (!panel) return;
+    var d = document.createElement('div');
+    d.className = 'stepnav no-print';
+    d.setAttribute('data-step', s.id);
+    d.innerHTML =
+      '<button class="btn ghost" data-go="prev">→ رجوع</button>' +
+      '<span class="step-pos">الخطوة ' + (i + 1) + ' من ' + STEPS.length + '</span>' +
+      '<button class="btn" data-go="next">' + (STEPS[i + 1] ? STEPS[i + 1].n + ' ←' : '') + '</button>';
+    panel.appendChild(d);
+  });
+
+  main.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-go]');
+    if (!b) return;
+    var nav2 = b.closest('.stepnav');
+    if (!nav2) return;
+    var i = stepIndex(nav2.getAttribute('data-step'));
+    var to = b.getAttribute('data-go') === 'next' ? i + 1 : i - 1;
+    if (to < 0 || to >= STEPS.length) return;
+    goStep(STEPS[to].id);
+  });
+
+  nav.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-tab]');
+    if (!b) return;
+    var id = b.getAttribute('data-tab');
+    setTimeout(syncStep, 0);
+    try { if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id); } catch (err) {}
+  });
+
+  window.addEventListener('hashchange', function () { setTimeout(syncStep, 0); });
+  setTimeout(syncStep, 0);
 }
 
 /* ==================================================================
@@ -3310,6 +3619,7 @@ function docKind(name) {
 }
 
 var DOC_LABEL = { xlsx: 'Excel', csv: 'CSV', docx: 'Word', pdf: 'PDF', other: 'ملف' };
+var DOC_ROLE = { boq: 'مقايسة', board: 'لوح تندر', contract: 'عقد', specs: 'شروط ومواصفات', other: 'مستند تاني' };
 
 function projSay(msg, bad) {
   var el = $('pj-msg');
@@ -3321,6 +3631,7 @@ function projSay(msg, bad) {
 function projAddFiles(files) {
   var list = Array.prototype.slice.call(files || []);
   if (!list.length) return;
+  var role = ($('pj-role') && $('pj-role').value) || 'boq';
   var parseable = list.filter(function (f) { return docKind(f.name) !== 'pdf' && docKind(f.name) !== 'other'; });
   var names = list.map(function (f) { return f.name; }).join(' · ');
   var lbl = $('pj-file-name');
@@ -3329,15 +3640,16 @@ function projAddFiles(files) {
   list.forEach(function (f) {
     docs.push({
       id: uid('dc'), name: f.name, size: f.size || 0, kind: docKind(f.name),
-      at: new Date().toISOString(), status: 'pending', items: 0
+      at: new Date().toISOString(), status: 'pending', items: 0, role: role
     });
   });
   renderProject();
   if (!parseable.length) {
-    projSay('اتسجل ' + arN(list.length, AR.doc) + '. مفيش فيهم ملف بيتقرا آليًا — الصق بنود ' + (list[0].kind === 'pdf' ? 'الـ PDF ' : 'المستند ') + 'في تبويب المقايسة.', false);
+    projSay('اتسجل ' + arN(list.length, AR.doc) + '. مفيش فيهم ملف بيتقرا آليًا — الصق بنود ' + (list[0].kind === 'pdf' ? 'الـ PDF ' : 'المستند ') + 'في خطوة البنود.', false);
     renderProject();
     return;
   }
+  if (role === 'board') { projAddBoard(parseable); return; }
   var i = 0, total = 0;
   (function next() {
     if (i >= parseable.length) {
@@ -3352,6 +3664,49 @@ function projAddFiles(files) {
       total += n || 0;
       next();
     } });
+  })();
+}
+
+/* مستند لوح التندر: بيتقرا ويطابق مع بنود المشروع، ومش بيخترع حالة */
+function projAddBoard(files) {
+  var i = 0, tot = { lines: 0, matched: 0, applied: 0 };
+  (function next() {
+    if (i >= files.length) {
+      renderBoard(); renderProject(); renderBoq();
+      if (!tot.lines) projSay('الملف مفتحش كجدول لوح. لو اللوح صورة أو PDF، سجّل حالة كل بند بإيدك في «حالة البنود ومواعيدها» جوه خطوة الحصر.', true);
+      else projSay('لوح التندر: ' + arN(tot.lines, AR.line) + ' اتقرأوا، و' + arN(tot.matched, AR.item) +
+        ' اتطابقوا مع بنود المشروع' + (tot.applied ? '، و' + arN(tot.applied, AR.item) + ' اتحدثت حالتهم أو موعدهم' : ' — مفيش أعمدة حالة أو موعد واضحة فيه') + '.', false);
+      return;
+    }
+    var f = files[i++];
+    var fr = new FileReader();
+    fr.onload = function () {
+      var buf = fr.result;
+      var head = new Uint8Array(buf, 0, Math.min(4, buf.byteLength));
+      var isZip = head[0] === 0x50 && head[1] === 0x4B;
+      var done = function (rows) {
+        var res = analyseBoard(rows);
+        if (!res.error) { tot.lines += res.lines; tot.matched += res.matched; tot.applied += res.applied; }
+        var d = P().docs.filter(function (x) { return x.name === f.name && x.status === 'pending'; })[0];
+        if (d) { d.status = res.error ? 'error' : 'read'; d.items = res.error ? 0 : res.lines; }
+        next();
+      };
+      try {
+        if (isZip) {
+          var isDocx = /\.[dD][oO][cC][xX]$/.test(f.name);
+          (isDocx ? readDocx(buf) : readXlsx(buf)).then(done).catch(function () {
+            var d = P().docs.filter(function (x) { return x.name === f.name && x.status === 'pending'; })[0];
+            if (d) d.status = 'error';
+            next();
+          });
+        } else done(parseDelimited(decodeText(buf)));
+      } catch (e) {
+        var d2 = P().docs.filter(function (x) { return x.name === f.name && x.status === 'pending'; })[0];
+        if (d2) d2.status = 'error';
+        next();
+      }
+    };
+    fr.readAsArrayBuffer(f);
   })();
 }
 
@@ -3399,13 +3754,13 @@ function renderProject() {
     body.innerHTML = '<tr><td colspan="6" class="empty">مفيش مستندات. ارفع المقايسة أو كراسة الشروط.</td></tr>';
   } else {
     body.innerHTML = docs.map(function (d) {
-      var st = d.status === 'read' ? ('اتقرأ ' + arN(d.items, AR.item))
+      var st = d.status === 'read' ? ('اتقرأ ' + arN(d.items, d.role === 'board' ? AR.line : AR.item))
              : d.status === 'error' ? '<span style="color:#a3341f">مقدرتش أقراه</span>'
              : d.status === 'pending' ? 'بقرا…'
              : 'لسه متقراش';
       return '<tr>' +
         '<td data-label="المستند">' + esc(d.name) + '</td>' +
-        '<td data-label="النوع">' + esc(DOC_LABEL[d.kind] || 'ملف') + '</td>' +
+        '<td data-label="النوع">' + esc(DOC_LABEL[d.kind] || 'ملف') + (d.role ? ' · ' + esc(DOC_ROLE[d.role] || '') : '') + '</td>' +
         '<td class="num" data-label="الحجم">' + (d.size ? (Math.round(d.size / 1024) + ' KB') : '—') + '</td>' +
         '<td data-label="اتضاف">' + esc(fmtDate(d.at)) + '</td>' +
         '<td data-label="البنود">' + st + '</td>' +
