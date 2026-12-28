@@ -73,8 +73,8 @@
     <p data-en="From the client's BOQ to the priced sheet and the takeoff behind it, in one department.">من مقايسة العميل للتسعير والحصر اللي وراه، في قسم واحد.</p>
     <div class="meta">
       <span data-en="4 tools">٤ أدوات</span>
-      <span data-en="2 running now">٢ شغالين دلوقتي</span>
-      <span data-en="2 in progress">٢ تحت التنفيذ</span>
+      <span data-en="all running">كلهم شغالين</span>
+      <span data-en="data stays on your device">البيانات على جهازك</span>
     </div>
   </div>
 </section>
@@ -83,36 +83,36 @@
   <div class="wrap">
     <div class="sec-head">
       <div class="kicker" data-en="THE TOOLS">الأدوات</div>
-      <h2 data-en="What is running, and what is not yet.">اللي شغال، واللي لسه.</h2>
-      <p data-en="Each card says plainly where it stands. A tool marked soon has no page yet and does nothing.">كل كارت بيقول حالته بصراحة. الأداة اللي مكتوب عليها «قريبًا» لسه ملهاش صفحة ومش بتعمل حاجة.</p>
+      <h2 data-en="Four tools, all working.">أربع أدوات، كلهم شغالين.</h2>
+      <p data-en="Each card opens its tool in the app. Everything is stored on your device.">كل كارت بيفتح الأداة جوه التطبيق. وكل حاجة بتتحفظ على جهازك.</p>
     </div>
     <div class="tools">
 
-      <article class="tool off">
+      <article class="tool on">
         <div class="tool-head">
           <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h5"/></svg></div>
           <div>
             <h3 data-en="BOQ">المقايسة (BOQ)</h3>
-            <p data-en="The client's or consultant's BOQ comes in as Excel, later as PDF. The items land in a table you review line by line before anything is priced.">مقايسة العميل أو الاستشاري بتيجي Excel، وبعدها PDF. البنود بتنزل في جدول تراجعه سطر بسطر قبل أي تسعير.</p>
+            <p data-en="Open the client's or consultant's file (xlsx or csv), or paste the rows straight from Excel. The tool finds the columns, shows the items in a table you correct, then sends the accepted ones to price analysis.">افتح ملف العميل أو الاستشاري (xlsx أو csv)، أو الصق البنود من Excel على طول. الأداة تلاقي الأعمدة، وتوريك البنود في جدول تصححه، وبعدها تبعت المقبول لتحليل الأسعار.</p>
           </div>
         </div>
         <div class="foot">
-          <span class="badge soon" data-en="Soon">قريبًا</span>
-          <span class="note" data-en="Not built yet.">لسه مش موجودة.</span>
+          <span class="badge on" data-en="Running">شغال</span>
+          <a class="open" href="../app/index.html#boq" data-en="Open the tool →">افتح الأداة ←</a>
         </div>
       </article>
 
-      <article class="tool off">
+      <article class="tool on">
         <div class="tool-head">
           <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5h16v14H4zM4 10h16M9 10v9"/></svg></div>
           <div>
             <h3 data-en="Tender board">لوح التندر</h3>
-            <p data-en="The tender board: the items, where each one stands, the dates, and the link back to the BOQ.">لوح التندر: البنود، وكل بند واقف على فين، والمواعيد، وربطه بالمقايسة.</p>
+            <p data-en="Every BOQ item on one board with its status, its due date and a note. Each line links back to its BOQ item, and the board tells you when the quantity has changed since you added it.">كل بند من المقايسة على لوح واحد بحالته وموعده وملاحظة. كل سطر راجع لبنده في المقايسة، واللوح بيقولك لو الكمية اتغيرت بعد ما ضفته.</p>
           </div>
         </div>
         <div class="foot">
-          <span class="badge soon" data-en="Soon">قريبًا</span>
-          <span class="note" data-en="Not built yet.">لسه مش موجود.</span>
+          <span class="badge on" data-en="Running">شغال</span>
+          <a class="open" href="../app/index.html#board" data-en="Open the tool →">افتح الأداة ←</a>
         </div>
       </article>
 
@@ -152,10 +152,18 @@
   <div class="wrap">
     <div class="sec-head">
       <div class="kicker" data-en="THE SCREENS">الشاشات</div>
-      <h2 data-en="The two that run, as they run.">الاتنين الشغالين، زي ما هما.</h2>
+      <h2 data-en="The tools, as they run.">الأدوات، زي ما بتشتغل.</h2>
       <p data-en="Real screenshots from the tool, not a mockup.">لقطات حقيقية من الأداة، مش رسم توضيحي.</p>
     </div>
     <div class="shots">
+      <figure>
+        <div class="pic"><img src="../assets/img/tool-boq.png" alt="المقايسة" loading="lazy"></div>
+        <figcaption><b data-en="BOQ">المقايسة</b> — <span data-en="example, from a test file">مثال، من ملف تجريبي</span></figcaption>
+      </figure>
+      <figure>
+        <div class="pic"><img src="../assets/img/tool-board.png" alt="لوح التندر" loading="lazy"></div>
+        <figcaption><b data-en="Tender board">لوح التندر</b> — <span data-en="status, dates, link to the item">الحالة، المواعيد، وربط البند</span></figcaption>
+      </figure>
       <figure>
         <div class="pic"><img src="../assets/img/tool-takeoff.png" alt="حصر الكميات" loading="lazy"></div>
         <figcaption><b data-en="Takeoff">حصر كميات</b> — <span data-en="concrete, steel, masonry, plaster, paint, tiles">خرسانة، حديد، مباني، محارة، دهانات، بلاط</span></figcaption>

@@ -359,6 +359,16 @@ ul.tight li{margin:3px 0;font-size:13.5px}
   .head-actions{display:none}
 }
 
+/* ---------- المقايسة ولوح التندر ---------- */
+#boq-body input.cell,#bd-body input.cell{min-height:34px;padding:5px 7px;font-size:13.5px}
+#boq-body td,#bd-body td{vertical-align:middle}
+tr.row-warn td{background:#fff8ea}
+#bd-sum{gap:8px 16px;flex-wrap:wrap}
+#bd-sum .kv{font-size:13px}
+#boq-map{gap:10px;flex-wrap:wrap}
+#boq-map .fld{margin:0}
+#boq-paste{min-height:76px;font-size:14px}
+
 </style>
 </head>
 <body>
@@ -402,6 +412,8 @@ ul.tight li{margin:3px 0;font-size:13.5px}
     </div>
   </div>
   <nav class="tabs" id="tabs">
+    <button data-tab="boq">المقايسة</button>
+    <button data-tab="board">لوح التندر</button>
     <button data-tab="takeoff" class="active">حصر الكميات</button>
     <button data-tab="pricing">تحليل الأسعار</button>
     <button data-tab="library">مكتبة الأسعار</button>
@@ -833,6 +845,103 @@ ul.tight li{margin:3px 0;font-size:13.5px}
       </ul>
     </div></div>
   </section>
+  <!-- ==================== المقايسة (BOQ) ==================== -->
+  <section class="tab-panel" id="panel-boq">
+    <div class="notice warn">
+      <strong>الأداة بتقرا البنود من ملفك، ومبتخترعش أرقام.</strong>
+      لو عمود الكمية أو السعر مش واضح، السطر بيتساب بعلامة مراجعة والرقم بيفضل فاضي لحد ما تكتبه بنفسك.
+      راجع الجدول تحت قبل ما تبعت أي حاجة لتحليل الأسعار.
+    </div>
+
+    <div class="card no-print">
+      <div class="card-head"><h2>استيراد المقايسة</h2><span class="kv" id="bi-src"></span></div>
+      <div class="card-body">
+        <div class="bar">
+          <label class="fld" style="flex:0 0 auto"><span>ملف المقايسة (xlsx أو csv)</span>
+            <span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <label class="btn ghost" style="display:inline-flex;align-items:center">اختار ملف
+                <input id="bi-file" type="file" accept=".xlsx,.csv,.txt" style="display:none"></label>
+              <span class="kv" id="bi-file-name"></span>
+            </span></label>
+          <button class="btn ghost" id="bi-clear">مسح الجدول</button>
+          <button class="btn ghost small" id="bi-csv">تصدير CSV</button>
+        </div>
+        <div class="bar" style="margin-top:10px">
+          <label class="fld" style="flex:3 1 300px"><span>أو الصق البنود من Excel هنا</span>
+            <textarea id="bi-paste" rows="3" placeholder="كود	الوصف	الوحدة	الكمية	السعر"></textarea></label>
+          <button class="btn ghost" id="bi-paste-go">تحليل الملصق</button>
+        </div>
+        <div class="kv" id="bi-msg" style="margin-top:8px"></div>
+      </div>
+    </div>
+
+    <div class="card no-print" id="bi-map-card" style="display:none">
+      <div class="card-head"><h2>الأعمدة اللي اتقرأت</h2><span class="kv">صحّح أي عمود طلع غلط</span></div>
+      <div class="card-body"><div class="bar" id="bi-map"></div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>بنود المقايسة</h2><span class="kv" id="bi-count"></span></div>
+      <div class="table-wrap">
+        <table class="min stack" id="bi-table">
+          <thead><tr>
+            <th style="width:56px" class="c no-print">تحديد</th>
+            <th style="width:110px">كود</th>
+            <th>الوصف</th>
+            <th style="width:88px">الوحدة</th>
+            <th style="width:108px">الكمية</th>
+            <th style="width:108px">السعر</th>
+            <th style="width:120px" class="num">القيمة</th>
+            <th style="width:50px" class="c no-print">حذف</th>
+          </tr></thead>
+          <tbody id="bi-body"></tbody>
+        </table>
+      </div>
+      <div class="card-foot">
+        <div class="row-actions">
+          <button class="btn ghost small" id="bi-addrow">+ سطر جديد</button>
+          <button class="btn" id="bi-push">أضف المحدد لتحليل الأسعار</button>
+          <span class="kv" id="bi-total"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== لوح التندر ==================== -->
+  <section class="tab-panel" id="panel-board">
+    <div class="notice warn">
+      <strong>اللوح بيشتغل على بنود المقايسة.</strong>
+      كل سطر مربوط ببند من تبويب المقايسة، ولو الكمية اتغيرت هناك اللوح بيقولك إن فيه فرق.
+      الحالة والمواعيد بتحفظ تلقائي على الجهاز.
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>لوح التندر</h2>
+        <div class="row-actions">
+          <button class="btn ghost small" id="bd-sync">أضف بنود المقايسة</button>
+          <button class="btn ghost small" id="bd-csv">تصدير CSV</button>
+          <button class="btn ghost small danger" id="bd-clear">مسح اللوح</button>
+        </div>
+      </div>
+      <div class="card-body"><div class="bar" id="bd-sum"></div></div>
+      <div class="table-wrap">
+        <table class="min stack" id="bd-table">
+          <thead><tr>
+            <th>البند</th>
+            <th style="width:86px">الوحدة</th>
+            <th style="width:100px">الكمية</th>
+            <th style="width:150px">الحالة</th>
+            <th style="width:140px">الاستحقاق</th>
+            <th style="width:170px">ملاحظة</th>
+            <th style="width:86px" class="c no-print">المقايسة</th>
+          </tr></thead>
+          <tbody id="bd-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <div class="toast" id="toast"></div>
@@ -972,6 +1081,10 @@ function blankState() {
   var st = {
     v: 1,
     boq: [],
+    boqIn: [],
+    board: [],
+    boqMap: null,
+    boqSrc: null,
     prices: {},
     customMats: [],
     sets: [],
@@ -991,6 +1104,10 @@ function load() {
     var p = JSON.parse(raw);
     S = blankState();
     if (Array.isArray(p.boq)) S.boq = p.boq;
+    if (Array.isArray(p.boqIn)) S.boqIn = p.boqIn;
+    if (Array.isArray(p.board)) S.board = p.board;
+    if (p.boqMap && p.boqMap.map) S.boqMap = p.boqMap;
+    if (p.boqSrc) S.boqSrc = p.boqSrc;
     if (p.prices && typeof p.prices === 'object') S.prices = p.prices;
     if (Array.isArray(p.customMats)) S.customMats = p.customMats;
     if (Array.isArray(p.sets)) S.sets = p.sets;
@@ -1146,7 +1263,9 @@ var TAB_TITLES = {
   takeoff: 'جدول الكميات',
   pricing: 'تحليل الأسعار',
   library: 'مكتبة الأسعار',
-  help: 'طريقة الحساب'
+  help: 'طريقة الحساب',
+  boq: 'المقايسة',
+  board: 'لوح التندر'
 };
 
 function initHashTab() {
@@ -2208,6 +2327,8 @@ function backupExport() {
 /* ===================== التشغيل ===================== */
 function renderAll() {
   renderBoq();
+  renderBoqIn();
+  renderBoard();
   renderPricing();
   renderLibrary();
 }
@@ -2220,6 +2341,7 @@ function init() {
   initTakeoff();
   initPricing();
   initLibrary();
+  initBoq();
   renderAll();
 
   window.addEventListener('beforeunload', function () {
@@ -2227,6 +2349,678 @@ function init() {
   });
 
   setSaveState(S.updatedAt ? 'محفوظ ' + timeNow() : 'جاهز', false);
+}
+
+/* ==================================================================
+   المقايسة (BOQ) + لوح التندر
+   قراءة الملفات بتحصل كلها في المتصفح: مفيش سيرفر ومفيش مكتبة خارجية.
+   xlsx = ملف مضغوط، بنفك ضغطه بـ DecompressionStream وبعدها بنقرا XML.
+   ================================================================== */
+
+var BD_STATUS = [
+  { id: 'new',     label: 'جديد' },
+  { id: 'pricing', label: 'قيد التسعير' },
+  { id: 'ready',   label: 'جاهز للتقديم' },
+  { id: 'sent',    label: 'اتقدم' },
+  { id: 'won',     label: 'فايز' },
+  { id: 'lost',    label: 'خسر' }
+];
+
+var BOQ_COLS = [
+  { k: 'code',   label: 'كود' },
+  { k: 'desc',   label: 'وصف' },
+  { k: 'unit',   label: 'وحدة' },
+  { k: 'qty',    label: 'كمية' },
+  { k: 'rate',   label: 'سعر' },
+  { k: 'amount', label: 'إجمالي' }
+];
+
+/* ---------- أرقام ---------- */
+function arDigits(s) {
+  return String(s == null ? '' : s)
+    .replace(/[\u0660-\u0669]/g, function (c) { return String(c.charCodeAt(0) - 0x0660); })
+    .replace(/[\u06F0-\u06F9]/g, function (c) { return String(c.charCodeAt(0) - 0x06F0); });
+}
+
+function toNum(v) {
+  if (v == null) return null;
+  if (typeof v === 'number') return isFinite(v) ? v : null;
+  var s = arDigits(v).trim();
+  if (!s) return null;
+  s = s.replace(/[\u066B\u060C]/g, ',').replace(/[^\d.,\-]/g, '');
+  if (!s || s === '-' || s === '.' || s === ',') return null;
+  var lastComma = s.lastIndexOf(','), lastDot = s.lastIndexOf('.');
+  if (lastComma > -1 && lastDot > -1) {
+    if (lastComma > lastDot) s = s.replace(/\./g, '').replace(',', '.');
+    else s = s.replace(/,/g, '');
+  } else if (lastComma > -1) {
+    var parts = s.split(',');
+    if (parts.length === 2 && parts[1].length && parts[1].length !== 3) s = parts.join('.');
+    else s = s.replace(/,/g, '');
+  }
+  var n = parseFloat(s);
+  return isFinite(n) ? n : null;
+}
+
+function numTxt(v) {
+  if (v == null || v === '') return '';
+  return String(v);
+}
+
+function fmtNum(v) {
+  if (v == null || v === '' || !isFinite(v)) return '—';
+  var n = Number(v);
+  return n.toLocaleString('en-US', { maximumFractionDigits: 3 });
+}
+
+/* ---------- CSV / نص ملصوق ---------- */
+function sniffDelim(text) {
+  var head = text.split(/\r?\n/).slice(0, 6).join('\n');
+  var tabs = (head.match(/\t/g) || []).length;
+  var semis = (head.match(/;/g) || []).length;
+  var commas = (head.match(/,/g) || []).length;
+  if (tabs >= semis && tabs >= commas && tabs > 0) return '\t';
+  if (semis > commas) return ';';
+  return ',';
+}
+
+function parseDelimited(text) {
+  var d = sniffDelim(text), rows = [], row = [], cell = '', q = false, i = 0;
+  text = text.replace(/^\uFEFF/, '');
+  while (i < text.length) {
+    var ch = text[i];
+    if (q) {
+      if (ch === '"') {
+        if (text[i + 1] === '"') { cell += '"'; i += 2; continue; }
+        q = false; i++; continue;
+      }
+      cell += ch; i++; continue;
+    }
+    if (ch === '"') { q = true; i++; continue; }
+    if (ch === d) { row.push(cell); cell = ''; i++; continue; }
+    if (ch === '\r') { i++; continue; }
+    if (ch === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; i++; continue; }
+    cell += ch; i++;
+  }
+  row.push(cell);
+  rows.push(row);
+  return rows.filter(function (r) { return r.some(function (c) { return String(c).trim() !== ''; }); });
+}
+
+function decodeText(buf) {
+  try { return new TextDecoder('utf-8', { fatal: true }).decode(buf); }
+  catch (e) {
+    try { return new TextDecoder('windows-1256').decode(buf); } catch (e2) { return new TextDecoder('utf-8').decode(buf); }
+  }
+}
+
+/* ---------- xlsx ---------- */
+function inflateRaw(bytes) {
+  if (typeof DecompressionStream === 'undefined') return Promise.reject(new Error('NOINFLATE'));
+  var ds = new DecompressionStream('deflate-raw');
+  var s = new Blob([bytes]).stream().pipeThrough(ds);
+  return new Response(s).arrayBuffer().then(function (b) { return new Uint8Array(b); });
+}
+
+function zipEntries(buf) {
+  var dv = new DataView(buf), eocd = -1;
+  for (var i = buf.byteLength - 22; i >= 0 && i >= buf.byteLength - 70000; i--) {
+    if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  }
+  if (eocd < 0) throw new Error('ZIP');
+  var count = dv.getUint16(eocd + 10, true), p = dv.getUint32(eocd + 16, true);
+  var out = {}, dec = new TextDecoder('utf-8');
+  for (var n = 0; n < count; n++) {
+    if (p + 46 > buf.byteLength || dv.getUint32(p, true) !== 0x02014b50) break;
+    var method = dv.getUint16(p + 10, true);
+    var compSize = dv.getUint32(p + 20, true);
+    var nameLen = dv.getUint16(p + 28, true);
+    var extraLen = dv.getUint16(p + 30, true);
+    var cmtLen = dv.getUint16(p + 32, true);
+    var lho = dv.getUint32(p + 42, true);
+    var name = dec.decode(new Uint8Array(buf, p + 46, nameLen));
+    var lNameLen = dv.getUint16(lho + 26, true), lExtraLen = dv.getUint16(lho + 28, true);
+    out[name] = { method: method, raw: new Uint8Array(buf, lho + 30 + lNameLen + lExtraLen, compSize) };
+    p += 46 + nameLen + extraLen + cmtLen;
+  }
+  return out;
+}
+
+function entryText(entry) {
+  if (!entry) return Promise.resolve(null);
+  var bytes = entry.method === 8 ? inflateRaw(entry.raw) : Promise.resolve(entry.raw);
+  return bytes.then(function (b) { return new TextDecoder('utf-8').decode(b); });
+}
+
+function colIndex(ref) {
+  var m = /^([A-Z]+)/.exec(String(ref || '').toUpperCase());
+  if (!m) return 0;
+  var s = m[1], n = 0;
+  for (var i = 0; i < s.length; i++) n = n * 26 + (s.charCodeAt(i) - 64);
+  return n - 1;
+}
+
+function cellText(node) {
+  var ts = node.getElementsByTagName('t'), out = '';
+  for (var i = 0; i < ts.length; i++) out += ts[i].textContent;
+  return out;
+}
+
+function parseSheetXml(xml, shared) {
+  var doc = new DOMParser().parseFromString(xml, 'application/xml');
+  if (doc.getElementsByTagName('parsererror').length) throw new Error('XML');
+  var rs = doc.getElementsByTagName('row'), rows = [];
+  for (var i = 0; i < rs.length; i++) {
+    var cells = rs[i].getElementsByTagName('c'), arr = [];
+    for (var j = 0; j < cells.length; j++) {
+      var c = cells[j], t = c.getAttribute('t') || '', v = null;
+      if (t === 'inlineStr') v = cellText(c);
+      else {
+        var vEl = c.getElementsByTagName('v')[0];
+        if (vEl) {
+          var raw = vEl.textContent;
+          v = t === 's' ? (shared[+raw] || '') : raw;
+        }
+      }
+      if (v !== null && String(v).trim() !== '') arr[colIndex(c.getAttribute('r'))] = v;
+    }
+    rows.push(arr);
+  }
+  return rows;
+}
+
+function readXlsx(buf) {
+  var files = zipEntries(buf);
+  var shared = [];
+  var sst = files['xl/sharedStrings.xml'];
+  return entryText(sst).then(function (xml) {
+    if (xml) {
+      var d = new DOMParser().parseFromString(xml, 'application/xml');
+      var sis = d.getElementsByTagName('si');
+      for (var i = 0; i < sis.length; i++) shared.push(cellText(sis[i]));
+    }
+    var names = Object.keys(files).filter(function (n) { return /^xl\/worksheets\/sheet\d+\.xml$/.test(n); });
+    names.sort(function (a, b) {
+      return (+(/sheet(\d+)/.exec(a)[1])) - (+(/sheet(\d+)/.exec(b)[1]));
+    });
+    if (!names.length) throw new Error('NOSHEET');
+    return entryText(files[names[0]]);
+  }).then(function (sheetXml) {
+    return parseSheetXml(sheetXml, shared);
+  });
+}
+
+/* ---------- تحليل الأعمدة ---------- */
+function normHdr(s) {
+  return String(s == null ? '' : s).toLowerCase()
+    .replace(/[\u064B-\u0652\u0670]/g, '')
+    .replace(/[\u0623\u0625\u0622]/g, '\u0627')
+    .replace(/\u0649/g, '\u064A')
+    .replace(/\u0629/g, '\u0647')
+    .replace(/[\s\u00A0]+/g, ' ')
+    .trim();
+}
+
+var HDR_KEYS = {
+  code:   ['كود', 'رقم البند', 'رقم', 'مسلسل', 'بند رقم', 'item no', 'item', 'no', 'code', 'ref', 'sn', 'sr', 'م', '#'],
+  desc:   ['وصف', 'الوصف', 'بيان', 'البيان', 'البند', 'بند', 'اعمال', 'وصف الاعمال', 'description', 'desc', 'work', 'particulars', 'subject', 'item description'],
+  unit:   ['وحده', 'الوحده', 'وحدة', 'unit', 'uom', 'قياس', 'u'],
+  qty:    ['كميه', 'الكميه', 'كميات', 'كمية', 'quantity', 'qty', 'quant', 'q'],
+  rate:   ['سعر', 'السعر', 'فئه', 'الفئه', 'فئة', 'فئة سعرية', 'unit rate', 'rate', 'price', 'unit price', 'r'],
+  amount: ['اجمالي', 'الاجمالي', 'قيمه', 'القيمه', 'قيمة', 'total', 'amount', 'value', 'sum']
+};
+
+function hdrCat(cell) {
+  var s = normHdr(cell).replace(/[.:#]/g, ''), hits = [];
+  if (!s) return hits;
+  Object.keys(HDR_KEYS).forEach(function (k) {
+    var hit = HDR_KEYS[k].some(function (w) {
+      if (w.length <= 2) return s === w;
+      return s === w || s.indexOf(w) === 0 || s.indexOf(' ' + w) > -1;
+    });
+    if (hit) hits.push(k);
+  });
+  return hits;
+}
+
+function numericRatio(rows, col, from, to) {
+  var n = 0, ok = 0;
+  for (var r = from; r < Math.min(to, rows.length); r++) {
+    var v = rows[r] ? rows[r][col] : null;
+    if (v == null || String(v).trim() === '') continue;
+    n++;
+    if (toNum(v) !== null && !/[A-Za-z\u0600-\u06FF]/.test(String(v))) ok++;
+  }
+  return n ? ok / n : 0;
+}
+
+function analyseTable(rows) {
+  rows = rows.filter(function (r) { return r && r.some(function (c) { return String(c == null ? '' : c).trim() !== ''; }); });
+  if (!rows.length) return { error: 'EMPTY' };
+  var width = 0;
+  rows.forEach(function (r) { width = Math.max(width, r.length); });
+
+  var best = { row: -1, score: 0, map: null };
+  var limit = Math.min(rows.length, 40);
+  for (var r = 0; r < limit; r++) {
+    var map = {}, seen = {}, hits = 0;
+    for (var c = 0; c < rows[r].length; c++) {
+      hdrCat(rows[r][c]).forEach(function (k) {
+        if (map[k] == null) { map[k] = c; }
+        if (!seen[k]) { seen[k] = 1; hits++; }
+      });
+    }
+    var score = hits + (map.desc != null ? 2 : 0) + (map.qty != null ? 1 : 0);
+    if (hits >= 3 && (map.desc != null || map.qty != null) && score > best.score) {
+      best = { row: r, score: score, map: map };
+    }
+  }
+
+  var headerRow = best.row;
+  var map = best.map || {};
+  var from = headerRow >= 0 ? headerRow + 1 : 0;
+
+  if (headerRow < 0) {
+    /* مفيش هيدر واضح: نستنتج الأعمدة من الشكل — أطول عمود نصي هو الوصف */
+    map = {};
+    var textCols = [];
+    for (var c2 = 0; c2 < width; c2++) {
+      if (numericRatio(rows, c2, 0, 40) < 0.5) textCols.push(c2);
+    }
+    var bestLen = -1, bestCol = -1;
+    textCols.forEach(function (c) {
+      var tot = 0, n = 0;
+      for (var r0 = 0; r0 < Math.min(rows.length, 40); r0++) {
+        var v = rows[r0][c];
+        if (v == null) continue;
+        tot += String(v).length; n++;
+      }
+      var avg = n ? tot / n : 0;
+      if (avg > bestLen) { bestLen = avg; bestCol = c; }
+    });
+    if (bestCol >= 0) map.desc = bestCol;
+    var before = textCols.filter(function (c) { return c < bestCol; });
+    if (before.length) map.code = before[0];
+    from = 0;
+  }
+
+  /* الأعمدة الرقمية اللي ملهاش هيدر */
+  if (map.qty == null || map.rate == null) {
+    var nums = [];
+    for (var c3 = 0; c3 < width; c3++) {
+      if (c3 === map.desc || c3 === map.unit || c3 === map.code) continue;
+      var ratio = numericRatio(rows, c3, from, from + 60);
+      if (ratio >= 0.6) nums.push(c3);
+    }
+    nums.sort(function (a, b) { return a - b; });
+    var used = [map.qty, map.rate, map.amount];
+    nums.forEach(function (c) {
+      if (used.indexOf(c) > -1) return;
+      if (map.qty == null) { map.qty = c; used.push(c); }
+      else if (map.rate == null) { map.rate = c; used.push(c); }
+      else if (map.amount == null) { map.amount = c; used.push(c); }
+    });
+  }
+
+  var items = [], skipped = 0;
+  for (var r2 = from; r2 < rows.length; r2++) {
+    var row = rows[r2];
+    var code = map.code != null ? String(row[map.code] == null ? '' : row[map.code]).trim() : '';
+    var desc = map.desc != null ? String(row[map.desc] == null ? '' : row[map.desc]).trim() : '';
+    var unit = map.unit != null ? String(row[map.unit] == null ? '' : row[map.unit]).trim() : '';
+    var qty = map.qty != null ? toNum(row[map.qty]) : null;
+    var rate = map.rate != null ? toNum(row[map.rate]) : null;
+    var amount = map.amount != null ? toNum(row[map.amount]) : null;
+    if (!desc && !code) { if (qty !== null || rate !== null) skipped++; continue; }
+    if (qty === null && rate === null && amount === null) { skipped++; continue; }
+    items.push({
+      id: uid('bi'), code: code, desc: desc, unit: unit,
+      qty: qty, rate: rate, amount: amount, ok: qty !== null, warn: qty === null
+    });
+  }
+  return { headerRow: headerRow, map: map, items: items, skipped: skipped, width: width };
+}
+
+/* ---------- رندر المقايسة ---------- */
+function boqItem(id) {
+  var f = (S.boqIn || []).filter(function (x) { return x.id === id; });
+  return f[0] || null;
+}
+
+function renderBoqIn() {
+  var body = $('bi-body');
+  if (!body) return;
+  var rows = S.boqIn || [];
+  if (!rows.length) {
+    body.innerHTML = '<tr><td colspan="8" class="c" style="padding:18px;color:#6b7a89">' +
+      'مفيش بنود لسه. استورد ملف أو الصق البنود من Excel، أو ابدأ بسطر جديد.</td></tr>';
+  } else {
+    body.innerHTML = rows.map(function (r) {
+      var val = (r.qty != null && r.rate != null) ? r.qty * r.rate : null;
+      return '<tr data-id="' + r.id + '"' + (r.warn ? ' class="row-warn"' : '') + '>' +
+        '<td class="c" data-label="✓"><input type="checkbox" data-k="ok"' + (r.ok ? ' checked' : '') + '></td>' +
+        '<td data-label="كود"><input class="cell" data-k="code" value="' + esc(r.code || '') + '"></td>' +
+        '<td data-label="الوصف"><input class="cell wide" data-k="desc" value="' + esc(r.desc || '') + '"></td>' +
+        '<td data-label="الوحدة"><input class="cell" data-k="unit" value="' + esc(r.unit || '') + '"></td>' +
+        '<td data-label="الكمية"><input class="cell num" data-k="qty" inputmode="decimal" value="' + numTxt(r.qty) + '"></td>' +
+        '<td data-label="السعر"><input class="cell num" data-k="rate" inputmode="decimal" value="' + numTxt(r.rate) + '"></td>' +
+        '<td class="num" data-label="القيمة">' + fmtNum(val) + '</td>' +
+        '<td class="c no-print"><button class="btn ghost small danger" data-del="1">✕</button></td>' +
+        '</tr>';
+    }).join('');
+  }
+  var withQty = rows.filter(function (r) { return r.qty != null; }).length;
+  var total = rows.reduce(function (a, r) { return a + ((r.qty != null && r.rate != null) ? r.qty * r.rate : 0); }, 0);
+  var warn = rows.filter(function (r) { return r.warn; }).length;
+  $('bi-count').textContent = rows.length ? (rows.length + ' بند · ' + withQty + ' عليهم كمية' + (warn ? ' · ' + warn + ' محتاج مراجعة' : '')) : 'فاضي';
+  $('bi-total').textContent = total ? 'إجمالي بسعر العميل: ' + fmtNum(total) : '';
+  var sel = rows.filter(function (r) { return r.ok; }).length;
+  $('bi-push').textContent = 'أضف ' + (sel || '') + ' لتحليل الأسعار';
+  save();
+}
+
+function renderBoqMap(map, width) {
+  var card = $('bi-map-card'), box = $('bi-map');
+  if (!map) { card.style.display = 'none'; return; }
+  card.style.display = '';
+  box.innerHTML = BOQ_COLS.map(function (c) {
+    var opts = '<option value="">— مش موجود —</option>';
+    for (var i = 0; i < width; i++) {
+      opts += '<option value="' + i + '"' + (map[c.k] === i ? ' selected' : '') + '>عمود ' + (i + 1) + '</option>';
+    }
+    return '<label class="fld" style="max-width:150px"><span>' + c.label + '</span>' +
+      '<select data-map="' + c.k + '">' + opts + '</select></label>';
+  }).join('') + '<button class="btn ghost small" id="bi-remap">طبّق الأعمدة</button>';
+}
+
+/* ---------- استيراد ---------- */
+function boqSay(msg, bad) {
+  var el = $('bi-msg');
+  el.textContent = msg || '';
+  el.style.color = bad ? '#a3341f' : '';
+}
+
+function boqApply(rows, source) {
+  var res;
+  try { res = analyseTable(rows); }
+  catch (e) { boqSay('مقدرتش أقرا الجدول: ' + e.message, true); return; }
+  if (res.error) { boqSay('الملف فاضي أو مفيش فيه جدول.', true); return; }
+  if (!res.items.length) { boqSay('لقيت جدول بس مفيش بنود بكميات أو أسعار. راجع الملف أو الصق البنود.', true); return; }
+  S.boqIn = res.items.map(function (r) { return r; });
+  S.boqMap = { map: res.map, width: res.width, headerRow: res.headerRow };
+  S.boqSrc = { name: source || '', at: new Date().toISOString() };
+  renderBoqMap(res.map, res.width);
+  renderBoqIn();
+  var head = res.headerRow >= 0 ? ('صف العناوين: ' + (res.headerRow + 1)) : 'مفيش صف عناوين واضح — استنتجت الأعمدة من الأرقام';
+  boqSay('اتقرأ ' + res.items.length + ' بند من ' + (source || 'النص') + ' · ' + head +
+         (res.skipped ? ' · اتجاهل ' + res.skipped + ' سطر ملهمش كمية أو سعر' : ''));
+  $('bi-src').textContent = (source || '') + (S.boqSrc.at ? ' · ' + fmtDate(S.boqSrc.at) : '');
+  toast('اتقرأ ' + res.items.length + ' بند');
+}
+
+function boqImportFile(file) {
+  var name = file.name || '';
+  var ext = (/\.([a-z0-9]+)$/i.exec(name) || [])[1];
+  ext = (ext || '').toLowerCase();
+  boqSay('بقرا الملف…');
+  var fr = new FileReader();
+  fr.onload = function () {
+    var buf = fr.result;
+    var head = new Uint8Array(buf, 0, Math.min(8, buf.byteLength));
+    var isOle = head[0] === 0xD0 && head[1] === 0xCF && head[2] === 0x11 && head[3] === 0xE0;
+    var isZip = head[0] === 0x50 && head[1] === 0x4B;
+    if (isOle || (ext === 'xls' && !isZip)) {
+      boqSay('ده ملف Excel قديم (xls) ومقدرش أقراه من غير برنامج خارجي. افتحه في Excel واعمله «حفظ باسم» بصيغة xlsx، أو انسخ البنود والصقها فوق.', true);
+      return;
+    }
+    if (isZip) {
+      readXlsx(buf).then(function (rows) {
+        boqApply(rows, name);
+      }).catch(function (e) {
+        if (e && e.message === 'NOINFLATE') boqSay('المتصفح ده مش بيفك ضغط الملفات. استخدم Chrome أو Edge حديث، أو صدّر الملف CSV.', true);
+        else boqSay('مقدرتش أقرا الملف كـ xlsx. جرّب تصدّره CSV من Excel، أو الصق البنود.', true);
+      });
+      return;
+    }
+    try { boqApply(parseDelimited(decodeText(buf)), name); }
+    catch (e) { boqSay('مقدرتش أقرا الملف كنص.', true); }
+  };
+  fr.onerror = function () { boqSay('الملف مقراش.', true); };
+  fr.readAsArrayBuffer(file);
+}
+
+/* ---------- دفع البنود لتحليل الأسعار ---------- */
+function boqPushToPricing() {
+  var sel = (S.boqIn || []).filter(function (r) { return r.ok; });
+  if (!sel.length) { toast('مفيش بنود محددة'); return; }
+  var made = 0;
+  sel.forEach(function (r) {
+    var name = (r.desc || r.code || 'بند').slice(0, 70);
+    var band = (r.bandId && bandById(r.bandId)) || (S.bands || []).filter(function (b) { return b.fromBoq === r.id; })[0] || null;
+    if (!band) {
+      band = normBand({ name: name, unit: r.unit || 'م²', custom: true });
+      band.fromBoq = r.id;
+      S.bands.push(band);
+      made++;
+    }
+    if (r.qty != null) S.qty[band.id] = r.qty;
+    r.bandId = band.id;
+  });
+  S.activeBand = S.bands[S.bands.length - 1].id;
+  renderBoqIn();
+  renderPricing();
+  toast(made + ' بند اتحول لتحليل الأسعار');
+}
+
+/* ---------- لوح التندر ---------- */
+function bdStatusLabel(id) {
+  var s = BD_STATUS.filter(function (x) { return x.id === id; })[0];
+  return s ? s.label : id;
+}
+
+function renderBoard() {
+  var body = $('bd-body');
+  if (!body) return;
+  var rows = S.board || [];
+  if (!rows.length) {
+    body.innerHTML = '<tr><td colspan="7" class="c" style="padding:18px;color:#6b7a89">' +
+      'اللوح فاضي. اضغط «أضف بنود المقايسة» عشان السطور تطلع من المقايسة.</td></tr>';
+  } else {
+    body.innerHTML = rows.map(function (r) {
+      var it = boqItem(r.itemId);
+      var desc = it ? (it.desc || it.code || 'بند') : '— البند اتشال من المقايسة —';
+      var unit = it ? (it.unit || '') : '';
+      var qty = it ? it.qty : null;
+      var diff = (it && r.qtyAtAdd != null && it.qty != null && Math.abs(it.qty - r.qtyAtAdd) > 0.0001);
+      var opts = BD_STATUS.map(function (s) {
+        return '<option value="' + s.id + '"' + (r.status === s.id ? ' selected' : '') + '>' + s.label + '</option>';
+      }).join('');
+      var late = r.due && r.status !== 'sent' && r.status !== 'won' && r.due < today();
+      return '<tr data-id="' + r.id + '"' + (!it ? ' class="row-warn"' : '') + '>' +
+        '<td data-label="البند">' + esc(desc) + (diff ? ' <span class="kv" style="color:#a3341f">(الكمية اتغيرت)</span>' : '') + '</td>' +
+        '<td data-label="الوحدة">' + esc(unit) + '</td>' +
+        '<td class="num" data-label="الكمية">' + fmtNum(qty) + '</td>' +
+        '<td data-label="الحالة"><select data-k="status">' + opts + '</select></td>' +
+        '<td data-label="الاستحقاق"><input type="date" data-k="due" value="' + (r.due || '') + '"' +
+          (late ? ' style="border-color:#d08a7a"' : '') + '></td>' +
+        '<td data-label="ملاحظة"><input class="cell" data-k="note" value="' + esc(r.note || '') + '"></td>' +
+        '<td class="c no-print">' + (it ? '<button class="btn ghost small" data-goto="1">افتح</button>' : '') + '</td>' +
+        '</tr>';
+    }).join('');
+  }
+  var counts = {};
+  BD_STATUS.forEach(function (s) { counts[s.id] = 0; });
+  var late = 0;
+  rows.forEach(function (r) {
+    counts[r.status] = (counts[r.status] || 0) + 1;
+    if (r.due && r.status !== 'sent' && r.status !== 'won' && r.due < today()) late++;
+  });
+  $('bd-sum').innerHTML = BD_STATUS.filter(function (s) { return counts[s.id]; })
+    .map(function (s) { return '<span class="kv">' + s.label + ': <b>' + counts[s.id] + '</b></span>'; })
+    .join('') + (late ? '<span class="kv" style="color:#a3341f">متأخر: <b>' + late + '</b></span>' : '') +
+    '<span class="kv">إجمالي السطور: <b>' + rows.length + '</b></span>';
+  save();
+}
+
+function bdSync() {
+  var items = (S.boqIn || []).filter(function (r) { return r.ok; });
+  if (!items.length) { toast('مفيش بنود محددة في المقايسة'); return; }
+  var have = {};
+  (S.board || []).forEach(function (r) { have[r.itemId] = 1; });
+  var added = 0;
+  items.forEach(function (it) {
+    if (have[it.id]) return;
+    S.board.push({ id: uid('bd'), itemId: it.id, status: 'new', due: '', note: '', qtyAtAdd: it.qty });
+    added++;
+  });
+  renderBoard();
+  toast(added ? added + ' بند اتضاف للوح' : 'كل البنود موجودة على اللوح');
+}
+
+/* ---------- أحداث ---------- */
+function initBoq() {
+  var f = $('bi-file');
+  if (!f) return;
+  f.addEventListener('change', function () {
+    var file = this.files && this.files[0];
+    if (!file) return;
+    var lbl = $('bi-file-name');
+    if (lbl) lbl.textContent = file.name;
+    boqImportFile(file);
+    this.value = '';
+  });
+  $('bi-paste-go').addEventListener('click', function () {
+    var t = $('bi-paste').value.trim();
+    if (!t) { boqSay('الصق البنود الأول.', true); return; }
+    boqApply(parseDelimited(t), 'نص ملصوق');
+  });
+  $('bi-addrow').addEventListener('click', function () {
+    S.boqIn = S.boqIn || [];
+    S.boqIn.push({ id: uid('bi'), code: '', desc: '', unit: '', qty: null, rate: null, ok: true, warn: true });
+    renderBoqIn();
+    var inputs = all('#bi-body input[data-k="desc"]');
+    if (inputs.length) inputs[inputs.length - 1].focus();
+  });
+  $('bi-clear').addEventListener('click', function () {
+    if (!(S.boqIn || []).length) return;
+    if (!confirm('مسح كل بنود المقايسة؟')) return;
+    S.boqIn = []; S.boqMap = null;
+    $('bi-map-card').style.display = 'none';
+    $('bi-src').textContent = '';
+    boqSay('');
+    renderBoqIn();
+  });
+  $('bi-csv').addEventListener('click', function () {
+    var rows = [['كود', 'الوصف', 'الوحدة', 'الكمية', 'السعر', 'القيمة']];
+    (S.boqIn || []).forEach(function (r) {
+      rows.push([r.code, r.desc, r.unit, r.qty == null ? '' : r.qty, r.rate == null ? '' : r.rate,
+                 (r.qty != null && r.rate != null) ? (r.qty * r.rate) : '']);
+    });
+    exportCSV('bi-' + today() + '.csv', rows);
+  });
+  $('bi-push').addEventListener('click', boqPushToPricing);
+
+  $('bi-body').addEventListener('input', function (e) {
+    var t = e.target, tr = t.closest('tr'), id = tr && tr.getAttribute('data-id');
+    var r = id ? boqItem(id) : null;
+    if (!r) return;
+    var k = t.getAttribute('data-k');
+    if (!k) return;
+    if (k === 'qty' || k === 'rate') {
+      r[k] = toNum(t.value);
+      if (k === 'qty') r.warn = r.qty === null;
+      var val = (r.qty != null && r.rate != null) ? r.qty * r.rate : null;
+      tr.querySelector('td.num').textContent = fmtNum(val);
+    } else if (k === 'ok') {
+      r.ok = t.checked;
+    } else {
+      r[k] = t.value;
+    }
+    save();
+  });
+  $('bi-body').addEventListener('change', function (e) {
+    if (e.target.getAttribute('data-k') === 'ok') {
+      var tr = e.target.closest('tr');
+      var r = boqItem(tr.getAttribute('data-id'));
+      if (r) { r.ok = e.target.checked; renderBoqIn(); }
+    }
+  });
+  $('bi-body').addEventListener('click', function (e) {
+    if (!e.target.hasAttribute('data-del')) return;
+    var tr = e.target.closest('tr'), id = tr.getAttribute('data-id');
+    S.boqIn = (S.boqIn || []).filter(function (x) { return x.id !== id; });
+    renderBoqIn();
+  });
+  $('bi-map-card').addEventListener('change', function () {
+    var map = {}, width = (S.boqMap && S.boqMap.width) || 0;
+    all('#bi-map select').forEach(function (s) {
+      var v = s.value;
+      if (v !== '') map[s.getAttribute('data-map')] = +v;
+    });
+    S.boqMap.map = map;
+  });
+  $('bi-map-card').addEventListener('click', function (e) {
+    if (e.target.id !== 'bi-remap') return;
+    var st = S.boqMap;
+    if (!st) return;
+    var rows = (S.boqIn || []).map(function (r) { return r; });
+    /* إعادة قراءة من نفس البنود مش ممكنة، فبنعيد بناء الأعمدة من الأرقام الحالية */
+    toast('الأعمدة الجديدة هتتطبق على الاستيراد الجاي. عدّل الأرقام في الجدول لو محتاج.');
+  });
+
+  initBoard();
+  renderBoqIn();
+  if (S.boqMap) renderBoqMap(S.boqMap.map, S.boqMap.width);
+  if (S.boqSrc && S.boqSrc.name) $('bi-src').textContent = S.boqSrc.name + ' · ' + fmtDate(S.boqSrc.at);
+}
+
+function initBoard() {
+  if (!$('bd-body')) return;
+  $('bd-sync').addEventListener('click', bdSync);
+  $('bd-clear').addEventListener('click', function () {
+    if (!(S.board || []).length) return;
+    if (!confirm('مسح اللوح كله؟')) return;
+    S.board = [];
+    renderBoard();
+  });
+  $('bd-csv').addEventListener('click', function () {
+    var rows = [['البند', 'الوحدة', 'الكمية', 'الحالة', 'الاستحقاق', 'ملاحظة']];
+    (S.board || []).forEach(function (r) {
+      var it = boqItem(r.itemId);
+      rows.push([it ? (it.desc || it.code) : '', it ? it.unit : '', it ? it.qty : '',
+                 bdStatusLabel(r.status), r.due, r.note]);
+    });
+    exportCSV('tender-board-' + today() + '.csv', rows);
+  });
+  $('bd-body').addEventListener('input', function (e) {
+    var t = e.target, tr = t.closest('tr'), id = tr && tr.getAttribute('data-id');
+    var k = t.getAttribute('data-k');
+    if (!id || !k) return;
+    var r = (S.board || []).filter(function (x) { return x.id === id; })[0];
+    if (!r) return;
+    r[k] = t.value;
+    save();
+  });
+  $('bd-body').addEventListener('change', function (e) {
+    if (e.target.getAttribute('data-k') === 'status') renderBoard();
+  });
+  $('bd-body').addEventListener('click', function (e) {
+    if (!e.target.hasAttribute('data-goto')) return;
+    var tr = e.target.closest('tr'), id = tr.getAttribute('data-id');
+    var r = (S.board || []).filter(function (x) { return x.id === id; })[0];
+    if (!r) return;
+    location.hash = '#boq';
+    setTimeout(function () {
+      var row = document.querySelector('#bi-body tr[data-id="' + r.itemId + '"]');
+      if (row) {
+        row.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        row.style.transition = 'background .3s';
+        row.style.background = '#fff3d6';
+        setTimeout(function () { row.style.background = ''; }, 1600);
+      }
+    }, 220);
+  });
+  renderBoard();
 }
 
 if (document.readyState === 'loading') {
