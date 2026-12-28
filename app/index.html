@@ -1450,6 +1450,7 @@ function initHashTab() {
   function go() {
     var want = (location.hash || '').replace('#', '');
     if (!want) return;
+    if (want === 'board') want = 'takeoff';
     var b = document.querySelector('#tabs button[data-tab="' + want + '"]');
     if (b && !b.classList.contains('active')) b.click();
   }
