@@ -386,14 +386,24 @@ tr.row-warn td{background:#fff8ea}
 
 /* ---------- تبويبة واحدة فوق + خطوات جوّه ---------- */
 .dept-bar{
-  display:flex; gap:4px; padding:0 14px; background:#0b2f52;
-  border-top:1px solid rgba(255,255,255,.12);
+  display:flex; align-items:center; justify-content:space-between; gap:14px;
+  padding:0 16px; background:#0b2f52; border-top:1px solid rgba(255,255,255,.14);
+  min-height:46px;
 }
 .dept-bar .dept-tab{
-  display:inline-flex; align-items:center; gap:8px;
-  padding:12px 20px 10px; color:#fff; text-decoration:none; font-weight:700; font-size:15px;
-  border-bottom:3px solid #b9761c; background:rgba(255,255,255,.06);
-  border-radius:10px 10px 0 0;
+  display:inline-flex; align-items:center; gap:9px;
+  padding:11px 2px 9px; color:#fff; text-decoration:none; font-weight:700; font-size:15.5px;
+  border-bottom:3px solid #b9761c; letter-spacing:.2px;
+}
+.dept-bar .dept-tab::before{
+  content:""; width:9px; height:9px; border-radius:2px; background:#b9761c; display:inline-block;
+}
+.dept-bar .dept-proj{
+  color:rgba(255,255,255,.82); font-size:13px; font-weight:600;
+  max-width:60%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.dept-bar .dept-proj:not(:empty)::before{
+  content:"المشروع الحالي: "; color:rgba(255,255,255,.55); font-weight:500;
 }
 .steps{
   position:sticky; top:0; z-index:22; display:flex; gap:8px; align-items:center;
@@ -437,6 +447,8 @@ tr.row-warn td{background:#fff8ea}
   .dept-bar .dept-tab{ padding:10px 16px 8px; font-size:14px; }
 }
 #panel-docs .fld select, #panel-docs .fld input { width: 100%; }
+.toast{ bottom: 84px; }
+@media (max-width:640px){ .toast{ top:0; bottom:auto; } }
 
 </style>
 </head>
@@ -480,9 +492,10 @@ tr.row-warn td{background:#fff8ea}
       <button class="btn small ghost" id="btnBackup">نسخة احتياطية</button>
     </div>
   </div>
-  <nav class="dept-bar" id="deptbar">
-    <a class="dept-tab active" href="#project" data-dept="tender">التندر</a>
-  </nav>
+  <div class="dept-bar" id="deptbar">
+    <a class="dept-tab active" href="#project" data-dept="tender">قسم التندر</a>
+    <span class="dept-proj" id="deptProj"></span>
+  </div>
 </header>
 
 <main>
@@ -3769,6 +3782,8 @@ function renderProject() {
     }).join('');
   }
   $('pj-docs-count').textContent = docs.length ? arN(docs.length, AR.doc) : '';
+  var dp = $('deptProj');
+  if (dp) dp.textContent = p.name || '';
 
   $('pj-refs').innerHTML = EG_REFS.map(function (r) {
     return '<div class="wline"><span><b>' + r.t + '</b><br><small class="kv">' + r.d + '</small></span><span></span></div>';
