@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-title-en="M.Samy AI — Technical office tools">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>M.Samy AI — Technical office tools</title>
-<meta name="description" content="أداة حصر كميات وتحليل أسعار للمهندس المدني، وخدمات مكتب فني: جداول كميات، مقايسات، ومراجعة مستخلصات. ملف واحد يشتغل أوفلاين.">
+<meta name="description" content="أدوات مكتب فني للمهندس المدني: حصر كميات وتحليل أسعار، وأقسام للمقايسات والتندر. أدوات مجانية بتشتغل أوفلاين.">
 <meta name="theme-color" content="#0b2f52">
 <meta property="og:title" content="M.Samy AI — Technical office tools">
-<meta property="og:description" content="حصر الكميات وتحليل الأسعار في شاشة واحدة. أداة مجانية بتشتغل أوفلاين.">
+<meta property="og:description" content="أدوات مكتب فني للمهندس المدني: حصر كميات وتحليل أسعار، وأقسام للمقايسات والتندر. أدوات مجانية بتشتغل أوفلاين.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/img/og.png">
 <link rel="icon" href="icons/favicon.ico" sizes="16x16 32x32 48x48">
@@ -17,180 +17,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
-<style>
-:root{
-  --navy:#0b2f52; --navy-2:#124a7c; --navy-3:#155a94;
-  --gold:#b9761c; --gold-soft:#f6e7cf;
-  --ink:#16283a; --muted:#5a6b7c; --line:#e2e8ef;
-  --bg:#ffffff; --bg-2:#f4f7fa; --radius:16px;
-  --font:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;
-  --wrap:1140px;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.75;
-  -webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block}
-a{color:inherit;text-decoration:none}
-h1,h2,h3{margin:0;line-height:1.35;letter-spacing:-.2px}
-p{margin:0}
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 22px}
-
-/* ---------- top bar ---------- */
-.top{position:sticky;top:0;z-index:40;background:rgba(11,47,82,.96);backdrop-filter:blur(8px);
-  border-bottom:1px solid rgba(255,255,255,.1)}
-.top .wrap{display:flex;align-items:center;gap:18px;height:72px}
-.brand{display:flex;align-items:center;gap:14px;min-width:0;color:#fff}
-.brand .mark{flex:0 0 auto;line-height:0}
-.brand .mark svg{display:block;height:46px;width:auto}
-.brand-txt{border-inline-start:1px solid rgba(255,255,255,.2);padding-inline-start:14px;min-width:0}
-.brand b{display:block;font-size:16px;font-weight:700;direction:ltr;text-align:start}
-.brand span{display:block;font-size:11.5px;color:rgba(255,255,255,.7);margin-top:-2px}
-.nav{display:flex;align-items:center;gap:22px;margin-inline-start:auto;font-size:14px;color:rgba(255,255,255,.85)}
-.nav a:hover{color:#fff}
-.top-actions{display:flex;align-items:center;gap:10px}
-.lang{border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-family:inherit;
-  font-size:12.5px;font-weight:600;border-radius:8px;padding:6px 10px;cursor:pointer;letter-spacing:.4px}
-.lang:hover{background:rgba(255,255,255,.12)}
-
-/* ---------- buttons ---------- */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;
-  font-family:inherit;font-size:14.5px;font-weight:700;padding:11px 20px;cursor:pointer;border:1px solid transparent;
-  transition:transform .15s ease, background .15s ease, box-shadow .15s ease}
-.btn:hover{transform:translateY(-1px)}
-.btn-gold{background:var(--gold);color:#fff;box-shadow:0 6px 18px rgba(185,118,28,.25)}
-.btn-gold:hover{background:#a5670f}
-.btn-navy{background:var(--navy);color:#fff}
-.btn-navy:hover{background:var(--navy-2)}
-.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
-.btn-ghost:hover{background:rgba(255,255,255,.12)}
-.btn-line{background:#fff;color:var(--navy);border-color:var(--line)}
-.btn-line:hover{border-color:#c9d4df}
-
-/* ---------- hero ---------- */
-.hero{background:linear-gradient(140deg,#0b2f52 0%,#124a7c 55%,#155a94 100%);color:#fff;
-  padding:64px 0 78px;position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;inset-inline-start:-140px;top:-120px;width:420px;height:420px;
-  background:radial-gradient(circle,rgba(185,118,28,.22),transparent 68%);pointer-events:none}
-.hero .wrap{display:grid;grid-template-columns:1.02fr .98fr;gap:46px;align-items:center;position:relative}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;
-  color:#f3d9b4;background:rgba(185,118,28,.16);border:1px solid rgba(185,118,28,.4);
-  padding:5px 12px;border-radius:999px;margin-bottom:18px}
-.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--gold);display:block}
-.hero h1{font-size:clamp(28px,3.5vw,44px);font-weight:900;margin-bottom:16px}
-.hero p.lead{font-size:clamp(15px,1.5vw,17.5px);color:rgba(255,255,255,.84);max-width:34em}
-.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.hero-facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;font-size:12.8px;color:rgba(255,255,255,.72)}
-.hero-facts span{display:inline-flex;align-items:center;gap:7px}
-.hero-facts svg{color:#7fc79a}
-
-.shot{position:relative}
-.shot .frame{background:#fff;border-radius:12px;padding:7px;box-shadow:0 26px 60px rgba(0,0,0,.34)}
-.shot .frame .bar{display:flex;gap:5px;padding:2px 4px 7px}
-.shot .frame .bar i{width:8px;height:8px;border-radius:50%;background:#d7dee6;display:block}
-.shot .frame img{border-radius:7px;border:1px solid #e6ebf1}
-.shot .phone{position:absolute;inset-inline-end:-10px;bottom:-22px;width:104px;border-radius:14px;
-  border:4px solid #0b2136;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.4);background:#0b2136}
-.shot .phone img{border-radius:10px}
-
-/* ---------- sections ---------- */
-section{padding:74px 0}
-section[id]{scroll-margin-top:82px}
-.sec-head{max-width:46em;margin-bottom:38px}
-.kicker{font-size:12.5px;font-weight:700;color:var(--gold);letter-spacing:.6px;margin-bottom:10px}
-h2{font-size:clamp(23px,2.6vw,32px);font-weight:900}
-.sec-head p{color:var(--muted);font-size:15.5px;margin-top:12px}
-.alt{background:var(--bg-2)}
-
-.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;
-  transition:box-shadow .18s ease, transform .18s ease, border-color .18s ease}
-.card:hover{box-shadow:0 14px 34px rgba(16,42,67,.09);transform:translateY(-2px);border-color:#cfdae5}
-.card .ico{width:44px;height:44px;border-radius:11px;background:var(--gold-soft);color:var(--gold);
-  display:flex;align-items:center;justify-content:center;margin-bottom:14px}
-.card h3{font-size:18px;font-weight:700;margin-bottom:8px}
-.card p{color:var(--muted);font-size:14.5px}
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
-.chip{font-size:11.8px;font-weight:600;color:var(--navy);background:#eef3f8;border:1px solid #dde7f0;
-  padding:3px 9px;border-radius:999px}
-
-/* screens */
-.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-.shots figure{margin:0}
-.shots .pic{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;
-  box-shadow:0 10px 26px rgba(16,42,67,.07)}
-.shots img{border-radius:7px}
-.shots figcaption{margin-top:10px;font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center}
-.shots figcaption b{color:var(--ink);font-weight:700}
-
-/* offline */
-.three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.mini{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
-.mini h3{font-size:15.5px;font-weight:700;margin-bottom:6px}
-.mini p{color:var(--muted);font-size:14px}
-.mini .n{font-size:11.5px;font-weight:700;color:var(--gold);letter-spacing:.5px;margin-bottom:8px}
-
-/* services */
-.svc{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.svc .card{display:flex;gap:14px;padding:20px}
-.svc .ico{margin:0;flex:0 0 auto;width:40px;height:40px}
-.svc h3{font-size:16.5px}
-.svc p{font-size:14px;margin-top:4px}
-
-/* about + contact */
-.about{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
-.about .note{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px}
-.about .note ul{margin:0;padding-inline-start:18px;color:var(--muted);font-size:14.5px}
-.about .note li{margin-bottom:8px}
-.contact{background:linear-gradient(140deg,#0b2f52,#155a94);color:#fff;border-radius:22px;padding:44px;
-  display:grid;grid-template-columns:1fr auto;gap:26px;align-items:center}
-.contact h2{font-size:clamp(22px,2.4vw,30px)}
-.contact p{color:rgba(255,255,255,.8);margin-top:10px;font-size:15px;max-width:34em}
-.contact-actions{display:flex;flex-direction:column;gap:10px;min-width:200px}
-.contact-actions .btn{width:100%}
-.contact a.mail{font-size:13px;color:rgba(255,255,255,.7);text-align:center;margin-top:2px}
-
-footer{padding:30px 0 40px;color:var(--muted);font-size:13px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-footer .fmark{display:flex;align-items:center;gap:10px;color:var(--navy);font-weight:700}
-footer .fmark svg{height:30px;width:auto}
-
-@media (max-width:960px){
-  .hero .wrap{grid-template-columns:1fr;gap:34px}
-  .hero{padding:44px 0 64px}
-  .shot .phone{width:92px;inset-inline-end:-6px;bottom:-18px}
-  .nav{display:none}
-  .about{grid-template-columns:1fr;gap:26px}
-  .contact{grid-template-columns:1fr;padding:30px}
-  .contact-actions{flex-direction:row;flex-wrap:wrap;min-width:0}
-  .contact .mail{display:none}
-  .contact-actions .btn{width:auto;flex:1 1 160px}
-}
-@media (max-width:720px){
-  section{padding:52px 0}
-  .cards,.shots,.three,.svc{grid-template-columns:1fr}
-  .top .wrap{height:62px;gap:8px}
-  .brand{gap:9px}
-  .brand .mark svg{height:36px}
-  .brand-txt{padding-inline-start:9px}
-  .brand b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .brand-txt span{display:none}
-  .top-actions{gap:7px}
-  .top-actions .btn{padding:8px 11px;font-size:12.2px;white-space:nowrap}
-  .lang{padding:5px 8px;font-size:11.5px}
-  .hero-facts{gap:6px 14px;font-size:12px}
-  .shot .phone{display:none}
-}
-@media (prefers-reduced-motion: reduce){
-  *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
-}
-</style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="M.Samy AI">
+    <a class="brand" href="index.html" aria-label="M.Samy AI">
       <span class="mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="75 212 874 574" width="874" height="574" role="img" aria-label="M.Samy AI"><style>
   .hm-beam{transform-box:fill-box;transform-origin:50% 50%;animation:hm-growx .46s cubic-bezier(.22,.9,.24,1) both;}
   .hm-col{transform-box:fill-box;transform-origin:50% 0%;animation:hm-growy .46s cubic-bezier(.22,.9,.24,1) both;}
@@ -222,10 +55,9 @@ footer .fmark svg{height:30px;width:auto}
       </span>
     </a>
     <nav class="nav">
-      <a href="#tool" data-en="The tool">الأداة</a>
-      <a href="#screens" data-en="Screens">الشاشات</a>
-      <a href="#services" data-en="Services">الخدمات</a>
-      <a href="#contact" data-en="Contact">تواصل</a>
+      <a href="index.html#departments" data-en="Departments">الأقسام</a>
+      <a href="index.html#services" data-en="Services">الخدمات</a>
+      <a href="index.html#contact" data-en="Contact">تواصل</a>
     </nav>
     <div class="top-actions">
       <button class="lang" id="lang" type="button" aria-label="English">EN</button>
@@ -233,18 +65,16 @@ footer .fmark svg{height:30px;width:auto}
     </div>
   </div>
 </header>
-
 <main id="top">
-
 <section class="hero">
   <div class="wrap">
     <div>
-      <span class="eyebrow"><i></i><span data-en="Free tool · one file · works offline">أداة مجانية · ملف واحد · بتشتغل أوفلاين</span></span>
-      <h1 data-en="Quantity takeoff and price analysis on one screen.">حصر الكميات وتحليل الأسعار في شاشة واحدة.</h1>
-      <p class="lead" data-en="A tool for the civil engineer: type the dimensions, see the quantity and the formula it came from, and price the item — without opening Excel.">أداة للمهندس المدني: تدخل الأبعاد، تشوف الكمية والصيغة اللي اتحسبت بيها، وتطلع سعر البند — من غير ما تفتح Excel.</p>
+      <span class="eyebrow"><i></i><span data-en="Free tools · one file · work offline">أدوات مجانية · ملف واحد · بتشتغل أوفلاين</span></span>
+      <h1 data-en="A technical office, department by department.">مكتب فني، قسم ورا قسم.</h1>
+      <p class="lead" data-en="Each department holds its own tools. The tender department is open now with takeoff and price analysis running; the BOQ and the tender board are next.">كل قسم فيه أدواته. قسم التندر مفتوح دلوقتي وفيه حصر الكميات وتحليل الأسعار شغالين، والمقايسة ولوح التندر جايين بعده.</p>
       <div class="hero-cta">
         <a class="btn btn-gold" href="app/index.html" data-en="Open the tool">افتح الأداة</a>
-        <a class="btn btn-ghost" href="#screens" data-en="See the screens">شوف الشاشات</a>
+        <a class="btn btn-ghost" href="#departments" data-en="See the departments">شوف الأقسام</a>
       </div>
       <div class="hero-facts">
         <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg><span data-en="No install">مفيش تثبيت</span></span>
@@ -262,71 +92,37 @@ footer .fmark svg{height:30px;width:auto}
   </div>
 </section>
 
-<section id="tool">
+<section id="departments">
   <div class="wrap">
     <div class="sec-head">
-      <div class="kicker" data-en="THE TOOL">الأداة</div>
-      <h2 data-en="Four tabs. One job: the numbers you can defend.">أربع تبويبات، وشغل واحد: أرقام تقدر تدافع عنها.</h2>
-      <p data-en="Every line in the takeoff sheet carries the formula it came from, so you can check the number with your own hand instead of trusting it.">كل سطر في جدول الكميات جنبه الصيغة اللي اتحسب بيها، تراجع الرقم بإيدك بدل ما تثق فيه على العميان.</p>
+      <div class="kicker" data-en="DEPARTMENTS">الأقسام</div>
+      <h2 data-en="Each department, its own tools.">كل قسم، وأدواته.</h2>
+      <p data-en="The site is built as departments so it grows without breaking: a new department is a new page, and its tools sit inside it.">الموقع مبني أقسام عشان يكبر من غير ما يتكسر: القسم الجديد صفحة جديدة، وأدواته جواه.</p>
     </div>
-    <div class="cards">
-      <article class="card">
-        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 20h18M6 20V9l6-5 6 5v11M10 20v-5h4v5"/></svg></div>
-        <h3 data-en="Quantity takeoff">حصر الكميات</h3>
-        <p data-en="Six calculators: concrete, steel, masonry, plaster, paint, tiles. Each one writes a line into one takeoff sheet.">ست حاسبات: خرسانة، حديد، مباني، محارة، دهانات، بلاط. كل حاسبة بتحط سطر في جدول كميات واحد.</p>
-        <div class="chips"><span class="chip" data-en="6 calculators">٦ حاسبات</span><span class="chip" data-en="Formula shown">الصيغة ظاهرة</span><span class="chip" data-en="Totals by unit">إجماليات بالوحدات</span></div>
-      </article>
-      <article class="card">
-        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5m0 14h16M8 15V9m4 6V6m4 9v-4"/></svg></div>
-        <h3 data-en="Price analysis">تحليل الأسعار</h3>
-        <p data-en="Material with its consumption rate, labour, equipment, overheads, profit, tax — line by line up to the unit rate and the item total.">مواد بمعدل استهلاك، مصنعية، معدات، مصاريف، ربح، ضريبة — الحساب سطر بسطر لحد سعر الوحدة وإجمالي البند.</p>
-        <div class="chips"><span class="chip" data-en="Unit rate">سعر الوحدة</span><span class="chip" data-en="Item total">إجمالي البند</span><span class="chip" data-en="Tax">ضريبة</span></div>
-      </article>
-      <article class="card">
-        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4zM4 9h16M9 9v10"/></svg></div>
-        <h3 data-en="Price library">مكتبة الأسعار</h3>
-        <p data-en="Every price with its date. Save the set and load it again later, and keep the old price as your reference.">كل سعر بتاريخه. تحفظ المجموعة وتحمّلها تاني، والسعر القديم يفضل مرجعك.</p>
-        <div class="chips"><span class="chip" data-en="Price history">تاريخ السعر</span><span class="chip" data-en="Save and load">حفظ وتحميل</span></div>
-      </article>
-      <article class="card">
-        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 6.5A5.5 5.5 0 1 0 12 17.5 5.5 5.5 0 0 0 12 6.5zM12 3v2m0 14v2M3 12h2m14 0h2"/></svg></div>
-        <h3 data-en="The guide">الدليل</h3>
-        <p data-en="A short explanation inside the tool for every calculator, so whoever opens it the first time can go without asking.">شرح مختصر جوه الأداة لكل حاسبة، عشان اللي يمسكها أول مرة يمشي من غير ما يسأل.</p>
-        <div class="chips"><span class="chip" data-en="Inside the tool">جوه الأداة</span><span class="chip" data-en="Arabic first">عربي أول</span></div>
-      </article>
+    <div class="depts">
+      <a class="dept" href="tender/index.html">
+        <span class="big"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="19" cy="17" r="2.4"/></svg></span>
+        <div>
+          <h3 data-en="Tender Department">قسم التندر</h3>
+          <p data-en="BOQ, tender board, price analysis and quantity takeoff in one place.">المقايسة، لوح التندر، تحليل الأسعار، وحصر الكميات في مكان واحد.</p>
+          <div class="meta">
+            <span class="chip" data-en="4 tools">٤ أدوات</span>
+            <span class="chip" data-en="2 running now">٢ شغالين دلوقتي</span>
+          </div>
+        </div>
+        <span class="go" data-en="Open →">افتح ←</span>
+      </a>
+      <div class="dept soon">
+        <div>
+          <b data-en="Next department">القسم الجاي</b>
+          <p data-en="The place is held. A new department is a page with its own tools.">المكان محجوز. أي قسم جديد بيبقى صفحة بأدواته.</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="screens" class="alt">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="kicker" data-en="THE SCREENS">الشاشات</div>
-      <h2 data-en="This is it, as it runs.">دي هي، زي ما بتشتغل.</h2>
-      <p data-en="Real screenshots from the tool, not a mockup.">لقطات حقيقية من الأداة، مش رسم توضيحي.</p>
-    </div>
-    <div class="shots">
-      <figure>
-        <div class="pic"><img src="assets/img/tool-takeoff.png" alt="حصر الكميات" loading="lazy"></div>
-        <figcaption><b data-en="Takeoff">حصر الكميات</b> — <span data-en="concrete, steel, masonry, plaster, paint, tiles">خرسانة، حديد، مباني، محارة، دهانات، بلاط</span></figcaption>
-      </figure>
-      <figure>
-        <div class="pic"><img src="assets/img/tool-pricing.png" alt="تحليل الأسعار" loading="lazy"></div>
-        <figcaption><b data-en="Price analysis">تحليل الأسعار</b> — <span data-en="materials, labour, equipment, tax">مواد، مصنعية، معدات، ضريبة</span></figcaption>
-      </figure>
-      <figure>
-        <div class="pic"><img src="assets/img/tool-library.png" alt="مكتبة الأسعار" loading="lazy"></div>
-        <figcaption><b data-en="Price library">مكتبة الأسعار</b> — <span data-en="every price with its date">كل سعر بتاريخه</span></figcaption>
-      </figure>
-      <figure>
-        <div class="pic"><img src="assets/img/tool-help.png" alt="الدليل" loading="lazy"></div>
-        <figcaption><b data-en="The guide">الدليل</b> — <span data-en="short and inside the tool">مختصر وجوه الأداة</span></figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<section>
+<section class="alt">
   <div class="wrap">
     <div class="sec-head">
       <div class="kicker" data-en="OFFLINE">أوفلاين</div>
@@ -352,12 +148,12 @@ footer .fmark svg{height:30px;width:auto}
   </div>
 </section>
 
-<section id="services" class="alt">
+<section id="services">
   <div class="wrap">
     <div class="sec-head">
       <div class="kicker" data-en="THE OFFICE">المكتب الفني</div>
       <h2 data-en="What the office does.">شغل المكتب.</h2>
-      <p data-en="The tool came out of this work. The office does the whole job when you need it done for you.">الأداة خرجت من الشغل ده. والمكتب بيعمل الشغل كامل لما تحتاجه جاهز.</p>
+      <p data-en="The tools came out of this work. The office does the whole job when you need it done for you.">الأدوات خرجت من الشغل ده. والمكتب بيعمل الشغل كامل لما تحتاجه جاهز.</p>
     </div>
     <div class="svc">
       <article class="card">
@@ -392,12 +188,12 @@ footer .fmark svg{height:30px;width:auto}
   </div>
 </section>
 
-<section>
+<section class="alt">
   <div class="wrap about">
     <div>
       <div class="kicker" data-en="ABOUT">عن المكتب</div>
       <h2 data-en="Eng Mohamed Samy">م. محمد سامي</h2>
-      <p style="color:var(--muted);margin-top:14px;font-size:15.5px" data-en="A technical office for civil works: quantities, prices and the paperwork that goes with them. The tool on this page is the same one used in the work, published so any engineer can use it for free.">مكتب فني لأعمال المدني: كميات وأسعار والورق اللي بيتبعها. والأداة اللي في الصفحة دي هي نفسها اللي بتشتغل بيها في الشغل، ومنشورة عشان أي مهندس يستخدمها ببلاش.</p>
+      <p style="color:var(--muted);margin-top:14px;font-size:15.5px" data-en="A technical office for civil works: quantities, prices and the paperwork that goes with them. The tools on this site are the same ones used in the work, published so any engineer can use them for free.">مكتب فني لأعمال المدني: كميات وأسعار والورق اللي بيتبعها. والأدوات اللي على الموقع هي نفسها اللي بتشتغل بيها في الشغل، ومنشورة عشان أي مهندس يستخدمها ببلاش.</p>
     </div>
     <div class="note">
       <ul>
@@ -424,13 +220,11 @@ footer .fmark svg{height:30px;width:auto}
     </div>
   </div>
 </section>
-
 </main>
-
 <footer>
   <div class="wrap">
     <span class="fmark">
-      <svg viewBox="75 212 874 574" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="75 212 874 574"><g class="p-beam"><path fill-rule="evenodd" fill="#0b2f52" d="M135,253 h513 v42 h-513 Z M147.18,265.18 h488.64 v17.64 h-488.64 Z"/></g><g class="p-col p-col-1"><path fill-rule="evenodd" fill="#0b2f52" d="M135,295 h123 v453 h-123 Z M157,317 h79 v409 h-79 Z"/></g><g class="p-col p-col-2"><path fill-rule="evenodd" fill="#0b2f52" d="M525,295 h123 v453 h-123 Z M547,317 h79 v409 h-79 Z"/></g><g class="p-dots"><circle class="p-dot" cx="171.90" cy="321.00" r="11" fill="#b9761c"/><circle class="p-dot" cx="171.90" cy="421.25" r="11" fill="#b9761c"/><circle class="p-dot" cx="171.90" cy="521.50" r="11" fill="#b9761c"/><circle class="p-dot" cx="171.90" cy="621.75" r="11" fill="#b9761c"/><circle class="p-dot" cx="171.90" cy="722.00" r="11" fill="#b9761c"/><circle class="p-dot" cx="221.10" cy="321.00" r="11" fill="#b9761c"/><circle class="p-dot" cx="221.10" cy="421.25" r="11" fill="#b9761c"/><circle class="p-dot" cx="221.10" cy="521.50" r="11" fill="#b9761c"/><circle class="p-dot" cx="221.10" cy="621.75" r="11" fill="#b9761c"/><circle class="p-dot" cx="221.10" cy="722.00" r="11" fill="#b9761c"/><circle class="p-dot" cx="561.90" cy="321.00" r="11" fill="#b9761c"/><circle class="p-dot" cx="561.90" cy="421.25" r="11" fill="#b9761c"/><circle class="p-dot" cx="561.90" cy="521.50" r="11" fill="#b9761c"/><circle class="p-dot" cx="561.90" cy="621.75" r="11" fill="#b9761c"/><circle class="p-dot" cx="561.90" cy="722.00" r="11" fill="#b9761c"/><circle class="p-dot" cx="611.10" cy="321.00" r="11" fill="#b9761c"/><circle class="p-dot" cx="611.10" cy="421.25" r="11" fill="#b9761c"/><circle class="p-dot" cx="611.10" cy="521.50" r="11" fill="#b9761c"/><circle class="p-dot" cx="611.10" cy="621.75" r="11" fill="#b9761c"/><circle class="p-dot" cx="611.10" cy="722.00" r="11" fill="#b9761c"/></g><g class="p-moment"><path class="moment" pathLength="1" d="M258,295 C325.551,523.96 457.449,523.96 525,295 C457.449,523.96 325.551,523.96 258,295" fill="none" stroke="#b9761c" stroke-width="21"/></g><g class="p-road"><mask id="road1" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><rect x="0" y="0" width="1024" height="1024" fill="#fff"/><path d="M868.25,328 H768.5 A99.75,99.75 0 0 0 768.5,527.5 A99.75,99.75 0 0 1 768.5,727 H668.75" fill="none" stroke="#000" stroke-width="22.2" stroke-linecap="butt" stroke-linejoin="round"/></mask><path d="M868.25,328 H768.5 A99.75,99.75 0 0 0 768.5,527.5 A99.75,99.75 0 0 1 768.5,727 H668.75" fill="none" stroke="#0b2f52" stroke-width="42" stroke-linecap="butt" stroke-linejoin="round" mask="url(#road1)"/><path class="dash" d="M868.25,328 H768.5 A99.75,99.75 0 0 0 768.5,527.5 A99.75,99.75 0 0 1 768.5,727 H668.75" fill="none" stroke="#b9761c" stroke-width="13.86" stroke-linecap="butt" stroke-dasharray="34 30"/></g></svg></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="75 212 874 574"><g class="p-beam"><path fill-rule="evenodd" fill="#0b2f52" d="M135,253 h513 v42 h-513 Z M147.18,265.18 h488.64 v17.64 h-488.64 Z"/></g><g class="p-col p-col-1"><path fill-rule="evenodd" fill="#0b2f52" d="M135,295 h123 v453 h-123 Z M157,317 h79 v409 h-79 Z"/></g><g class="p-col p-col-2"><path fill-rule="evenodd" fill="#0b2f52" d="M525,295 h123 v453 h-123 Z M547,317 h79 v409 h-79 Z"/></g><g class="p-dots"><circle class="p-dot" cx="171.90" cy="321.00" r="11" fill="#b9761c"/><circle class="p-dot" cx="171.90" cy="421.25" r="11" fill="#b9761c"/><circle class="p-dot" cx="171.90" cy="521.50" r="11" fill="#b9761c"/><circle class="p-dot" cx="171.90" cy="621.75" r="11" fill="#b9761c"/><circle class="p-dot" cx="171.90" cy="722.00" r="11" fill="#b9761c"/><circle class="p-dot" cx="221.10" cy="321.00" r="11" fill="#b9761c"/><circle class="p-dot" cx="221.10" cy="421.25" r="11" fill="#b9761c"/><circle class="p-dot" cx="221.10" cy="521.50" r="11" fill="#b9761c"/><circle class="p-dot" cx="221.10" cy="621.75" r="11" fill="#b9761c"/><circle class="p-dot" cx="221.10" cy="722.00" r="11" fill="#b9761c"/><circle class="p-dot" cx="561.90" cy="321.00" r="11" fill="#b9761c"/><circle class="p-dot" cx="561.90" cy="421.25" r="11" fill="#b9761c"/><circle class="p-dot" cx="561.90" cy="521.50" r="11" fill="#b9761c"/><circle class="p-dot" cx="561.90" cy="621.75" r="11" fill="#b9761c"/><circle class="p-dot" cx="561.90" cy="722.00" r="11" fill="#b9761c"/><circle class="p-dot" cx="611.10" cy="321.00" r="11" fill="#b9761c"/><circle class="p-dot" cx="611.10" cy="421.25" r="11" fill="#b9761c"/><circle class="p-dot" cx="611.10" cy="521.50" r="11" fill="#b9761c"/><circle class="p-dot" cx="611.10" cy="621.75" r="11" fill="#b9761c"/><circle class="p-dot" cx="611.10" cy="722.00" r="11" fill="#b9761c"/></g><g class="p-moment"><path class="moment" pathLength="1" d="M258,295 C325.551,523.96 457.449,523.96 525,295 C457.449,523.96 325.551,523.96 258,295" fill="none" stroke="#b9761c" stroke-width="21"/></g><g class="p-road"><mask id="road1" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><rect x="0" y="0" width="1024" height="1024" fill="#fff"/><path d="M868.25,328 H768.5 A99.75,99.75 0 0 0 768.5,527.5 A99.75,99.75 0 0 1 768.5,727 H668.75" fill="none" stroke="#000" stroke-width="22.2" stroke-linecap="butt" stroke-linejoin="round"/></mask><path d="M868.25,328 H768.5 A99.75,99.75 0 0 0 768.5,527.5 A99.75,99.75 0 0 1 768.5,727 H668.75" fill="none" stroke="#0b2f52" stroke-width="42" stroke-linecap="butt" stroke-linejoin="round" mask="url(#road1)"/><path class="dash" d="M868.25,328 H768.5 A99.75,99.75 0 0 0 768.5,527.5 A99.75,99.75 0 0 1 768.5,727 H668.75" fill="none" stroke="#b9761c" stroke-width="13.86" stroke-linecap="butt" stroke-dasharray="34 30"/></g></svg>
       <span>M.Samy AI — Technical office tools</span>
     </span>
     <span>© 2026 · <span data-en="All rights reserved">كل الحقوق محفوظة</span></span>
@@ -442,16 +236,18 @@ footer .fmark svg{height:30px;width:auto}
   var btn = document.getElementById('lang');
   var els = Array.prototype.slice.call(document.querySelectorAll('[data-en]'));
   els.forEach(function(e){ if(!e.dataset.ar) e.dataset.ar = e.innerHTML; });
-  var titleAr = document.title, titleEn = 'M.Samy AI — Technical office tools';
-  var metaAr = document.querySelector('meta[name=description]').content;
-  var metaEn = 'Quantity takeoff and price analysis for the civil engineer, and technical office services: BOQ, pricing and payment review.';
+  var tAr = document.title;
+  var tEn = document.documentElement.getAttribute('data-title-en') || document.title;
+  var mEl = document.querySelector('meta[name=description]');
+  var mAr = mEl.content;
+  var mEn = 'Technical office tools for the civil engineer: quantity takeoff, price analysis and tendering.';
   function set(lang){
     var en = lang === 'en';
     document.documentElement.lang = en ? 'en' : 'ar';
     document.documentElement.dir = en ? 'ltr' : 'rtl';
     els.forEach(function(e){ e.innerHTML = en ? e.dataset.en : e.dataset.ar; });
-    document.title = en ? titleEn : titleAr;
-    document.querySelector('meta[name=description]').content = en ? metaEn : metaAr;
+    document.title = en ? tEn : tAr;
+    mEl.content = en ? mEn : mAr;
     btn.textContent = en ? 'ع' : 'EN';
     btn.setAttribute('aria-label', en ? 'العربية' : 'English');
     try { localStorage.setItem('site-lang', en ? 'en' : 'ar'); } catch(e){}

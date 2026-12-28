@@ -1149,6 +1149,17 @@ var TAB_TITLES = {
   help: 'طريقة الحساب'
 };
 
+function initHashTab() {
+  function go() {
+    var want = (location.hash || '').replace('#', '');
+    if (!want) return;
+    var b = document.querySelector('#tabs button[data-tab="' + want + '"]');
+    if (b && !b.classList.contains('active')) b.click();
+  }
+  go();
+  window.addEventListener('hashchange', go);
+}
+
 function initTabs() {
   all('#tabs button').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -2204,6 +2215,7 @@ function renderAll() {
 function init() {
   load();
   initTabs();
+  initHashTab();
   initPrint();
   initTakeoff();
   initPricing();
