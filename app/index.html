@@ -369,6 +369,15 @@ tr.row-warn td{background:#fff8ea}
 #boq-map .fld{margin:0}
 #boq-paste{min-height:76px;font-size:14px}
 
+/* ---------- تبويب المشروع ---------- */
+#panel-project .fld select,
+#panel-project .fld input { width: 100%; }
+#panel-project .bar > .fld { min-width: 220px; }
+#pj-money .wline { align-items: flex-start; gap: 14px; border-bottom: 1px dashed rgba(11,47,82,.12); padding: 7px 0; }
+#pj-money .wline small { line-height: 1.55; }
+#pj-refs .wline { align-items: flex-start; border-bottom: 1px dashed rgba(11,47,82,.12); padding: 7px 0; }
+#pj-select { font-weight: 700; color: #0b2f52; border-color: #155a94; }
+
 </style>
 </head>
 <body>
@@ -412,9 +421,10 @@ tr.row-warn td{background:#fff8ea}
     </div>
   </div>
   <nav class="tabs" id="tabs">
+    <button data-tab="project" class="active">المشروع</button>
     <button data-tab="boq">المقايسة</button>
     <button data-tab="board">لوح التندر</button>
-    <button data-tab="takeoff" class="active">حصر الكميات</button>
+    <button data-tab="takeoff">حصر الكميات</button>
     <button data-tab="pricing">تحليل الأسعار</button>
     <button data-tab="library">مكتبة الأسعار</button>
     <button data-tab="help">الدليل</button>
@@ -427,13 +437,94 @@ tr.row-warn td{background:#fff8ea}
     <div class="kv" id="printMeta"></div>
   </div>
 
+  <!-- ==================== المشروع ==================== -->
+  <section class="tab-panel active" id="panel-project">
+    <div class="notice">
+      <strong>المشروع هو اللي بيجمع كل حاجة.</strong>
+      بترفع مستندات التندر (المقايسة، العقد، كراسة الشروط)، والأداة بتقرا منها البنود.
+      حصر الكميات والتسعير ولوح التندر كلهم بيشتغلوا على بنود المشروع ده بالظبط — البند اللي مش في مستنداته مش هيظهر.
+    </div>
+
+    <div class="card no-print">
+      <div class="card-head"><h2>المشروع الحالي</h2><span class="kv" id="pj-meta"></span></div>
+      <div class="card-body">
+        <div class="bar">
+          <label class="fld" style="flex:2 1 260px"><span>المشروع</span>
+            <select id="pj-select"></select></label>
+          <button class="btn ghost" id="pj-new">مشروع جديد</button>
+          <button class="btn ghost small danger" id="pj-del">حذف المشروع</button>
+        </div>
+        <div class="grid g3" style="margin-top:10px">
+          <label class="fld"><span>اسم المشروع</span><input id="pj-name" type="text" placeholder="مثال: عمارة سكنية — التجمع"></label>
+          <label class="fld"><span>الجهة / العميل</span><input id="pj-client" type="text" placeholder="اسم الجهة صاحبة التندر"></label>
+          <label class="fld"><span>رقم التندر / العقد</span><input id="pj-ref" type="text" placeholder="رقم كراسة الشروط"></label>
+          <label class="fld"><span>تاريخ فتح المظاريف</span><input id="pj-opening" type="date"></label>
+          <label class="fld"><span>القيمة التقديرية (ج.م)</span><input id="pj-value" type="number" min="0" step="0.01" inputmode="decimal" placeholder="الرقم اللي في كراسة الشروط"></label>
+          <label class="fld"><span>صلاحية العطاء (يوم)</span><input id="pj-biddays" type="number" min="45" max="90" step="1" inputmode="numeric" placeholder="45 – 90"></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>مستندات التندر</h2><span class="kv" id="pj-docs-count"></span></div>
+      <div class="card-body">
+        <div class="bar no-print">
+          <label class="fld" style="flex:0 0 auto"><span>ارفع مستند</span>
+            <span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <label class="btn ghost" style="display:inline-flex;align-items:center">اختار ملف
+                <input id="pj-file" type="file" accept=".xlsx,.csv,.txt,.docx,.pdf" multiple style="display:none"></label>
+              <span class="kv" id="pj-file-name"></span>
+            </span></label>
+          <span class="kv" style="flex:1 1 240px">xlsx / csv / docx بتتقرا بنودها آليًا. PDF بيتسجل في المستندات وبتلصق بنوده بنفسك.</span>
+        </div>
+        <div class="kv" id="pj-msg" style="margin-top:6px"></div>
+        <div class="table-wrap" style="margin-top:8px">
+          <table class="min stack">
+            <thead><tr><th>المستند</th><th>النوع</th><th>الحجم</th><th>اتضاف</th><th>البنود</th><th class="no-print"></th></tr></thead>
+            <tbody id="pj-docs"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>فلوس التندر — محسوبة من قيمتك</h2><span class="kv">الأرقام والنسب من نصوص القانون، مش من الذاكرة</span></div>
+      <div class="card-body">
+        <div class="bar">
+          <label class="fld" style="flex:0 0 240px"><span>قيمة العقد / التقديرية (ج.م)</span>
+            <input id="pj-mval" type="number" min="0" step="0.01" inputmode="decimal" placeholder="اكتب الرقم"></label>
+          <label class="fld" style="flex:0 0 220px"><span>حجم المنشأة</span>
+            <select id="pj-msme">
+              <option value="0">منشأة كبيرة</option>
+              <option value="1">صغيرة / متوسطة / متناهية الصغر</option>
+            </select></label>
+        </div>
+        <div id="pj-money" style="margin-top:10px"></div>
+        <p class="kv" style="margin-top:10px">النسب دي من قانون 182/2018 ولائحته 692/2019 وقانون الضريبة 149/2026. لو الجهة حددت رقم أقل في كراسة الشروط، اتبعه — القانون بيحدد الحد الأقصى.</p>
+      </div>
+    </div>
+
+    <details class="card">
+      <summary><span class="calc-ico">§</span> المراجع اللي الأداة بتمشي عليها <small>القانون والأكواد المصرية</small></summary>
+      <div class="card-body" id="pj-refs"></div>
+    </details>
+  </section>
+
   <!-- ==================== حصر الكميات ==================== -->
-  <section class="tab-panel active" id="panel-takeoff">
+  <section class="tab-panel" id="panel-takeoff">
 
     <div class="notice">
       <strong>الحصر هنا حساب هندسي من الأبعاد اللي تدخلها.</strong>
       كل سطر بيتسجل في جدول الكميات ومعاه صيغة الحساب، فتقدر تراجع أي رقم بالآلة الحاسبة.
       الأسعار مش في الشاشة دي — التسعير في تبويب «تحليل الأسعار».
+    </div>
+
+    <div class="card no-print" id="tjump-card">
+      <div class="card-body" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <b id="tjump-n">بنود المشروع</b>
+        <span class="kv">البنود اللي جاية من مستندات المشروع هي أساس الحصر — الحاسبات تحت بتضيف عليها.</span>
+        <button class="btn ghost small" id="tjump">افتح جدول بنود المشروع</button>
+      </div>
     </div>
 
     <!-- خرسانة -->
@@ -704,6 +795,7 @@ tr.row-warn td{background:#fff8ea}
           <label class="fld"><span>مصاريف غير مباشرة % <em class="badge">أنت تحددها</em></span><input id="pc-oh" type="number" min="0" step="0.5" inputmode="decimal" placeholder="0"></label>
           <label class="fld"><span>هامش ربح % <em class="badge">أنت تحددها</em></span><input id="pc-profit" type="number" min="0" step="0.5" inputmode="decimal" placeholder="0"></label>
           <label class="fld"><span>ضريبة % <em class="badge">حسب عقدك</em></span><input id="pc-tax" type="number" min="0" step="0.5" inputmode="decimal" placeholder="0"></label>
+          <label class="fld"><span>بدل هالك على المواد % <em class="badge">تقديرك انت</em></span><input id="pc-waste" type="number" min="0" step="0.5" inputmode="decimal" placeholder="0"></label>
         </div>
         <div class="kv" style="margin-top:8px">النسب تُحسب على التكلفة المباشرة، والربح على التكلفة الكاملة، والضريبة على السعر قبل الضريبة. الخطوات ظاهرة تحت بالتفصيل.</div>
       </div>
@@ -1073,16 +1165,18 @@ function normBand(b) {
     }),
     overhead: b.overhead || 0,
     profit: b.profit || 0,
-    tax: b.tax || 0
+    tax: b.tax || 0,
+    waste: b.waste || 0,
+    fromBoq: b.fromBoq || null
   };
 }
 
 function blankState() {
   var st = {
     v: 1,
-    boq: [],
+    legacyBoq: [],
+    legacyBoard: [],
     boqIn: [],
-    board: [],
     boqMap: null,
     boqSrc: null,
     prices: {},
@@ -1103,9 +1197,11 @@ function load() {
   try {
     var p = JSON.parse(raw);
     S = blankState();
-    if (Array.isArray(p.boq)) S.boq = p.boq;
+    if (Array.isArray(p.boq)) S.legacyBoq = p.boq;
+    if (Array.isArray(p.projects)) S.projects = p.projects;
+    if (p.cur) S.cur = p.cur;
     if (Array.isArray(p.boqIn)) S.boqIn = p.boqIn;
-    if (Array.isArray(p.board)) S.board = p.board;
+    if (Array.isArray(p.board)) S.legacyBoard = p.board;
     if (p.boqMap && p.boqMap.map) S.boqMap = p.boqMap;
     if (p.boqSrc) S.boqSrc = p.boqSrc;
     if (p.prices && typeof p.prices === 'object') S.prices = p.prices;
@@ -1264,6 +1360,7 @@ var TAB_TITLES = {
   pricing: 'تحليل الأسعار',
   library: 'مكتبة الأسعار',
   help: 'طريقة الحساب',
+  project: 'المشروع',
   boq: 'المقايسة',
   board: 'لوح التندر'
 };
@@ -1631,7 +1728,7 @@ function tlAdd() {
 
 /* ---------- جدول الكميات ---------- */
 function addBoqLine(o) {
-  S.boq.push({
+  boqItems().push({
     id: uid('boq'),
     desc: o.desc,
     unit: o.unit,
@@ -1645,13 +1742,13 @@ function addBoqLine(o) {
 
 function renderBoq() {
   var body = $('boq-body');
-  if (!S.boq.length) {
-    body.innerHTML = '<tr><td colspan="6" class="empty">لسه مفيش سطور. احسب أي بند فوق واضغط «أضف إلى جدول الكميات».</td></tr>';
-    $('boq-foot').textContent = 'لسه مفيش سطور.';
+  if (!boqItems().length) {
+    body.innerHTML = '<tr><td colspan="6" class="empty">لسه مفيش بنود في المشروع. استورد المقايسة من تبويب «المقايسة» (xlsx أو csv أو Word)، أو احسب بند من الحاسبات تحت.</td></tr>';
+    $('boq-foot').textContent = 'لسه مفيش بنود في المشروع.';
     $('boq-count').textContent = '0 سطر';
     return;
   }
-  body.innerHTML = S.boq.map(function (r, i) {
+  body.innerHTML = boqItems().map(function (r, i) {
     return '<tr>' +
       '<td class="c idx" data-label="م">' + (i + 1) + '</td>' +
       '<td class="rdesc" data-label="">' + esc(r.desc) + '</td>' +
@@ -1663,20 +1760,22 @@ function renderBoq() {
   }).join('');
 
   var byUnit = {};
-  S.boq.forEach(function (r) {
+  boqItems().forEach(function (r) {
     byUnit[r.unit] = (byUnit[r.unit] || 0) + r.qty;
   });
   var chips = Object.keys(byUnit).map(function (u) {
     return '<span class="chip">' + fmt(byUnit[u], 2) + ' ' + esc(u) + '</span>';
   }).join(' ');
-  $('boq-count').textContent = S.boq.length + ' سطر';
+  $('boq-count').textContent = boqItems().length + ' سطر';
+  var _j = document.getElementById('tjump-n');
+  if (_j) _j.textContent = 'بنود المشروع: ' + boqItems().length + ' بند';
   $('boq-foot').innerHTML = 'إجماليات بالوحدات: ' + chips;
 }
 
 function boqCSV() {
-  if (!S.boq.length) { toast('الجدول فاضي'); return; }
+  if (!boqItems().length) { toast('الجدول فاضي'); return; }
   var rows = [['م', 'البند', 'الوحدة', 'الكمية', 'مصدر الرقم', 'تاريخ الإضافة']];
-  S.boq.forEach(function (r, i) {
+  boqItems().forEach(function (r, i) {
     rows.push([i + 1, r.desc, r.unit, (Math.round(r.qty * 1000) / 1000), r.note, r.at || '']);
   });
   exportCSV('جدول-الكميات-' + stamp() + '.csv', rows);
@@ -1754,16 +1853,18 @@ function initTakeoff() {
   $('boq-body').addEventListener('click', function (e) {
     var id = e.target.getAttribute && e.target.getAttribute('data-boqdel');
     if (!id) return;
-    S.boq = S.boq.filter(function (r) { return r.id !== id; });
+    var _a = boqItems(), _k = -1;
+    for (var _i = 0; _i < _a.length; _i++) if (_a[_i].id === id) { _k = _i; break; }
+    if (_k > -1) _a.splice(_k, 1);
     save();
     renderBoq();
   });
   $('boq-csv').addEventListener('click', boqCSV);
   $('boq-print').addEventListener('click', printTab);
   $('boq-clear').addEventListener('click', function () {
-    if (!S.boq.length) return;
+    if (!boqItems().length) return;
     if (!confirm('مسح كل سطور جدول الكميات؟')) return;
-    S.boq = [];
+    boqItems().length = 0;
     save();
     renderBoq();
     toast('تم مسح الجدول');
@@ -1800,6 +1901,8 @@ function bandTotals(b) {
   });
   var lab = rowsTotal(b.labour);
   var eq = rowsTotal(b.equip);
+  var wasteAmt = matCost * (b.waste || 0) / 100;
+  matCost += wasteAmt;
   var direct = matCost + lab.s + eq.s;
   var oh = direct * (b.overhead || 0) / 100;
   var totalCost = direct + oh;
@@ -1809,7 +1912,7 @@ function bandTotals(b) {
   var unit = preTax + tax;
   var qty = bandQty(b);
   return {
-    matRows: matRows, matCost: matCost, missMat: missMat,
+    matRows: matRows, matCost: matCost, wasteAmt: wasteAmt, missMat: missMat,
     lab: lab, eq: eq, direct: direct, oh: oh, totalCost: totalCost,
     profit: profit, preTax: preTax, tax: tax, unit: unit, qty: qty,
     total: unit * qty,
@@ -1907,6 +2010,7 @@ function renderWorking(b, t) {
       h += wline(lbl, r.amt === null ? '—' : fmt(r.amt, 2));
     });
   }
+  if (b.waste) h += wline('بدل هالك ' + fmt(b.waste, 1) + '% (تقديرك انت، مش من الكود)', fmt(t.wasteAmt, 2));
   h += wline('إجمالي المواد', fmt(t.matCost, 2), 'sub');
 
   h += '<h4 style="margin-top:12px">٢) المصنعية</h4>';
@@ -1990,6 +2094,7 @@ function renderPricing() {
   $('pc-oh').value = b.overhead ? b.overhead : '';
   $('pc-profit').value = b.profit ? b.profit : '';
   $('pc-tax').value = b.tax ? b.tax : '';
+  $('pc-waste').value = b.waste ? b.waste : '';
   var t = bandTotals(b);
   renderWorking(b, t);
   renderSummary();
@@ -2101,7 +2206,7 @@ function initPricing() {
   });
 
   /* النسب */
-  [['pc-oh', 'overhead'], ['pc-profit', 'profit'], ['pc-tax', 'tax']].forEach(function (p) {
+  [['pc-oh', 'overhead'], ['pc-profit', 'profit'], ['pc-tax', 'tax'], ['pc-waste', 'waste']].forEach(function (p) {
     $(p[0]).addEventListener('input', function () {
       activeBand()[p[1]] = num(this);
       var b = activeBand();
@@ -2326,6 +2431,7 @@ function backupExport() {
 
 /* ===================== التشغيل ===================== */
 function renderAll() {
+  renderProject();
   renderBoq();
   renderBoqIn();
   renderBoard();
@@ -2335,12 +2441,14 @@ function renderAll() {
 
 function init() {
   load();
+  projAfterLoad();
   initTabs();
   initHashTab();
   initPrint();
   initTakeoff();
   initPricing();
   initLibrary();
+  initProject();
   initBoq();
   renderAll();
 
@@ -2681,10 +2789,52 @@ function analyseTable(rows) {
   return { headerRow: headerRow, map: map, items: items, skipped: skipped, width: width };
 }
 
+/* ---------- Word (docx): نفس فكرة xlsx، ملف مضغوط جواه XML ---------- */
+function readDocx(buf) {
+  var files = zipEntries(buf);
+  var entry = files['word/document.xml'];
+  if (!entry) return Promise.reject(new Error('NO_DOC'));
+  return entryText(entry).then(function (xml) {
+    var doc = new DOMParser().parseFromString(xml, 'application/xml');
+    if (doc.getElementsByTagName('parsererror').length) throw new Error('XML');
+    var tbls = doc.getElementsByTagName('w:tbl'), best = null;
+    for (var i = 0; i < tbls.length; i++) {
+      var trs = tbls[i].getElementsByTagName('w:tr');
+      if (!best || trs.length > best.length) best = trs;
+    }
+    if (best && best.length) {
+      var rows = [];
+      for (var r = 0; r < best.length; r++) {
+        var tcs = best[r].getElementsByTagName('w:tc'), arr = [];
+        for (var c = 0; c < tcs.length; c++) {
+          var ts = tcs[c].getElementsByTagName('w:t'), txt = '';
+          for (var k = 0; k < ts.length; k++) txt += ts[k].textContent;
+          arr.push(txt.trim());
+        }
+        rows.push(arr);
+      }
+      return rows;
+    }
+    /* مفيش جدول: بنود مكتوبة سطور مفصولة بـ Tab */
+    var ps = doc.getElementsByTagName('w:p'), out = [];
+    for (var j = 0; j < ps.length; j++) {
+      var t2 = ps[j].getElementsByTagName('w:t'), line = '';
+      for (var m = 0; m < t2.length; m++) line += t2[m].textContent;
+      line = line.trim();
+      if (!line) continue;
+      out.push(line.indexOf('\t') > -1 ? line.split('\t') : [line]);
+    }
+    if (!out.length) throw new Error('NO_TABLE');
+    return out;
+  });
+}
+
 /* ---------- رندر المقايسة ---------- */
 function boqItem(id) {
   var f = (S.boqIn || []).filter(function (x) { return x.id === id; });
-  return f[0] || null;
+  if (f[0]) return f[0];
+  var g = boqItems().filter(function (x) { return x.id === id; });
+  return g[0] || null;
 }
 
 function renderBoqIn() {
@@ -2740,13 +2890,14 @@ function boqSay(msg, bad) {
   el.style.color = bad ? '#a3341f' : '';
 }
 
-function boqApply(rows, source) {
+function boqApply(rows, source, append) {
   var res;
   try { res = analyseTable(rows); }
   catch (e) { boqSay('مقدرتش أقرا الجدول: ' + e.message, true); return; }
   if (res.error) { boqSay('الملف فاضي أو مفيش فيه جدول.', true); return; }
   if (!res.items.length) { boqSay('لقيت جدول بس مفيش بنود بكميات أو أسعار. راجع الملف أو الصق البنود.', true); return; }
-  S.boqIn = res.items.map(function (r) { return r; });
+  if (append) S.boqIn = (S.boqIn || []).concat(res.items);
+  else S.boqIn = res.items.map(function (r) { return r; });
   S.boqMap = { map: res.map, width: res.width, headerRow: res.headerRow };
   S.boqSrc = { name: source || '', at: new Date().toISOString() };
   renderBoqMap(res.map, res.width);
@@ -2758,7 +2909,9 @@ function boqApply(rows, source) {
   toast('اتقرأ ' + res.items.length + ' بند');
 }
 
-function boqImportFile(file) {
+function boqImportFile(file, opts) {
+  opts = opts || {};
+  var done = function (n) { if (opts.onDone) opts.onDone(n || 0); };
   var name = file.name || '';
   var ext = (/\.([a-z0-9]+)$/i.exec(name) || [])[1];
   ext = (ext || '').toLowerCase();
@@ -2774,16 +2927,24 @@ function boqImportFile(file) {
       return;
     }
     if (isZip) {
-      readXlsx(buf).then(function (rows) {
-        boqApply(rows, name);
+      var isDocx = /\.[dD][oO][cC][xX]$/.test(name);
+      (isDocx ? readDocx(buf) : readXlsx(buf)).then(function (rows) {
+        var before = (S.boqIn || []).length;
+        boqApply(rows, name, opts.append);
+        done((S.boqIn || []).length - (opts.append ? before : 0));
       }).catch(function (e) {
-        if (e && e.message === 'NOINFLATE') boqSay('المتصفح ده مش بيفك ضغط الملفات. استخدم Chrome أو Edge حديث، أو صدّر الملف CSV.', true);
-        else boqSay('مقدرتش أقرا الملف كـ xlsx. جرّب تصدّره CSV من Excel، أو الصق البنود.', true);
+        if (e && e.message === 'NOINFLATE') { boqSay('المتصفح ده مش بيفك ضغط الملفات. استخدم Chrome أو Edge حديث، أو صدّر الملف CSV.', true); done(0); }
+        else if (e && e.message === 'NO_TABLE') { boqSay('الملف Word بس مفيش فيه جدول بنود. الصق البنود من الملف.', true); done(0); }
+        else { boqSay('مقدرتش أقرا الملف كـ ' + (isDocx ? 'Word' : 'Excel') + '. جرّب تصدّره CSV، أو الصق البنود.', true); done(0); }
       });
       return;
     }
-    try { boqApply(parseDelimited(decodeText(buf)), name); }
-    catch (e) { boqSay('مقدرتش أقرا الملف كنص.', true); }
+    try {
+      var b2 = (S.boqIn || []).length;
+      boqApply(parseDelimited(decodeText(buf)), name, opts.append);
+      done((S.boqIn || []).length - (opts.append ? b2 : 0));
+    }
+    catch (e) { boqSay('مقدرتش أقرا الملف كنص.', true); done(0); }
   };
   fr.onerror = function () { boqSay('الملف مقراش.', true); };
   fr.readAsArrayBuffer(file);
@@ -2793,8 +2954,18 @@ function boqImportFile(file) {
 function boqPushToPricing() {
   var sel = (S.boqIn || []).filter(function (r) { return r.ok; });
   if (!sel.length) { toast('مفيش بنود محددة'); return; }
-  var made = 0;
+  var made = 0, added = 0;
+  var pitems = boqItems();
   sel.forEach(function (r) {
+    if (!pitems.filter(function (x) { return x.id === r.id; }).length) {
+      pitems.push({
+        id: r.id, code: r.code || '', desc: r.desc || '', unit: r.unit || '',
+        qty: r.qty, rate: r.rate, src: (S.boqSrc && S.boqSrc.name) || '',
+        note: 'من المقايسة' + (r.rate != null ? ' · سعر العميل ' + fmtNum(r.rate) : ''),
+        at: new Date().toISOString()
+      });
+      added++;
+    }
     var name = (r.desc || r.code || 'بند').slice(0, 70);
     var band = (r.bandId && bandById(r.bandId)) || (S.bands || []).filter(function (b) { return b.fromBoq === r.id; })[0] || null;
     if (!band) {
@@ -2808,8 +2979,10 @@ function boqPushToPricing() {
   });
   S.activeBand = S.bands[S.bands.length - 1].id;
   renderBoqIn();
+  renderBoq();
+  renderProject();
   renderPricing();
-  toast(made + ' بند اتحول لتحليل الأسعار');
+  toast(added + ' بند دخل المشروع · ' + made + ' بند جديد في التسعير');
 }
 
 /* ---------- لوح التندر ---------- */
@@ -2821,7 +2994,7 @@ function bdStatusLabel(id) {
 function renderBoard() {
   var body = $('bd-body');
   if (!body) return;
-  var rows = S.board || [];
+  var rows = bdRows();
   if (!rows.length) {
     body.innerHTML = '<tr><td colspan="7" class="c" style="padding:18px;color:#6b7a89">' +
       'اللوح فاضي. اضغط «أضف بنود المقايسة» عشان السطور تطلع من المقايسة.</td></tr>';
@@ -2863,14 +3036,14 @@ function renderBoard() {
 }
 
 function bdSync() {
-  var items = (S.boqIn || []).filter(function (r) { return r.ok; });
-  if (!items.length) { toast('مفيش بنود محددة في المقايسة'); return; }
+  var items = boqItems();
+  if (!items.length) { toast('مفيش بنود في المشروع — استورد المقايسة الأول'); return; }
   var have = {};
-  (S.board || []).forEach(function (r) { have[r.itemId] = 1; });
+  bdRows().forEach(function (r) { have[r.itemId] = 1; });
   var added = 0;
   items.forEach(function (it) {
     if (have[it.id]) return;
-    S.board.push({ id: uid('bd'), itemId: it.id, status: 'new', due: '', note: '', qtyAtAdd: it.qty });
+    bdRows().push({ id: uid('bd'), itemId: it.id, status: 'new', due: '', note: '', qtyAtAdd: it.qty });
     added++;
   });
   renderBoard();
@@ -2978,14 +3151,14 @@ function initBoard() {
   if (!$('bd-body')) return;
   $('bd-sync').addEventListener('click', bdSync);
   $('bd-clear').addEventListener('click', function () {
-    if (!(S.board || []).length) return;
+    if (!bdRows().length) return;
     if (!confirm('مسح اللوح كله؟')) return;
-    S.board = [];
+    bdRows().length = 0;
     renderBoard();
   });
   $('bd-csv').addEventListener('click', function () {
     var rows = [['البند', 'الوحدة', 'الكمية', 'الحالة', 'الاستحقاق', 'ملاحظة']];
-    (S.board || []).forEach(function (r) {
+    bdRows().forEach(function (r) {
       var it = boqItem(r.itemId);
       rows.push([it ? (it.desc || it.code) : '', it ? it.unit : '', it ? it.qty : '',
                  bdStatusLabel(r.status), r.due, r.note]);
@@ -2996,7 +3169,7 @@ function initBoard() {
     var t = e.target, tr = t.closest('tr'), id = tr && tr.getAttribute('data-id');
     var k = t.getAttribute('data-k');
     if (!id || !k) return;
-    var r = (S.board || []).filter(function (x) { return x.id === id; })[0];
+    var r = bdRows().filter(function (x) { return x.id === id; })[0];
     if (!r) return;
     r[k] = t.value;
     save();
@@ -3007,7 +3180,7 @@ function initBoard() {
   $('bd-body').addEventListener('click', function (e) {
     if (!e.target.hasAttribute('data-goto')) return;
     var tr = e.target.closest('tr'), id = tr.getAttribute('data-id');
-    var r = (S.board || []).filter(function (x) { return x.id === id; })[0];
+    var r = bdRows().filter(function (x) { return x.id === id; })[0];
     if (!r) return;
     location.hash = '#boq';
     setTimeout(function () {
@@ -3021,6 +3194,266 @@ function initBoard() {
     }, 220);
   });
   renderBoard();
+}
+
+/* ==================================================================
+   المشروع: الحاوية اللي بتجمع مستندات التندر وبنودها.
+   كل الأرقام القانونية هنا في EG_TENDER ومصدرها مكتوب معاها.
+   ================================================================== */
+
+var EG_TENDER = [
+  { k: 'prov',  label: 'التأمين الابتدائي', pct: 1.5, of: 'value',
+    basis: 'قانون 182/2018 م.16 — الحد الأقصى ١٫٥٪ من القيمة التقديرية (٠٫٥٪ للعقارات)، وساري ٣٠ يوم بعد صلاحية العطاء' },
+  { k: 'final', label: 'التأمين النهائي', pct: 5, of: 'value',
+    basis: 'قانون 182/2018 م.40 — ٥٪ من قيمة العقد، خلال ١٠ أيام عمل من الإخطار' },
+  { k: 'adv',   label: 'الدفعة المقدمة', pct: 25, alt: 50, of: 'value',
+    basis: 'قانون 182/2018 م.44 ولائحته م.92 — حتى ٢٥٪، و٥٠٪ للمنشآت الصغيرة والمتوسطة، بضمان بنكي بنفس القيمة' },
+  { k: 'ret',   label: 'المحتجز من المستخلص', pct: 5, of: 'value',
+    basis: 'لائحة 692/2019 م.93 — يصرف ٩٥٪ من قيمة المنفذ و٧٥٪ من المواد المخزنة، والسداد خلال ٦٠ يوم' },
+  { k: 'vat',   label: 'ضريبة القيمة المضافة', pct: 14, of: 'value',
+    basis: 'قانون 67/2016 م.3 كما أعيد إصداره بقانون 149/2026 (الجريدة الرسمية ٢٨ يوليو ٢٠٢٦)' },
+  { k: 'delay', label: 'الحد الأقصى لغرامة التأخير', pct: 10, alt: 15, of: 'value',
+    basis: 'قانون 182/2018 م.48 — ١٠٪ من قيمة العقد لو التأخير لحد ١٠٪ من المدة، و١٥٪ لو زاد' },
+  { k: 'var',   label: 'حد تعديل الكميات', pct: 25, alt: 15, of: 'value',
+    basis: 'قانون 182/2018 م.46 — ±٢٥٪ لكل بند في أعمال المقاولات، ±١٥٪ في غيرها، بنفس الشروط والأسعار' }
+];
+
+var EG_REFS = [
+  { t: 'القانون الحاكم', d: 'قانون 182/2018 بشأن تنظيم التعاقدات التي تبرمها الجهات العامة، المعدل بقانون 188/2020، ولائحته التنفيذية قرار وزير المالية 692/2019. قانون 89/1998 ولائحته 1367/1998 ملغيان — أي نموذج بيستشهد بيهم قديم.' },
+  { t: 'صلاحية العطاء', d: 'من ٤٥ لـ ٩٠ يوم من تاريخ فتح المظروف الفني (م.27)، والتمديد بإخطار قبل الانتهاء بـ١٥ يوم على الأقل مع تمديد التأمين الابتدائي.' },
+  { t: 'المظاريف والتقييم', d: 'مظروف فني ومظروف مالي، جلسة فتح، لجنة بت، وتظلم خلال ٧ أيام للجهة وصورة لمكتب شكاوى التعاقدات العامة بوزارة المالية، وقراراته ملزمة للطرفين (م.5، م.39).' },
+  { t: 'فروق الأسعار', d: 'عقود المقاولات ٦ شهور أو أكتر بتتعدل كل ٣ شهور تعاقدية من تاريخ فتح المظروف الفني، بأرقام نشرات أسعار المنتجين من CAPMAS (م.47).' },
+  { t: 'الضرايب والخصم', d: 'ض.ق.م ١٤٪ (وقانون 149/2026 أعاد إصدارها)، ضريبة شركات ٢٢.٥٪، خصم وإضافة ١٪ مشتريات و٣٪ خدمات و٥٪ عمولة (قرار 405/2018 — مصدر ثانوي، راجع نشرة الوزارة قبل الاعتماد). كل واحدة على أساس مختلف: الضريبة على الفاتورة، الخصم على الدفعة، التأمينات على الأجر، فمتجمعهمش في نسبة واحدة.' },
+  { t: 'مواصفات بنود الأعمال', d: 'الكود المصري 901 و902 لمواصفات ومقايسات بنود الأعمال، ووحدات القياس بتتحدد من كراسة الشروط ودفتر المواصفات لكل تخصص — مش من قاموس عام.' },
+  { t: 'الخرسانة والتحميل', d: 'ECP 203-2020 (تحديث ٢٠٢٣) للخرسانة، ECP 204-2005 للحديد، ECP 205-2001 للأحمال. أي طبعة تانية متكتبش هنا لأنها مش متأكد منها.' },
+  { t: 'الكهرباء والصحي', d: 'ECP 302-2016 (تحديث ٢٠٢٠) للأعمال الكهربائية، ECP 201-2012 للأعمال الصحية. باقي أجزاء الكود مش متأكد من طبعتها، فمش مكتوبة.' },
+  { t: 'الهالك', d: 'مفيش مصدر رسمي مصري بينشر نسب هالك قياسية، والكود بيحدد العمل التام وقياسه مش الهالك. فالهالك في الأداة بدل تحدده أنت لكل بند، ومكتوب عليه إنه تقديرك انت مش نسبة من الكود.' }
+];
+
+/* ---------- المشاريع ---------- */
+function projList() { if (!Array.isArray(S.projects)) S.projects = []; return S.projects; }
+
+function newProject(name) {
+  return {
+    id: uid('pj'), name: name || 'مشروع جديد', client: '', ref: '',
+    opening: '', value: null, bidDays: 60, msme: 0,
+    items: [], board: [], docs: [], createdAt: new Date().toISOString()
+  };
+}
+
+function P() {
+  var l = projList();
+  if (!l.length) l.push(newProject('مشروع ١'));
+  var cur = l.filter(function (x) { return x.id === S.cur; })[0];
+  if (!cur) { cur = l[0]; S.cur = cur.id; }
+  return cur;
+}
+
+function boqItems() { var p = P(); if (!Array.isArray(p.items)) p.items = []; return p.items; }
+function bdRows() { var p = P(); if (!Array.isArray(p.board)) p.board = []; return p.board; }
+
+function projAfterLoad() {
+  var l = projList();
+  if (!l.length) {
+    var p = newProject('مشروع ١');
+    if (Array.isArray(S.legacyBoq)) p.items = p.items.concat(S.legacyBoq);
+    if (Array.isArray(S.legacyBoard)) p.board = p.board.concat(S.legacyBoard);
+    l.push(p);
+  }
+  if (!S.cur || !l.filter(function (x) { return x.id === S.cur; }).length) S.cur = l[0].id;
+  l.forEach(function (p) {
+    if (!Array.isArray(p.items)) p.items = [];
+    if (!Array.isArray(p.board)) p.board = [];
+    if (!Array.isArray(p.docs)) p.docs = [];
+  });
+  delete S.legacyBoq; delete S.legacyBoard;
+}
+
+/* ---------- مستندات ---------- */
+function docKind(name) {
+  var ext = (/\.([a-z0-9]+)$/i.exec(String(name || '')) || [])[1];
+  ext = (ext || '').toLowerCase();
+  if (ext === 'xlsx') return 'xlsx';
+  if (ext === 'csv' || ext === 'txt') return 'csv';
+  if (ext === 'docx') return 'docx';
+  if (ext === 'pdf') return 'pdf';
+  return 'other';
+}
+
+var DOC_LABEL = { xlsx: 'Excel', csv: 'CSV', docx: 'Word', pdf: 'PDF', other: 'ملف' };
+
+function projSay(msg, bad) {
+  var el = $('pj-msg');
+  if (!el) return;
+  el.textContent = msg || '';
+  el.style.color = bad ? '#a3341f' : '';
+}
+
+function projAddFiles(files) {
+  var list = Array.prototype.slice.call(files || []);
+  if (!list.length) return;
+  var parseable = list.filter(function (f) { return docKind(f.name) !== 'pdf' && docKind(f.name) !== 'other'; });
+  var names = list.map(function (f) { return f.name; }).join(' · ');
+  var lbl = $('pj-file-name');
+  if (lbl) lbl.textContent = names;
+  var docs = P().docs;
+  list.forEach(function (f) {
+    docs.push({
+      id: uid('dc'), name: f.name, size: f.size || 0, kind: docKind(f.name),
+      at: new Date().toISOString(), status: 'pending', items: 0
+    });
+  });
+  renderProject();
+  if (!parseable.length) {
+    projSay('اتسجل ' + list.length + ' مستند. مفيش فيهم ملف بيتقرا آليًا — الصق بنود ' + (list[0].kind === 'pdf' ? 'الـ PDF ' : 'المستند ') + 'في تبويب المقايسة.', false);
+    renderProject();
+    return;
+  }
+  var i = 0, total = 0;
+  (function next() {
+    if (i >= parseable.length) {
+      projSay('اتقرأ ' + total + ' بند من ' + parseable.length + ' ملف. راجعهم في تبويب «المقايسة» قبل ما تضيفهم للمشروع.', false);
+      renderProject(); renderBoqIn();
+      return;
+    }
+    var f = parseable[i++];
+    boqImportFile(f, { append: total > 0, onDone: function (n) {
+      var d = P().docs.filter(function (x) { return x.name === f.name && x.status === 'pending'; })[0];
+      if (d) { d.status = n ? 'read' : 'error'; d.items = n || 0; }
+      total += n || 0;
+      next();
+    } });
+  })();
+}
+
+/* ---------- الفلوس ---------- */
+function projMoney() {
+  var p = P();
+  var v = p.value;
+  var msme = p.msme ? 1 : 0;
+  var rows = EG_TENDER.map(function (r) {
+    var pct = (r.alt && msme && r.k === 'adv') ? r.alt : r.pct;
+    var amt = (v && isFinite(v)) ? v * pct / 100 : null;
+    var pctTxt = fmtNum(pct) + '٪';
+    if (r.alt) pctTxt += (r.k === 'adv') ? (msme ? ' (منشأة صغيرة)' : ' (والحد الأقصى ٥٠٪ للمنشآت الصغيرة)')
+                                        : ' / ' + fmtNum(r.alt) + '٪';
+    return '<div class="wline"><span><b>' + r.label + '</b><br><small class="kv">' + r.basis + '</small></span>' +
+      '<span style="text-align:left;white-space:nowrap"><b>' + pctTxt + '</b><br>' +
+      (amt === null ? '<span class="kv">اكتب القيمة</span>' : fmtNum(amt) + ' ج.م') + '</span></div>';
+  });
+  var days = p.bidDays || 0;
+  var provTail = days ? '<div class="wline"><span>صلاحية التأمين الابتدائي</span><span>' + (days + 30) + ' يوم (صلاحية العطاء ' + days + ' + ٣٠ يوم)</span></div>' : '';
+  $('pj-money').innerHTML = rows.join('') + provTail;
+}
+
+/* ---------- الرندر ---------- */
+function renderProject() {
+  if (!$('pj-select')) return;
+  var p = P();
+  $('pj-select').innerHTML = projList().map(function (x) {
+    return '<option value="' + x.id + '"' + (x.id === p.id ? ' selected' : '') + '>' + esc(x.name) + '</option>';
+  }).join('');
+  $('pj-name').value = p.name || '';
+  $('pj-client').value = p.client || '';
+  $('pj-ref').value = p.ref || '';
+  $('pj-opening').value = p.opening || '';
+  $('pj-value').value = (p.value === null || p.value === undefined) ? '' : p.value;
+  $('pj-biddays').value = p.bidDays || '';
+  $('pj-msme').value = p.msme ? '1' : '0';
+  $('pj-mval').value = (p.value === null || p.value === undefined) ? '' : p.value;
+
+  var items = boqItems().length, docs = p.docs || [];
+  $('pj-meta').textContent = items + ' بند · ' + docs.length + ' مستند';
+
+  var body = $('pj-docs');
+  if (!docs.length) {
+    body.innerHTML = '<tr><td colspan="6" class="empty">مفيش مستندات. ارفع المقايسة أو كراسة الشروط.</td></tr>';
+  } else {
+    body.innerHTML = docs.map(function (d) {
+      var st = d.status === 'read' ? ('اتقرأ ' + d.items + ' بند')
+             : d.status === 'error' ? '<span style="color:#a3341f">مقدرتش أقراه</span>'
+             : d.status === 'pending' ? 'بقرا…'
+             : 'لسه متقراش';
+      return '<tr>' +
+        '<td data-label="المستند">' + esc(d.name) + '</td>' +
+        '<td data-label="النوع">' + esc(DOC_LABEL[d.kind] || 'ملف') + '</td>' +
+        '<td class="num" data-label="الحجم">' + (d.size ? (Math.round(d.size / 1024) + ' KB') : '—') + '</td>' +
+        '<td data-label="اتضاف">' + esc(fmtDate(d.at)) + '</td>' +
+        '<td data-label="البنود">' + st + '</td>' +
+        '<td class="c no-print"><button class="btn ghost small danger" data-docdel="' + d.id + '">شيل</button></td>' +
+        '</tr>';
+    }).join('');
+  }
+  $('pj-docs-count').textContent = docs.length ? (docs.length + ' مستند') : '';
+
+  $('pj-refs').innerHTML = EG_REFS.map(function (r) {
+    return '<div class="wline"><span><b>' + r.t + '</b><br><small class="kv">' + r.d + '</small></span><span></span></div>';
+  }).join('');
+  projMoney();
+  save();
+}
+
+function initProject() {
+  var sel = $('pj-select');
+  if (!sel) return;
+  sel.addEventListener('change', function () {
+    S.cur = this.value;
+    renderProject(); renderBoq(); renderBoqIn(); renderBoard(); renderPricing();
+  });
+  $('pj-new').addEventListener('click', function () {
+    var name = prompt('اسم المشروع الجديد:', 'مشروع ' + (projList().length + 1));
+    if (name === null) return;
+    var p = newProject(String(name).trim() || 'مشروع جديد');
+    projList().push(p);
+    S.cur = p.id;
+    renderProject(); renderBoq(); renderBoqIn(); renderBoard(); renderPricing();
+    toast('اتعمل مشروع جديد');
+  });
+  $('pj-del').addEventListener('click', function () {
+    var l = projList();
+    if (l.length < 2) { toast('مش ينفع تمسح المشروع الوحيد'); return; }
+    var p = P();
+    if (!confirm('تمسح «' + p.name + '» وكل بنوده ومستنداته؟')) return;
+    S.projects = l.filter(function (x) { return x.id !== p.id; });
+    S.cur = S.projects[0].id;
+    renderProject(); renderBoq(); renderBoqIn(); renderBoard(); renderPricing();
+    toast('اتمسح');
+  });
+  [['pj-name', 'name', 'text'], ['pj-client', 'client', 'text'], ['pj-ref', 'ref', 'text'],
+   ['pj-opening', 'opening', 'text'], ['pj-biddays', 'bidDays', 'num']].forEach(function (b) {
+    $(b[0]).addEventListener('input', function () {
+      P()[b[1]] = b[2] === 'num' ? (num(this) || null) : this.value;
+      $('pj-meta').textContent = boqItems().length + ' بند · ' + (P().docs || []).length + ' مستند';
+      projMoney(); save();
+    });
+  });
+  $('pj-value').addEventListener('input', function () {
+    P().value = num(this);
+    $('pj-mval').value = this.value;
+    projMoney(); save();
+  });
+  $('pj-mval').addEventListener('input', function () {
+    P().value = num(this);
+    $('pj-value').value = this.value;
+    projMoney(); save();
+  });
+  $('pj-msme').addEventListener('change', function () { P().msme = this.value === '1' ? 1 : 0; projMoney(); save(); });
+  $('pj-file').addEventListener('change', function () {
+    projAddFiles(this.files);
+    this.value = '';
+  });
+  var tj = $('tjump');
+  if (tj) tj.addEventListener('click', function () {
+    var c = $('boq-card');
+    if (c) c.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  });
+  $('pj-docs').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-docdel]');
+    if (!b) return;
+    var id = b.getAttribute('data-docdel');
+    P().docs = (P().docs || []).filter(function (d) { return d.id !== id; });
+    renderProject();
+  });
 }
 
 if (document.readyState === 'loading') {
