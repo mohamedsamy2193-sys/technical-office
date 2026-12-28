@@ -377,6 +377,12 @@ tr.row-warn td{background:#fff8ea}
 #pj-money .wline small { line-height: 1.55; }
 #pj-refs .wline { align-items: flex-start; border-bottom: 1px dashed rgba(11,47,82,.12); padding: 7px 0; }
 #pj-select { font-weight: 700; color: #0b2f52; border-color: #155a94; }
+@media (max-width:640px){
+  .toast{
+    top:0; bottom:auto; inset-inline:0; width:auto; max-width:none; border-radius:0 0 10px 10px;
+    font-size:12.5px; padding:7px 12px; text-align:center;
+  }
+}
 
 </style>
 </head>
@@ -1285,7 +1291,8 @@ function toast(msg) {
   t.textContent = msg;
   t.classList.add('show');
   clearTimeout(t._t);
-  t._t = setTimeout(function () { t.classList.remove('show'); }, 2200);
+  var narrow = window.matchMedia && window.matchMedia('(max-width:640px)').matches;
+  t._t = setTimeout(function () { t.classList.remove('show'); }, narrow ? 1500 : 2200);
 }
 
 /* ---------- مكتبة المواد ---------- */
@@ -1561,7 +1568,7 @@ function rbAdd() {
             fmt(x.wpm, 3) + ' كجم/م = ' + fmt(x.kg, 1) + ' كجم (أسياخ 12 م: ' + Math.ceil(x.len / 12) + ')'
     });
   });
-  toast('تمت إضافة ' + g.length + ' سطر حديد');
+  toast('تمت إضافة ' + arN(g.length, AR.line) + ' حديد');
 }
 
 /* ---------- مباني ---------- */
@@ -1766,9 +1773,9 @@ function renderBoq() {
   var chips = Object.keys(byUnit).map(function (u) {
     return '<span class="chip">' + fmt(byUnit[u], 2) + ' ' + esc(u) + '</span>';
   }).join(' ');
-  $('boq-count').textContent = boqItems().length + ' سطر';
+  $('boq-count').textContent = arN(boqItems().length, AR.line);
   var _j = document.getElementById('tjump-n');
-  if (_j) _j.textContent = 'بنود المشروع: ' + boqItems().length + ' بند';
+  if (_j) _j.textContent = 'بنود المشروع: ' + arN(boqItems().length, AR.item);
   $('boq-foot').innerHTML = 'إجماليات بالوحدات: ' + chips;
 }
 
@@ -1970,7 +1977,7 @@ function renderMaterials(b) {
   sel.innerHTML = avail.map(function (m) {
     return '<option value="' + m.id + '">' + esc(m.name) + ' (' + esc(m.unit) + ')</option>';
   }).join('') || '<option value="">كل المواد مضافة</option>';
-  $('pm-note').textContent = b.mat.length + ' مادة — المعدلات افتراضية قابلة للتعديل';
+  $('pm-note').textContent = arN(b.mat.length, AR.mat) + ' — المعدلات افتراضية قابلة للتعديل';
 }
 
 function renderLabourEquip(b, kind, bodyId) {
@@ -2049,14 +2056,14 @@ function renderWorking(b, t) {
     ['سعر الوحدة', fmt(t.unit, 2), 'ج.م/' + b.unit, 'hi'],
     ['إجمالي البند', fmt(t.total, 2), 'ج.م', 'hi'],
     ['التكلفة المباشرة', fmt(t.direct, 2), 'ج.م'],
-    ['حالة التسعير', t.missing ? t.missing + ' بند بدون سعر' : 'مكتمل',
+    ['حالة التسعير', t.missing ? arN(t.missing, AR.item) + ' بدون سعر' : 'مكتمل',
       '', t.missing ? 'warnbox' : '']
   ]);
 
   var pbn = $('pr-bandname');
   if (pbn) pbn.textContent = b.name + ' (' + b.unit + ')';
   $('pr-flag').innerHTML = t.missing
-    ? '<span class="tag miss">ناقص ' + t.missing + ' سعر</span>'
+    ? '<span class="tag miss">ناقص ' + arN(t.missing, AR.price) + '</span>'
     : '<span class="tag ok">الأسعار مكتملة</span>';
 }
 
@@ -2081,7 +2088,7 @@ function renderSummary() {
   $('sum-total').textContent = fmt(total, 2);
   $('sum-foot').innerHTML = '<strong>الإجمالي (البنود المكتملة فقط): ' + fmt(total, 2) + ' ج.م</strong> — ' +
     (incomplete
-      ? incomplete + ' بند مش مكتمل (أسعار أو كمية ناقصة) ومش داخل في الإجمالي.'
+      ? arN(incomplete, AR.item) + ' ناقص (سعر أو كمية) ومش داخل في الإجمالي.'
       : 'كل البنود مكتملة. الإجمالي بيتحسب بسعر الوحدة × الكمية لكل بند.');
 }
 
@@ -2288,7 +2295,7 @@ function renderLibrary() {
       '</tr>';
   }).join('');
 
-  $('lib-note').textContent = filled + ' من ' + mats.length + ' مادة ليهم سعر';
+  $('lib-note').textContent = filled + ' من ' + arN(mats.length, AR.mat) + ' ليهم سعر';
 
   var sel = $('set-select');
   if (!S.sets.length) {
@@ -2299,7 +2306,7 @@ function renderLibrary() {
         var v = s.prices[k];
         return v && v.price !== null && v.price !== undefined;
       }).length;
-      return '<option value="' + s.id + '">' + esc(s.name) + ' — ' + esc(s.at || '') + ' — ' + n + ' سعر</option>';
+      return '<option value="' + s.id + '">' + esc(s.name) + ' — ' + esc(s.at || '') + ' — ' + arN(n, AR.price) + '</option>';
     }).join('');
   }
   $('set-meta').textContent = S.updatedAt ? 'آخر تعديل على البيانات: ' + fmtDate(S.updatedAt) : '';
@@ -2362,7 +2369,7 @@ function initLibrary() {
     $('set-name').value = '';
     save();
     renderLibrary();
-    toast('تم حفظ ' + n + ' سعر في «' + name + '»');
+    toast('تم حفظ ' + arN(n, AR.price) + ' في «' + name + '»');
   });
 
   $('set-load').addEventListener('click', function () {
@@ -2862,10 +2869,10 @@ function renderBoqIn() {
   var withQty = rows.filter(function (r) { return r.qty != null; }).length;
   var total = rows.reduce(function (a, r) { return a + ((r.qty != null && r.rate != null) ? r.qty * r.rate : 0); }, 0);
   var warn = rows.filter(function (r) { return r.warn; }).length;
-  $('bi-count').textContent = rows.length ? (rows.length + ' بند · ' + withQty + ' عليهم كمية' + (warn ? ' · ' + warn + ' محتاج مراجعة' : '')) : 'فاضي';
+  $('bi-count').textContent = rows.length ? (arN(rows.length, AR.item) + ' · كمية متسجلة على ' + arN(withQty, AR.item) + (warn ? ' · محتاج مراجعة: ' + arN(warn, AR.item) : '')) : 'فاضي';
   $('bi-total').textContent = total ? 'إجمالي بسعر العميل: ' + fmtNum(total) : '';
   var sel = rows.filter(function (r) { return r.ok; }).length;
-  $('bi-push').textContent = 'أضف ' + (sel || '') + ' لتحليل الأسعار';
+  $('bi-push').textContent = sel ? ('أضف ' + arN(sel, AR.item) + ' لتحليل الأسعار') : 'أضف لتحليل الأسعار';
   save();
 }
 
@@ -2903,10 +2910,10 @@ function boqApply(rows, source, append) {
   renderBoqMap(res.map, res.width);
   renderBoqIn();
   var head = res.headerRow >= 0 ? ('صف العناوين: ' + (res.headerRow + 1)) : 'مفيش صف عناوين واضح — استنتجت الأعمدة من الأرقام';
-  boqSay('اتقرأ ' + res.items.length + ' بند من ' + (source || 'النص') + ' · ' + head +
-         (res.skipped ? ' · اتجاهل ' + res.skipped + ' سطر ملهمش كمية أو سعر' : ''));
+  boqSay('اتقرأ ' + arN(res.items.length, AR.item) + ' من ' + (source || 'النص') + ' · ' + head +
+         (res.skipped ? ' · اتجاهل ' + arN(res.skipped, AR.line) + ' ملهمش كمية أو سعر' : ''));
   $('bi-src').textContent = (source || '') + (S.boqSrc.at ? ' · ' + fmtDate(S.boqSrc.at) : '');
-  toast('اتقرأ ' + res.items.length + ' بند');
+  toast('اتقرأ ' + arN(res.items.length, AR.item));
 }
 
 function boqImportFile(file, opts) {
@@ -2982,7 +2989,7 @@ function boqPushToPricing() {
   renderBoq();
   renderProject();
   renderPricing();
-  toast(added + ' بند دخل المشروع · ' + made + ' بند جديد في التسعير');
+  toast(arN(added, AR.item) + ' ' + arV(added, 'دخل', 'دخلا', 'دخلت') + ' المشروع · ' + arN(made, AR.item) + ' ' + arV(made, 'جديد', 'جديدان', 'جديدة') + ' في التسعير');
 }
 
 /* ---------- لوح التندر ---------- */
@@ -3047,7 +3054,7 @@ function bdSync() {
     added++;
   });
   renderBoard();
-  toast(added ? added + ' بند اتضاف للوح' : 'كل البنود موجودة على اللوح');
+  toast(added ? arN(added, AR.item) + ' ' + arV(added, 'اتضاف', 'اتضافوا', 'اتضافوا') + ' للوح' : 'كل البنود موجودة على اللوح');
 }
 
 /* ---------- أحداث ---------- */
@@ -3201,6 +3208,28 @@ function initBoard() {
    كل الأرقام القانونية هنا في EG_TENDER ومصدرها مكتوب معاها.
    ================================================================== */
 
+/* ---------- صيغ العدد بالعربي ---------- */
+function arN(n, f) {
+  n = Math.abs(Number(n) || 0);
+  if (n === 1) return f[0];
+  if (n === 2) return f[1];
+  if (n === 0) return '0 ' + (f[4] || f[0]);
+  if (n <= 10) return fmtNum(n) + ' ' + f[2];
+  return fmtNum(n) + ' ' + f[3];
+}
+function arV(n, one, two, plur) {
+  n = Math.abs(Number(n) || 0);
+  return n === 1 ? one : (n === 2 ? two : plur);
+}
+var AR = {
+  item:  ['بند واحد', 'بندين', 'بنود', 'بندًا', 'بند'],
+  line:  ['سطر واحد', 'سطرين', 'سطور', 'سطرًا', 'سطر'],
+  file:  ['ملف واحد', 'ملفين', 'ملفات', 'ملفًا', 'ملف'],
+  doc:   ['مستند واحد', 'مستندين', 'مستندات', 'مستندًا', 'مستند'],
+  mat:   ['مادة واحدة', 'مادتين', 'مواد', 'مادة', 'مادة'],
+  price: ['سعر واحد', 'سعرين', 'أسعار', 'سعرًا', 'سعر']
+};
+
 var EG_TENDER = [
   { k: 'prov',  label: 'التأمين الابتدائي', pct: 1.5, of: 'value',
     basis: 'قانون 182/2018 م.16 — الحد الأقصى ١٫٥٪ من القيمة التقديرية (٠٫٥٪ للعقارات)، وساري ٣٠ يوم بعد صلاحية العطاء' },
@@ -3305,14 +3334,14 @@ function projAddFiles(files) {
   });
   renderProject();
   if (!parseable.length) {
-    projSay('اتسجل ' + list.length + ' مستند. مفيش فيهم ملف بيتقرا آليًا — الصق بنود ' + (list[0].kind === 'pdf' ? 'الـ PDF ' : 'المستند ') + 'في تبويب المقايسة.', false);
+    projSay('اتسجل ' + arN(list.length, AR.doc) + '. مفيش فيهم ملف بيتقرا آليًا — الصق بنود ' + (list[0].kind === 'pdf' ? 'الـ PDF ' : 'المستند ') + 'في تبويب المقايسة.', false);
     renderProject();
     return;
   }
   var i = 0, total = 0;
   (function next() {
     if (i >= parseable.length) {
-      projSay('اتقرأ ' + total + ' بند من ' + parseable.length + ' ملف. راجعهم في تبويب «المقايسة» قبل ما تضيفهم للمشروع.', false);
+      projSay('اتقرأ ' + arN(total, AR.item) + ' من ' + arN(parseable.length, AR.file) + '. راجعها في تبويب «المقايسة» قبل ما تضيفها للمشروع.', false);
       renderProject(); renderBoqIn();
       return;
     }
@@ -3363,14 +3392,14 @@ function renderProject() {
   $('pj-mval').value = (p.value === null || p.value === undefined) ? '' : p.value;
 
   var items = boqItems().length, docs = p.docs || [];
-  $('pj-meta').textContent = items + ' بند · ' + docs.length + ' مستند';
+  $('pj-meta').textContent = arN(items, AR.item) + ' · ' + arN(docs.length, AR.doc);
 
   var body = $('pj-docs');
   if (!docs.length) {
     body.innerHTML = '<tr><td colspan="6" class="empty">مفيش مستندات. ارفع المقايسة أو كراسة الشروط.</td></tr>';
   } else {
     body.innerHTML = docs.map(function (d) {
-      var st = d.status === 'read' ? ('اتقرأ ' + d.items + ' بند')
+      var st = d.status === 'read' ? ('اتقرأ ' + arN(d.items, AR.item))
              : d.status === 'error' ? '<span style="color:#a3341f">مقدرتش أقراه</span>'
              : d.status === 'pending' ? 'بقرا…'
              : 'لسه متقراش';
@@ -3384,7 +3413,7 @@ function renderProject() {
         '</tr>';
     }).join('');
   }
-  $('pj-docs-count').textContent = docs.length ? (docs.length + ' مستند') : '';
+  $('pj-docs-count').textContent = docs.length ? arN(docs.length, AR.doc) : '';
 
   $('pj-refs').innerHTML = EG_REFS.map(function (r) {
     return '<div class="wline"><span><b>' + r.t + '</b><br><small class="kv">' + r.d + '</small></span><span></span></div>';
@@ -3423,7 +3452,7 @@ function initProject() {
    ['pj-opening', 'opening', 'text'], ['pj-biddays', 'bidDays', 'num']].forEach(function (b) {
     $(b[0]).addEventListener('input', function () {
       P()[b[1]] = b[2] === 'num' ? (num(this) || null) : this.value;
-      $('pj-meta').textContent = boqItems().length + ' بند · ' + (P().docs || []).length + ' مستند';
+      $('pj-meta').textContent = arN(boqItems().length, AR.item) + ' · ' + arN((P().docs || []).length, AR.doc);
       projMoney(); save();
     });
   });
