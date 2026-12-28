@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Intro — the frame rises, the bars drop, the road rolls in</title>
+<style>
+  html,body{margin:0;height:100%;background:#0b2f52;}
+  .stage{width:1080px;height:1080px;margin:0 auto;position:relative;overflow:hidden;background:#0b2f52;}
+  .stage svg{display:block;width:100%;height:100%;}
+  @media (prefers-reduced-motion: reduce){
+    .stage *{animation:none !important;transition:none !important;}
+    .p-beam,.p-col,.p-dot,.p-moment,.p-road,.name,.sub,.shine{opacity:1 !important;transform:none !important;}
+    .moment,.dash{stroke-dashoffset:0 !important;}
+    .shine{display:none !important;}
+  }
+
+  .bg{fill:url(#bg);}
+  .mark{transform-origin:512px 512px;}
+  .p-beam{transform-box:fill-box;transform-origin:50% 50%;animation:growx .46s cubic-bezier(.22,.9,.24,1) both;}
+  .p-col{transform-box:fill-box;transform-origin:50% 0%;animation:growy .46s cubic-bezier(.22,.9,.24,1) both;}
+  .p-col-1{animation-delay:.10s;}
+  .p-col-2{animation-delay:.17s;}
+  .p-dot{transform-box:fill-box;transform-origin:50% 50%;animation:pop .34s cubic-bezier(.3,1.6,.5,1) both;}
+  .p-moment{opacity:0;animation:fadein .2s linear .78s both;}
+  .moment{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .60s cubic-bezier(.45,.05,.3,1) .80s both;}
+  .p-road{transform-box:fill-box;transform-origin:50% 50%;animation:slide .80s cubic-bezier(.3,1.22,.4,1) 1.42s both;}
+  .dash{opacity:0;animation:fadein .5s linear 1.75s both;}
+  @keyframes growx{from{transform:scaleX(.04);}to{transform:scaleX(1);}}
+  @keyframes growy{from{transform:scaleY(.02);}to{transform:scaleY(1);}}
+  @keyframes pop{0%{opacity:0;transform:translateY(-46px) scale(.6);}
+                 70%{opacity:1;transform:translateY(4px) scale(1.08);}
+                 100%{opacity:1;transform:translateY(0) scale(1);}}
+  @keyframes draw{from{stroke-dashoffset:1;}to{stroke-dashoffset:0;}}
+  @keyframes fadein{from{opacity:0;}to{opacity:1;}}
+  @keyframes slide{0%{opacity:0;transform:translateX(-190px) scale(.96);}
+                   70%{opacity:1;transform:translateX(6px) scale(1.01);}
+                   100%{opacity:1;transform:translateX(0) scale(1);}}
+.p-dot:nth-of-type(1){animation-delay:0.500s;}.p-dot:nth-of-type(2){animation-delay:0.522s;}.p-dot:nth-of-type(3){animation-delay:0.544s;}.p-dot:nth-of-type(4){animation-delay:0.566s;}.p-dot:nth-of-type(5){animation-delay:0.588s;}.p-dot:nth-of-type(6){animation-delay:0.610s;}.p-dot:nth-of-type(7){animation-delay:0.632s;}.p-dot:nth-of-type(8){animation-delay:0.654s;}.p-dot:nth-of-type(9){animation-delay:0.676s;}.p-dot:nth-of-type(10){animation-delay:0.698s;}.p-dot:nth-of-type(11){animation-delay:0.720s;}.p-dot:nth-of-type(12){animation-delay:0.742s;}.p-dot:nth-of-type(13){animation-delay:0.764s;}.p-dot:nth-of-type(14){animation-delay:0.786s;}.p-dot:nth-of-type(15){animation-delay:0.808s;}.p-dot:nth-of-type(16){animation-delay:0.830s;}.p-dot:nth-of-type(17){animation-delay:0.852s;}.p-dot:nth-of-type(18){animation-delay:0.874s;}.p-dot:nth-of-type(19){animation-delay:0.896s;}.p-dot:nth-of-type(20){animation-delay:0.918s;}
+</style></head><body><div class="stage"><svg viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#0b2f52"/><stop offset="1" stop-color="#155a94"/></linearGradient></defs><rect class="bg" width="1024" height="1024"/><g class="mark" transform="translate(512,512.00) scale(1.0200) translate(-512.00,-500.50)"><g class="p-beam"><path fill-rule="evenodd" fill="#b9761c" d="M135,253 h513 v42 h-513 Z M147.18,265.18 h488.64 v17.64 h-488.64 Z"/></g><g class="p-col p-col-1"><path fill-rule="evenodd" fill="#b9761c" d="M135,295 h123 v453 h-123 Z M157,317 h79 v409 h-79 Z"/></g><g class="p-col p-col-2"><path fill-rule="evenodd" fill="#b9761c" d="M525,295 h123 v453 h-123 Z M547,317 h79 v409 h-79 Z"/></g><g class="p-dots"><circle class="p-dot" cx="171.90" cy="321.00" r="11" fill="#b9761c"/><circle class="p-dot" cx="171.90" cy="421.25" r="11" fill="#b9761c"/><circle class="p-dot" cx="171.90" cy="521.50" r="11" fill="#b9761c"/><circle class="p-dot" cx="171.90" cy="621.75" r="11" fill="#b9761c"/><circle class="p-dot" cx="171.90" cy="722.00" r="11" fill="#b9761c"/><circle class="p-dot" cx="221.10" cy="321.00" r="11" fill="#b9761c"/><circle class="p-dot" cx="221.10" cy="421.25" r="11" fill="#b9761c"/><circle class="p-dot" cx="221.10" cy="521.50" r="11" fill="#b9761c"/><circle class="p-dot" cx="221.10" cy="621.75" r="11" fill="#b9761c"/><circle class="p-dot" cx="221.10" cy="722.00" r="11" fill="#b9761c"/><circle class="p-dot" cx="561.90" cy="321.00" r="11" fill="#b9761c"/><circle class="p-dot" cx="561.90" cy="421.25" r="11" fill="#b9761c"/><circle class="p-dot" cx="561.90" cy="521.50" r="11" fill="#b9761c"/><circle class="p-dot" cx="561.90" cy="621.75" r="11" fill="#b9761c"/><circle class="p-dot" cx="561.90" cy="722.00" r="11" fill="#b9761c"/><circle class="p-dot" cx="611.10" cy="321.00" r="11" fill="#b9761c"/><circle class="p-dot" cx="611.10" cy="421.25" r="11" fill="#b9761c"/><circle class="p-dot" cx="611.10" cy="521.50" r="11" fill="#b9761c"/><circle class="p-dot" cx="611.10" cy="621.75" r="11" fill="#b9761c"/><circle class="p-dot" cx="611.10" cy="722.00" r="11" fill="#b9761c"/></g><g class="p-moment"><path class="moment" pathLength="1" d="M258,295 C325.551,523.96 457.449,523.96 525,295 C457.449,523.96 325.551,523.96 258,295" fill="none" stroke="#b9761c" stroke-width="21"/></g><g class="p-road"><mask id="road1" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><rect x="0" y="0" width="1024" height="1024" fill="#fff"/><path d="M868.25,328 H768.5 A99.75,99.75 0 0 0 768.5,527.5 A99.75,99.75 0 0 1 768.5,727 H668.75" fill="none" stroke="#000" stroke-width="22.2" stroke-linecap="butt" stroke-linejoin="round"/></mask><path d="M868.25,328 H768.5 A99.75,99.75 0 0 0 768.5,527.5 A99.75,99.75 0 0 1 768.5,727 H668.75" fill="none" stroke="#b9761c" stroke-width="42" stroke-linecap="butt" stroke-linejoin="round" mask="url(#road1)"/><path class="dash" d="M868.25,328 H768.5 A99.75,99.75 0 0 0 768.5,527.5 A99.75,99.75 0 0 1 768.5,727 H668.75" fill="none" stroke="#b9761c" stroke-width="13.86" stroke-linecap="butt" stroke-dasharray="34 30"/></g></g></svg></div></body></html>

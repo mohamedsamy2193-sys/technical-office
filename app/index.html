@@ -1,0 +1,2227 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d3b66">
+<title>M.Samy AI — Technical office tools</title>
+<meta name="description" content="أداة حصر كميات وتحليل أسعار للمهندس المدني: خرسانة، حديد، مباني، محارة، دهانات، بلاط. ملف واحد يشتغل أوفلاين على جهازك.">
+<meta name="application-name" content="M.Samy AI">
+<meta name="apple-mobile-web-app-title" content="M.Samy AI">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201024%201024%22%20width%3D%221024%22%20height%3D%221024%22%20role%3D%22img%22%20aria-label%3D%22M.Samy%20AI%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220.35%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%230b2f52%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23155a94%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%221024%22%20height%3D%221024%22%20rx%3D%22225%22%20fill%3D%22url%28%23bg%29%22%2F%3E%3Cg%20transform%3D%22translate%28512%2C512%29%20scale%281.16%29%20translate%28-512%2C-512%29%22%3E%3Cpath%20d%3D%22M135%2C274%20H648%22%20fill%3D%22none%22%20stroke%3D%22%23b9761c%22%20stroke-width%3D%2242%22%20stroke-linecap%3D%22butt%22%2F%3E%3Cpath%20d%3D%22M196.5%2C274%20V748%22%20fill%3D%22none%22%20stroke%3D%22%23b9761c%22%20stroke-width%3D%22123%22%20stroke-linecap%3D%22butt%22%2F%3E%3Cpath%20d%3D%22M586.5%2C274%20V748%22%20fill%3D%22none%22%20stroke%3D%22%23b9761c%22%20stroke-width%3D%22123%22%20stroke-linecap%3D%22butt%22%2F%3E%3Cpath%20d%3D%22M258%2C307%20C325.551%2C535.96%20457.449%2C535.96%20525%2C307%20C457.449%2C535.96%20325.551%2C535.96%20258%2C307%22%20fill%3D%22none%22%20stroke%3D%22%23b9761c%22%20stroke-width%3D%2230%22%20stroke-linecap%3D%22butt%22%2F%3E%3Cpath%20d%3D%22M868.25%2C328%20H768.5%20A99.75%2C99.75%200%200%200%20768.5%2C527.5%20A99.75%2C99.75%200%200%201%20768.5%2C727%20H668.75%22%20fill%3D%22none%22%20stroke%3D%22%23b9761c%22%20stroke-width%3D%2247.04%22%20stroke-linecap%3D%22butt%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<link rel="icon" href="icons/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="manifest" href="site.webmanifest">
+<link rel="mask-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201024%201024%22%20width%3D%221024%22%20height%3D%221024%22%20role%3D%22img%22%20aria-label%3D%22M.Samy%20AI%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220.35%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%230b2f52%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23155a94%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%221024%22%20height%3D%221024%22%20rx%3D%22225%22%20fill%3D%22url%28%23bg%29%22%2F%3E%3Cg%20transform%3D%22translate%28512%2C512%29%20scale%281.16%29%20translate%28-512%2C-512%29%22%3E%3Cpath%20d%3D%22M135%2C274%20H648%22%20fill%3D%22none%22%20stroke%3D%22%23b9761c%22%20stroke-width%3D%2242%22%20stroke-linecap%3D%22butt%22%2F%3E%3Cpath%20d%3D%22M196.5%2C274%20V748%22%20fill%3D%22none%22%20stroke%3D%22%23b9761c%22%20stroke-width%3D%22123%22%20stroke-linecap%3D%22butt%22%2F%3E%3Cpath%20d%3D%22M586.5%2C274%20V748%22%20fill%3D%22none%22%20stroke%3D%22%23b9761c%22%20stroke-width%3D%22123%22%20stroke-linecap%3D%22butt%22%2F%3E%3Cpath%20d%3D%22M258%2C307%20C325.551%2C535.96%20457.449%2C535.96%20525%2C307%20C457.449%2C535.96%20325.551%2C535.96%20258%2C307%22%20fill%3D%22none%22%20stroke%3D%22%23b9761c%22%20stroke-width%3D%2230%22%20stroke-linecap%3D%22butt%22%2F%3E%3Cpath%20d%3D%22M868.25%2C328%20H768.5%20A99.75%2C99.75%200%200%200%20768.5%2C527.5%20A99.75%2C99.75%200%200%201%20768.5%2C727%20H668.75%22%20fill%3D%22none%22%20stroke%3D%22%23b9761c%22%20stroke-width%3D%2247.04%22%20stroke-linecap%3D%22butt%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" color="#0b2f52">
+<style>:root{
+  --ink:#0f1c2e; --ink2:#3c4c63; --muted:#6b7a90;
+  --bg:#eef1f6; --card:#ffffff; --line:#dbe2ec; --line2:#eef1f6;
+  --brand:#0d3b66; --brand2:#155a94; --accent:#b9761c; --accent-bg:#fdf5e8;
+  --ok:#0d7a4d; --ok-bg:#e9f6ef; --warn:#8f5405; --warn-bg:#fdf3e1; --danger:#b42318;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(16,24,40,.05), 0 6px 16px rgba(16,24,40,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic","Helvetica Neue",Arial,sans-serif;
+  background:var(--bg); color:var(--ink); font-size:15px; line-height:1.65;
+  -webkit-text-size-adjust:100%;
+}
+h1,h2,h3,h4{margin:0;font-weight:700;line-height:1.35}
+p{margin:0 0 8px}
+small{font-size:12.5px}
+a{color:var(--brand2)}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+
+/* ---------- header ---------- */
+.app-head{
+  background:linear-gradient(135deg,#0b2f52 0%,#124a7c 100%);
+  color:#fff; padding:14px 18px; display:flex; align-items:center; gap:14px;
+  justify-content:space-between; flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{
+  width:44px;height:44px;border-radius:12px;flex:0 0 auto;
+  background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25);
+  display:grid;place-items:center;font-weight:800;font-size:20px;color:#fff;
+}
+.brand h1{font-size:19px;letter-spacing:.2px}
+.brand p{margin:0;font-size:12.5px;color:rgba(255,255,255,.72)}
+.head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.save-state{font-size:12px;color:rgba(255,255,255,.75)}
+.save-state.bad{color:#ffd0c8}
+
+/* ---------- tabs ---------- */
+.tabs{
+  position:sticky; top:0; z-index:20; display:flex; gap:4px;
+  background:#fff; border-bottom:1px solid var(--line);
+  padding:0 10px; overflow-x:auto; -webkit-overflow-scrolling:touch;
+  box-shadow:0 2px 6px rgba(16,24,40,.04);
+}
+.tabs button{
+  appearance:none;border:0;background:none;font:inherit;font-weight:600;color:var(--muted);
+  padding:13px 12px 11px; white-space:nowrap; cursor:pointer;
+  border-bottom:3px solid transparent;
+}
+.tabs button.active{color:var(--brand);border-bottom-color:var(--accent)}
+.tabs button:hover{color:var(--brand2)}
+
+main{max-width:1180px;margin:0 auto;padding:16px 14px 64px}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+
+/* ---------- cards ---------- */
+.card{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  box-shadow:var(--shadow); margin:0 0 14px; overflow:hidden;
+}
+.card-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:12px 16px; border-bottom:1px solid var(--line2);
+}
+.card-head h2{font-size:16px}
+.card-body{padding:14px 16px}
+.card-foot{padding:10px 16px;border-top:1px solid var(--line2);background:#fafbfd}
+
+details.calc > summary{
+  list-style:none; cursor:pointer; padding:13px 16px; display:flex; align-items:center; gap:10px;
+  font-weight:700; font-size:15.5px; border-bottom:1px solid transparent;
+}
+details.calc > summary::-webkit-details-marker{display:none}
+details.calc > summary::after{
+  content:"▾"; margin-inline-start:auto; color:var(--muted); font-size:13px; transition:transform .15s;
+}
+details.calc[open] > summary::after{transform:rotate(180deg)}
+details.calc[open] > summary{border-bottom-color:var(--line2)}
+details.calc > summary small{font-weight:500;color:var(--muted);font-size:12.5px}
+.calc-ico{
+  width:26px;height:26px;border-radius:8px;background:#eef3fa;color:var(--brand2);
+  display:grid;place-items:center;font-size:14px;flex:0 0 auto;
+}
+
+/* ---------- notices ---------- */
+.notice{
+  border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:13.5px;
+  background:#eef3fa;border:1px solid #d3e0f0;color:#1b3a5c;
+}
+.notice.warn{background:var(--warn-bg);border-color:#f0d9ad;color:#6d4204}
+.notice.ok{background:var(--ok-bg);border-color:#c4e6d5;color:#0a5c3a}
+.notice strong{font-weight:700}
+
+/* ---------- form ---------- */
+.grid{display:grid;gap:10px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.fld{display:flex;flex-direction:column;gap:5px;min-width:0}
+.fld > span{font-size:12.5px;font-weight:600;color:var(--ink2);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fld .badge{font-size:10.5px;font-weight:600;color:var(--accent);background:var(--accent-bg);border:1px solid #f0dcb8;border-radius:99px;padding:1px 7px;font-style:normal}
+input[type=text],input[type=number],input[type=date],select,textarea{
+  font:inherit;font-size:15px;color:var(--ink);background:#fff;
+  border:1px solid var(--line);border-radius:9px;padding:8px 10px;min-height:40px;width:100%;
+  font-variant-numeric:tabular-nums;
+}
+input:focus,select:focus,textarea:focus{outline:2px solid #9dc0e4;outline-offset:0;border-color:var(--brand2)}
+input::placeholder{color:#9aa7b8}
+input.missing{border-color:#e5b06a;background:#fffdf7}
+input[type=number]{-moz-appearance:textfield}
+
+.btn{
+  font:inherit;font-weight:600;font-size:14px;border-radius:9px;padding:9px 15px;min-height:40px;
+  border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;white-space:nowrap;
+}
+.btn:hover{background:#f6f8fb}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.primary:hover{background:var(--brand2)}
+.btn.ghost{background:transparent}
+.btn.small{font-size:13px;padding:6px 11px;min-height:34px}
+.btn.danger{color:var(--danger);border-color:#f0c9c4}
+.btn.danger:hover{background:#fdf1f0}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hbtn{border:1px solid var(--line);background:#fff;border-radius:8px;min-height:30px;padding:2px 8px;font:inherit;font-size:12.5px;color:var(--danger);cursor:pointer}
+
+/* ---------- results strip ---------- */
+.results{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:12px 0 0}
+.stat{background:#f7f9fc;border:1px solid var(--line2);border-radius:11px;padding:9px 12px}
+.stat .k{font-size:11.5px;color:var(--muted);font-weight:600}
+.stat .v{font-size:19px;font-weight:700;color:var(--brand);font-variant-numeric:tabular-nums;line-height:1.3}
+.stat .v u{text-decoration:none;font-size:12px;font-weight:600;color:var(--muted);margin-inline-start:3px}
+.stat.hi{background:var(--accent-bg);border-color:#f0dcb8}
+.stat.hi .v{color:#8a5410}
+.stat.warnbox{background:var(--warn-bg);border-color:#f0d9ad}
+.stat.warnbox .v{color:var(--warn);font-size:14px}
+
+/* ---------- tables ---------- */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+table.min{min-width:620px}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line2);vertical-align:middle}
+th{background:#f2f5fa;color:var(--ink2);font-size:12.5px;font-weight:700;white-space:nowrap}
+tbody tr:hover{background:#fafbfd}
+td.c,th.c{text-align:center}
+td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+tfoot td{font-weight:700;background:#f7f9fc;border-top:2px solid var(--line)}
+table input,table select{min-height:34px;padding:5px 8px;font-size:14px;border-radius:7px}
+td input[type=number]{min-width:78px}
+.empty{padding:26px 16px;text-align:center;color:var(--muted);font-size:13.5px}
+.mono{font-variant-numeric:tabular-nums;font-size:12.5px;color:var(--ink2)}
+.tag{display:inline-block;white-space:nowrap;font-size:11px;font-weight:700;border-radius:99px;padding:1px 8px;border:1px solid}
+.tag.miss{color:var(--warn);background:var(--warn-bg);border-color:#f0d9ad}
+.tag.ok{color:var(--ok);background:var(--ok-bg);border-color:#c4e6d5}
+.tag.old{color:#8a5410;background:var(--accent-bg);border-color:#f0dcb8}
+.tag.date{color:var(--muted);background:#f5f7fa;border-color:var(--line);font-weight:600}
+
+/* ---------- working sheet ---------- */
+.work{background:#fbfcfe;border:1px solid var(--line2);border-radius:12px;padding:12px 14px;margin-top:12px}
+.work h4{font-size:13.5px;color:var(--ink2);margin-bottom:8px}
+.wline{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.wline:last-child{border-bottom:0}
+.wline span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.wline.tot{font-weight:700;color:var(--brand);border-top:1px solid var(--line);border-bottom:0;padding-top:8px}
+.wline.sub{color:var(--muted);font-size:12.5px}
+.wline.big{font-size:16px}
+
+/* ---------- misc ---------- */
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.bar .fld{flex:1 1 160px}
+.split{display:grid;grid-template-columns:1.6fr 1fr;gap:14px;align-items:start}
+.kv{font-size:13px;color:var(--muted)}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#f2f5fa;border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:12.5px}
+ul.tight{margin:6px 0 0;padding-inline-start:18px}
+ul.tight li{margin:3px 0;font-size:13.5px}
+.help h3{font-size:15px;margin:16px 0 6px;color:var(--brand)}
+.help p,.help li{font-size:13.5px;color:var(--ink2)}
+.formula{background:#f2f5fa;border:1px solid var(--line);border-radius:8px;padding:8px 11px;font-size:13px;margin:6px 0;direction:rtl}
+.toast{
+  position:fixed; inset-inline:0; bottom:18px; margin:auto; width:max-content; max-width:92vw;
+  background:#10263f;color:#fff;padding:10px 16px;border-radius:10px;font-size:13.5px;
+  box-shadow:0 8px 24px rgba(16,24,40,.25); opacity:0; transform:translateY(8px);
+  transition:opacity .18s,transform .18s; pointer-events:none; z-index:100;
+}
+.toast.show{opacity:1;transform:none}
+
+
+/* ---------- mobile stacked tables ---------- */
+@media (max-width:640px){
+  table.stack{min-width:0}
+  table.stack thead{display:none}
+  table.stack tbody,table.stack tr,table.stack td{display:block;width:auto}
+  table.stack tr{border:1px solid var(--line);border-radius:11px;padding:9px 12px;margin:0 0 9px;background:#fff}
+  table.stack tbody tr:hover{background:#fff}
+  table.stack td{border:0;padding:3px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:start}
+  table.stack td::before{content:attr(data-label);font-size:11.5px;font-weight:600;color:var(--muted);flex:0 0 auto}
+  table.stack td[data-label=""]::before{display:none}
+  table.stack td input,table.stack td select{max-width:58%;min-height:36px}
+  table.stack td.wide{display:block}
+  table.stack td.wide::before{display:block;margin-bottom:2px}
+  table.stack td.rname,table.stack td.rdesc{font-weight:700;font-size:14px;padding-bottom:5px}
+  table.stack td.idx{display:none}
+  table.stack td.act{justify-content:flex-start;padding-top:6px}
+  table.stack tfoot{display:none}
+  .tabs button{padding:12px 8px 10px;font-size:13px}
+  .head-actions .save-state{font-size:11px}
+}
+
+
+/* ---------- print ---------- */
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff;font-size:11.5px}
+  .tabs,.head-actions,.row-actions,.hbtn,.no-print,.toast{display:none !important}
+  .app-head{background:#fff !important;color:#000;border-bottom:1.5px solid #000;padding:0 0 6px}
+  .app-head .logo{background:#fff;color:#000;border-color:#000}
+  .brand p{color:#333}
+  .save-state{display:none}
+  main{padding:0;max-width:none}
+  .tab-panel{display:none !important}
+  .tab-panel.active{display:block !important}
+  .card{box-shadow:none;border:1px solid #999;break-inside:auto;margin-bottom:8px}
+  .card-head{break-after:avoid}
+  thead{display:table-header-group}
+  tfoot{display:table-row-group}
+  details.calc{display:none}
+  table.min{min-width:0}
+  th,td{padding:4px 6px;font-size:10.5px}
+  .table-wrap{overflow:visible}
+  .stat .v{font-size:14px}
+  a{color:#000;text-decoration:none}
+  .notice{display:none !important}
+  #lb-add,#eq-add,#pm-addbtn,#pm-addsel{display:none !important}
+  .tag{white-space:nowrap}
+  table input,table select{border:0 !important;background:transparent !important;padding:0 !important;min-height:0 !important;font-weight:600;color:#000}
+  table tr{break-inside:avoid}
+}
+.print-only{display:none}
+@media print{.print-only{display:block}}
+
+/* ---------- phone ---------- */
+@media (max-width:820px){
+  .split{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  body{font-size:14.5px}
+  .app-head{padding:11px 12px;gap:10px}
+  .brand h1{font-size:17px}
+  .brand p{font-size:11.5px}
+  .logo{width:38px;height:38px;font-size:17px}
+  main{padding:12px 10px 70px}
+  .card-body{padding:12px}
+  .card-head{padding:11px 12px}
+  .g3,.g4,.g5{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .results{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat .v{font-size:16px}
+  .tabs button{padding:12px 10px 10px;font-size:14px}
+  details.calc > summary{font-size:14.5px;padding:12px}
+  details.calc > summary small{display:none}
+  table{font-size:12.5px}
+  th,td{padding:7px 8px}
+}
+@media (max-width:380px){
+  .g2,.g3,.g4,.g5,.results{grid-template-columns:1fr}
+}
+
+@media (max-width:430px){
+  .tabs{gap:0;padding:0 2px}
+  .tabs button{padding:12px 6px 10px;font-size:12.5px}
+}
+/* ================= masthead ================= */
+.app-head{
+  display:block; padding:0;
+  background:linear-gradient(135deg,#0b2f52 0%,#124a7c 100%);
+  color:#fff;
+}
+.head-top{
+  display:grid; grid-template-columns:1fr auto; align-items:center;
+  gap:10px 20px; padding:14px 22px 13px;
+}
+.brand{display:flex;align-items:center;gap:20px;min-width:0;color:inherit;text-decoration:none}
+.mark{display:block;line-height:0;flex:0 0 auto}
+.mark svg{display:block;height:56px;width:auto}
+.brand-text{min-width:0;border-inline-start:1px solid rgba(255,255,255,.18);padding-inline-start:20px}
+.brand h1{font-size:21px;letter-spacing:.1px;direction:ltr;unicode-bidi:isolate;text-align:start;color:#fff}
+.brand p{margin:2px 0 0;font-size:12.5px;color:rgba(255,255,255,.74)}
+.head-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-self:end}
+.app-head .btn.ghost{color:#fff;border-color:rgba(255,255,255,.32);background:transparent}
+.app-head .btn.ghost:hover{background:rgba(255,255,255,.12)}
+
+.tabs{
+  position:sticky; top:0; z-index:20;
+  display:flex; gap:2px; padding:0 14px;
+  background:#0e3a63;
+  border-top:1px solid rgba(255,255,255,.14);
+  box-shadow:0 3px 10px rgba(8,24,42,.18);
+  overflow-x:auto; -webkit-overflow-scrolling:touch;
+}
+.tabs button{
+  appearance:none; border:0; background:none; font:inherit; font-weight:600;
+  color:rgba(255,255,255,.72); padding:11px 16px 10px; white-space:nowrap; cursor:pointer;
+  border-bottom:3px solid transparent; border-radius:9px 9px 0 0;
+}
+.tabs button:hover{color:#fff;background:rgba(255,255,255,.08)}
+.tabs button.active{color:#fff;border-bottom-color:var(--accent);background:rgba(255,255,255,.1)}
+
+@media (max-width:860px){
+  .head-top{padding:12px 14px 11px;gap:8px}
+  .brand{gap:14px}
+  .mark svg{height:48px;width:auto}
+  .brand-text{padding-inline-start:14px}
+  .brand h1{font-size:18px}
+  .brand p{font-size:11.5px}
+}
+@media (max-width:640px){
+  .head-top{grid-template-columns:1fr;padding:11px 12px 9px;gap:6px}
+  .brand{gap:12px;align-items:center}
+  .mark svg{height:44px;width:auto}
+  .brand-text{padding-inline-start:12px}
+  .brand h1{font-size:17px}
+  .brand p{font-size:10.8px;line-height:1.4}
+  .head-actions{grid-column:1;justify-self:end;gap:8px;padding-top:1px}
+  .head-actions .save-state{font-size:10.5px}
+  #btnBackup{display:none}
+  .tabs{padding:0 8px}
+  .tabs button{padding:10px 12px 9px;font-size:13.5px}
+}
+@media (max-width:430px){
+  .mark svg{height:44px;width:auto}
+  .brand h1{font-size:16px}
+  .tabs button{padding:10px 9px 9px;font-size:12.5px}
+}
+
+@media print{
+  .mark svg{height:56px;width:auto}
+  .app-head{background:#fff !important;color:#000;padding:0 0 6px}
+  .brand h1{color:#000}
+  .brand p{color:#333}
+  .brand-text{border-color:#999}
+  .head-actions{display:none}
+}
+
+</style>
+</head>
+<body>
+
+<header class="app-head">
+  <div class="head-top">
+    <a class="brand" href="../index.html" title="الموقع">
+      <span class="mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="75 212 874 574" width="874" height="574" role="img" aria-label="M.Samy AI"><style>
+  .hm-beam{transform-box:fill-box;transform-origin:50% 50%;animation:hm-growx .46s cubic-bezier(.22,.9,.24,1) both;}
+  .hm-col{transform-box:fill-box;transform-origin:50% 0%;animation:hm-growy .46s cubic-bezier(.22,.9,.24,1) both;}
+  .hm-col-1{animation-delay:.10s;}
+  .hm-col-2{animation-delay:.17s;}
+  .hm-dot{transform-box:fill-box;transform-origin:50% 50%;animation:hm-pop .34s cubic-bezier(.3,1.6,.5,1) both;}
+  .hm-moment{animation:hm-fadein .2s linear .78s both;}
+  .hm-line{animation:hm-draw .60s cubic-bezier(.45,.05,.3,1) .80s both;}
+  .hm-road{transform-box:fill-box;transform-origin:50% 50%;animation:hm-slide .80s cubic-bezier(.3,1.22,.4,1) 1.42s both;}
+  .hm-dash{animation:hm-fadein .5s linear 1.75s both;}
+  @keyframes hm-growx{from{transform:scaleX(.04);}to{transform:scaleX(1);}}
+  @keyframes hm-growy{from{transform:scaleY(.02);}to{transform:scaleY(1);}}
+  @keyframes hm-pop{0%{opacity:0;transform:translateY(-46px) scale(.6);}
+                    70%{opacity:1;transform:translateY(4px) scale(1.08);}
+                    100%{opacity:1;transform:translateY(0) scale(1);}}
+  @keyframes hm-draw{from{stroke-dasharray:1;stroke-dashoffset:1;}to{stroke-dasharray:1;stroke-dashoffset:0;}}
+  @keyframes hm-fadein{from{opacity:0;}to{opacity:1;}}
+  @keyframes hm-slide{0%{opacity:0;transform:translateX(-190px) scale(.96);}
+                      70%{opacity:1;transform:translateX(6px) scale(1.01);}
+                      100%{opacity:1;transform:translateX(0) scale(1);}}
+  @media (prefers-reduced-motion: reduce){
+    .hm-beam,.hm-col,.hm-dot,.hm-moment,.hm-road,.hm-dash{animation:none !important;transform:none !important;opacity:1 !important;}
+    .hm-line{animation:none !important;stroke-dasharray:none !important;stroke-dashoffset:0 !important;}
+  }
+.hm-dot:nth-of-type(1){animation-delay:0.500s;}.hm-dot:nth-of-type(2){animation-delay:0.522s;}.hm-dot:nth-of-type(3){animation-delay:0.544s;}.hm-dot:nth-of-type(4){animation-delay:0.566s;}.hm-dot:nth-of-type(5){animation-delay:0.588s;}.hm-dot:nth-of-type(6){animation-delay:0.610s;}.hm-dot:nth-of-type(7){animation-delay:0.632s;}.hm-dot:nth-of-type(8){animation-delay:0.654s;}.hm-dot:nth-of-type(9){animation-delay:0.676s;}.hm-dot:nth-of-type(10){animation-delay:0.698s;}.hm-dot:nth-of-type(11){animation-delay:0.720s;}.hm-dot:nth-of-type(12){animation-delay:0.742s;}.hm-dot:nth-of-type(13){animation-delay:0.764s;}.hm-dot:nth-of-type(14){animation-delay:0.786s;}.hm-dot:nth-of-type(15){animation-delay:0.808s;}.hm-dot:nth-of-type(16){animation-delay:0.830s;}.hm-dot:nth-of-type(17){animation-delay:0.852s;}.hm-dot:nth-of-type(18){animation-delay:0.874s;}.hm-dot:nth-of-type(19){animation-delay:0.896s;}.hm-dot:nth-of-type(20){animation-delay:0.918s;}</style><g class="hm-beam"><path fill-rule="evenodd" fill="#b9761c" d="M135,253 h513 v42 h-513 Z M147.18,265.18 h488.64 v17.64 h-488.64 Z"/></g><g class="hm-col hm-col-1"><path fill-rule="evenodd" fill="#b9761c" d="M135,295 h123 v453 h-123 Z M157,317 h79 v409 h-79 Z"/></g><g class="hm-col hm-col-2"><path fill-rule="evenodd" fill="#b9761c" d="M525,295 h123 v453 h-123 Z M547,317 h79 v409 h-79 Z"/></g><g class="hm-dots"><circle class="hm-dot" cx="171.90" cy="321.00" r="11" fill="#b9761c"/><circle class="hm-dot" cx="171.90" cy="421.25" r="11" fill="#b9761c"/><circle class="hm-dot" cx="171.90" cy="521.50" r="11" fill="#b9761c"/><circle class="hm-dot" cx="171.90" cy="621.75" r="11" fill="#b9761c"/><circle class="hm-dot" cx="171.90" cy="722.00" r="11" fill="#b9761c"/><circle class="hm-dot" cx="221.10" cy="321.00" r="11" fill="#b9761c"/><circle class="hm-dot" cx="221.10" cy="421.25" r="11" fill="#b9761c"/><circle class="hm-dot" cx="221.10" cy="521.50" r="11" fill="#b9761c"/><circle class="hm-dot" cx="221.10" cy="621.75" r="11" fill="#b9761c"/><circle class="hm-dot" cx="221.10" cy="722.00" r="11" fill="#b9761c"/><circle class="hm-dot" cx="561.90" cy="321.00" r="11" fill="#b9761c"/><circle class="hm-dot" cx="561.90" cy="421.25" r="11" fill="#b9761c"/><circle class="hm-dot" cx="561.90" cy="521.50" r="11" fill="#b9761c"/><circle class="hm-dot" cx="561.90" cy="621.75" r="11" fill="#b9761c"/><circle class="hm-dot" cx="561.90" cy="722.00" r="11" fill="#b9761c"/><circle class="hm-dot" cx="611.10" cy="321.00" r="11" fill="#b9761c"/><circle class="hm-dot" cx="611.10" cy="421.25" r="11" fill="#b9761c"/><circle class="hm-dot" cx="611.10" cy="521.50" r="11" fill="#b9761c"/><circle class="hm-dot" cx="611.10" cy="621.75" r="11" fill="#b9761c"/><circle class="hm-dot" cx="611.10" cy="722.00" r="11" fill="#b9761c"/></g><g class="hm-moment"><path class="hm-line" pathLength="1" d="M258,295 C325.551,523.96 457.449,523.96 525,295 C457.449,523.96 325.551,523.96 258,295" fill="none" stroke="#b9761c" stroke-width="21"/></g><g class="hm-road"><mask id="hmroad1" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><rect x="0" y="0" width="1024" height="1024" fill="#fff"/><path d="M868.25,328 H768.5 A99.75,99.75 0 0 0 768.5,527.5 A99.75,99.75 0 0 1 768.5,727 H668.75" fill="none" stroke="#000" stroke-width="22.2" stroke-linecap="butt" stroke-linejoin="round"/></mask><path d="M868.25,328 H768.5 A99.75,99.75 0 0 0 768.5,527.5 A99.75,99.75 0 0 1 768.5,727 H668.75" fill="none" stroke="#b9761c" stroke-width="42" stroke-linecap="butt" stroke-linejoin="round" mask="url(#hmroad1)"/><path class="hm-dash" d="M868.25,328 H768.5 A99.75,99.75 0 0 0 768.5,527.5 A99.75,99.75 0 0 1 768.5,727 H668.75" fill="none" stroke="#b9761c" stroke-width="13.86" stroke-linecap="butt" stroke-dasharray="34 30"/></g></svg></span>
+      <div class="brand-text">
+        <h1>M.Samy AI</h1>
+        <p>Technical office tools</p>
+      </div>
+    </a>
+    <div class="head-actions">
+      <span class="save-state" id="saveState">جاهز</span>
+      <button class="btn small ghost" id="btnBackup">نسخة احتياطية</button>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="takeoff" class="active">حصر الكميات</button>
+    <button data-tab="pricing">تحليل الأسعار</button>
+    <button data-tab="library">مكتبة الأسعار</button>
+    <button data-tab="help">الدليل</button>
+  </nav>
+</header>
+
+<main>
+  <div class="print-only" style="margin-bottom:10px">
+    <div style="font-weight:700;font-size:15px" id="printTitle">M.Samy AI</div>
+    <div class="kv" id="printMeta"></div>
+  </div>
+
+  <!-- ==================== حصر الكميات ==================== -->
+  <section class="tab-panel active" id="panel-takeoff">
+
+    <div class="notice">
+      <strong>الحصر هنا حساب هندسي من الأبعاد اللي تدخلها.</strong>
+      كل سطر بيتسجل في جدول الكميات ومعاه صيغة الحساب، فتقدر تراجع أي رقم بالآلة الحاسبة.
+      الأسعار مش في الشاشة دي — التسعير في تبويب «تحليل الأسعار».
+    </div>
+
+    <!-- خرسانة -->
+    <details class="card calc" id="calc-concrete" open>
+      <summary><span class="calc-ico">▦</span> خرسانة <small>حجم كل عنصر وإجماليه + نسبة حديد التسليح</small></summary>
+      <div class="card-body">
+        <div class="grid g4">
+          <label class="fld"><span>نوع العنصر</span>
+            <select id="cc-type">
+              <option value="footings">قواعد</option>
+              <option value="ties">سملات</option>
+              <option value="columns">أعمدة</option>
+              <option value="beams">كمرات</option>
+              <option value="slabs">بلاطات</option>
+              <option value="stairs">سلالم</option>
+            </select>
+          </label>
+          <label class="fld"><span>العدد</span><input id="cc-n" type="number" min="0" step="1" value="1" inputmode="numeric"></label>
+          <label class="fld"><span id="cc-l1">الطول (م)</span><input id="cc-a" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></label>
+          <label class="fld"><span id="cc-l2">العرض (م)</span><input id="cc-b" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></label>
+          <label class="fld"><span id="cc-l3">الارتفاع (م)</span><input id="cc-c" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></label>
+          <label class="fld"><span>نسبة حديد التسليح (كجم/م³) <em class="badge">افتراضي — راجعه</em></span><input id="cc-ratio" type="number" min="0" step="1" inputmode="decimal"></label>
+        </div>
+        <div class="results" id="cc-out"></div>
+        <div class="row-actions" style="margin-top:12px">
+          <button class="btn primary" id="cc-add">أضف إلى جدول الكميات</button>
+          <span class="kv">الحجم = العدد × الطول × العرض × الارتفاع. السلالم: السماكة المتوسطة تشمل الشاحط والدرجات.</span>
+        </div>
+      </div>
+    </details>
+
+    <!-- حديد -->
+    <details class="card calc" id="calc-rebar">
+      <summary><span class="calc-ico">⌗</span> حديد التسليح <small>جدول أسياخ بالقطر والطول — الوزن وأسياخ 12 م</small></summary>
+      <div class="card-body">
+        <div class="table-wrap">
+          <table class="min" id="rb-table">
+            <thead><tr>
+              <th style="width:34%">القطر (مم)</th><th>عدد الأسياخ</th><th>طول السيخ (م)</th>
+              <th class="num">وزن المتر (كجم/م)</th><th class="num">الوزن (كجم)</th><th class="c">حذف</th>
+            </tr></thead>
+            <tbody id="rb-rows"></tbody>
+          </table>
+        </div>
+        <div class="row-actions" style="margin-top:10px">
+          <button class="btn ghost small" id="rb-addrow">+ سطر</button>
+          <button class="btn ghost small" id="rb-clear">تفريغ الجدول</button>
+          <button class="btn primary" id="rb-add" style="margin-inline-start:auto">احسب وأضف للكميات</button>
+        </div>
+        <div id="rb-out" style="margin-top:12px"></div>
+      </div>
+    </details>
+
+    <!-- مباني -->
+    <details class="card calc" id="calc-masonry">
+      <summary><span class="calc-ico">▤</span> مباني <small>مساحة أو حجم بالسمك + عدد الوحدات والمونة</small></summary>
+      <div class="card-body">
+        <div class="grid g4">
+          <label class="fld"><span>نوع الوحدة</span>
+            <select id="ms-type">
+              <option value="block">بلوك أسمنتي 20×20×40</option>
+              <option value="brick">طوب طفلي 25×12×6</option>
+              <option value="custom">مقاس مخصص</option>
+            </select>
+          </label>
+          <label class="fld"><span>طول الوحدة (سم)</span><input id="ms-bl" type="number" min="0" step="1" inputmode="decimal" value="40"></label>
+          <label class="fld"><span>ارتفاع الوحدة (سم)</span><input id="ms-bh" type="number" min="0" step="1" inputmode="decimal" value="20"></label>
+          <label class="fld"><span>سمك الوحدة (سم)</span><input id="ms-bt" type="number" min="0" step="1" inputmode="decimal" value="20"></label>
+          <label class="fld"><span>سمك الحائط (سم)</span><input id="ms-thick" type="number" min="0" step="1" inputmode="decimal" value="20"></label>
+          <label class="fld"><span>لحمة المونة (سم) <em class="badge">افتراضي</em></span><input id="ms-joint" type="number" min="0" step="0.5" inputmode="decimal" value="1"></label>
+          <label class="fld"><span>نسبة الهالك % <em class="badge">يحددها المكتب</em></span><input id="ms-waste" type="number" min="0" step="1" inputmode="decimal" value="5"></label>
+          <label class="fld"><span>أسمنت المونة (شيكارة/م³) <em class="badge">افتراضي</em></span><input id="ms-cf" type="number" min="0" step="0.5" inputmode="decimal" value="7"></label>
+          <label class="fld"><span>طول الحائط (م)</span><input id="ms-len" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></label>
+          <label class="fld"><span>ارتفاع الحائط (م)</span><input id="ms-h" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></label>
+          <label class="fld"><span>عدد الحوائط المتماثلة</span><input id="ms-n" type="number" min="0" step="1" inputmode="numeric" value="1"></label>
+          <label class="fld"><span>خصم الفتحات (م²)</span><input id="ms-open" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0"></label>
+        </div>
+        <div class="results" id="ms-out"></div>
+        <div class="row-actions" style="margin-top:12px">
+          <button class="btn primary" id="ms-add">أضف إلى جدول الكميات</button>
+          <span class="kv">عدد الوحدات = المساحة الصافية ÷ ((طول الوحدة+اللحمة) × (ارتفاع الوحدة+اللحمة)) × (1+الهالك)</span>
+        </div>
+      </div>
+    </details>
+
+    <!-- محارة -->
+    <details class="card calc" id="calc-plaster">
+      <summary><span class="calc-ico">▨</span> محارة <small>مساحة + سمك → مونة وأسمنت ورمل</small></summary>
+      <div class="card-body">
+        <div class="grid g4">
+          <label class="fld"><span>الطول (م)</span><input id="pl-len" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></label>
+          <label class="fld"><span>الارتفاع (م)</span><input id="pl-h" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></label>
+          <label class="fld"><span>عدد الأوجه</span><input id="pl-n" type="number" min="0" step="1" inputmode="numeric" value="1"></label>
+          <label class="fld"><span>خصم الفتحات (م²)</span><input id="pl-open" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0"></label>
+          <label class="fld"><span>سمك المحارة (سم)</span><input id="pl-thick" type="number" min="0" step="0.5" inputmode="decimal" value="2"></label>
+          <label class="fld"><span>أسمنت (شيكارة/م³ مونة) <em class="badge">افتراضي</em></span><input id="pl-cf" type="number" min="0" step="0.5" inputmode="decimal" value="7"></label>
+          <label class="fld"><span>رمل (م³/م³ مونة) <em class="badge">افتراضي</em></span><input id="pl-sf" type="number" min="0" step="0.05" inputmode="decimal" value="1"></label>
+        </div>
+        <div class="results" id="pl-out"></div>
+        <div class="row-actions" style="margin-top:12px">
+          <button class="btn primary" id="pl-add">أضف إلى جدول الكميات</button>
+          <span class="kv">المونة = المساحة × السمك. الأسمنت والرمل من معاملات قابلة للتعديل.</span>
+        </div>
+      </div>
+    </details>
+
+    <!-- دهانات -->
+    <details class="card calc" id="calc-paint">
+      <summary><span class="calc-ico">◐</span> دهانات <small>مساحة + عدد الأوجه → لترات الدهان</small></summary>
+      <div class="card-body">
+        <div class="grid g4">
+          <label class="fld"><span>الطول (م)</span><input id="pt-len" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></label>
+          <label class="fld"><span>الارتفاع (م)</span><input id="pt-h" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></label>
+          <label class="fld"><span>عدد الأوجه</span><input id="pt-n" type="number" min="0" step="1" inputmode="numeric" value="1"></label>
+          <label class="fld"><span>خصم الفتحات (م²)</span><input id="pt-open" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0"></label>
+          <label class="fld"><span>عدد الدهانات (وش)</span><input id="pt-coats" type="number" min="1" step="1" inputmode="numeric" value="2"></label>
+          <label class="fld"><span>تغطية اللتر (م²/لتر للوش) <em class="badge">حسب العلبة</em></span><input id="pt-cov" type="number" min="0" step="0.5" inputmode="decimal" value="10"></label>
+          <label class="fld"><span>هالك %</span><input id="pt-waste" type="number" min="0" step="1" inputmode="decimal" value="5"></label>
+          <label class="fld"><span>معجون (كجم/م²) <em class="badge">افتراضي</em></span><input id="pt-putty" type="number" min="0" step="0.1" inputmode="decimal" value="1.5"></label>
+        </div>
+        <div class="results" id="pt-out"></div>
+        <div class="row-actions" style="margin-top:12px">
+          <button class="btn primary" id="pt-add">أضف إلى جدول الكميات</button>
+          <span class="kv">اللترات = المساحة × عدد الأوشة ÷ التغطية × (1+الهالك). التغطية من علبة الدهان اللي بتستخدمها.</span>
+        </div>
+      </div>
+    </details>
+
+    <!-- بلاط -->
+    <details class="card calc" id="calc-tiles">
+      <summary><span class="calc-ico">▩</span> بلاط وسيراميك <small>مساحة + مقاس البلاطة → عدد القطع بالهالك</small></summary>
+      <div class="card-body">
+        <div class="grid g4">
+          <label class="fld"><span>الطول (م)</span><input id="tl-len" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></label>
+          <label class="fld"><span>العرض (م)</span><input id="tl-w" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></label>
+          <label class="fld"><span>عدد الغرف/الأماكن</span><input id="tl-n" type="number" min="0" step="1" inputmode="numeric" value="1"></label>
+          <label class="fld"><span>خصم (م²)</span><input id="tl-open" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0"></label>
+          <label class="fld"><span>طول البلاطة (سم)</span><input id="tl-tl" type="number" min="0" step="1" inputmode="decimal" value="60"></label>
+          <label class="fld"><span>عرض البلاطة (سم)</span><input id="tl-tw" type="number" min="0" step="1" inputmode="decimal" value="60"></label>
+          <label class="fld"><span>نسبة الهالك % <em class="badge">أنت تحددها</em></span><input id="tl-waste" type="number" min="0" step="1" inputmode="decimal" value="10"></label>
+          <label class="fld"><span>مادة لاصقة (كجم/م²) <em class="badge">افتراضي</em></span><input id="tl-adh" type="number" min="0" step="0.5" inputmode="decimal" value="4"></label>
+        </div>
+        <div class="results" id="tl-out"></div>
+        <div class="row-actions" style="margin-top:12px">
+          <button class="btn primary" id="tl-add">أضف إلى جدول الكميات</button>
+          <span class="kv">القطع = المساحة ÷ مساحة البلاطة × (1+الهالك)، وتُقرَّب لأعلى.</span>
+        </div>
+      </div>
+    </details>
+
+    <!-- جدول الكميات -->
+    <div class="card" id="boq-card">
+      <div class="card-head">
+        <h2>جدول الكميات <span class="tag date" id="boq-count">0 سطر</span></h2>
+        <div class="row-actions">
+          <button class="btn ghost small" id="boq-csv">تصدير CSV</button>
+          <button class="btn ghost small" id="boq-print">طباعة</button>
+          <button class="btn ghost small danger" id="boq-clear">مسح الجدول</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="min stack" id="boq-table">
+          <thead><tr>
+            <th style="width:44px" class="c">م</th>
+            <th>البند</th>
+            <th style="width:70px">الوحدة</th>
+            <th style="width:110px" class="num">الكمية</th>
+            <th>مصدر الرقم (للمراجعة)</th>
+            <th style="width:56px" class="c no-print">حذف</th>
+          </tr></thead>
+          <tbody id="boq-body"></tbody>
+        </table>
+      </div>
+      <div class="card-foot kv" id="boq-foot">لسه مفيش سطور. احسب أي بند فوق واضغط «أضف إلى جدول الكميات».</div>
+    </div>
+  </section>
+
+  <!-- ==================== تحليل الأسعار ==================== -->
+  <section class="tab-panel" id="panel-pricing">
+    <div class="notice warn">
+      <strong>الأسعار فارغة عن قصد.</strong>
+      مفيش سعر مواد أو مصنعية جاهز جوه الأداة. أسعار مصر بتتغير باستمرار، وأي رقم جاهز يبقى عرضة للخطأ.
+      أدخل الأسعار من عروض أسعارك، وكل سعر بيتسجل بتاريخه. اللي تحته علامة «افتراضي» معدل هندسي تراجعه، مش سعر.
+    </div>
+
+    <div class="card no-print">
+      <div class="card-head">
+        <h2>البند</h2>
+        <div class="row-actions">
+          <button class="btn ghost small" id="band-csv">تصدير تفصيل البند CSV</button>
+          <button class="btn ghost small danger" id="band-del">حذف البند</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="bar">
+          <label class="fld" style="flex:2 1 240px"><span>اختر البند</span><select id="band-select"></select></label>
+          <label class="fld"><span>اسم البند</span><input id="band-name" type="text"></label>
+          <label class="fld" style="max-width:130px"><span>الوحدة</span><input id="band-unit" type="text"></label>
+          <label class="fld" style="max-width:150px"><span>الكمية (لإجمالي البند)</span><input id="band-qty" type="number" min="0" step="0.01" inputmode="decimal"></label>
+        </div>
+        <div class="bar" style="margin-top:10px">
+          <label class="fld" style="flex:2 1 220px"><span>إضافة بند جديد</span><input id="newband-name" type="text" placeholder="مثال: ترميم خرسانة"></label>
+          <label class="fld" style="max-width:140px"><span>الوحدة</span><input id="newband-unit" type="text" placeholder="م² / م³ / م.ط"></label>
+          <button class="btn ghost" id="band-new">إضافة بند</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>المواد ومعدلات الاستهلاك</h2><span class="kv" id="pm-note"></span></div>
+      <div class="table-wrap">
+        <table class="min stack" id="pm-table">
+          <thead><tr>
+            <th style="width:30%">المادة</th>
+            <th style="width:80px">الوحدة</th>
+            <th style="width:120px">معدل الاستهلاك / وحدة بند</th>
+            <th style="width:120px">سعر الوحدة (ج.م)</th>
+            <th style="width:96px">تاريخ السعر</th>
+            <th style="width:110px" class="num">القيمة (ج.م)</th>
+            <th style="width:50px" class="c no-print">حذف</th>
+          </tr></thead>
+          <tbody id="pm-body"></tbody>
+        </table>
+      </div>
+      <div class="card-foot">
+        <div class="row-actions">
+          <select id="pm-addsel" style="max-width:280px"></select>
+          <button class="btn ghost small" id="pm-addbtn">+ أضف مادة للبند</button>
+          <span class="kv">السعر اللي تكتبه هنا بيتحفظ في مكتبة الأسعار بنفس التاريخ.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>المصنعية</h2><span class="kv">العدد × السعر</span></div>
+      <div class="table-wrap">
+        <table class="min stack" id="lb-table">
+          <thead><tr>
+            <th style="width:36%">الوصف</th><th style="width:80px">الوحدة</th>
+            <th style="width:90px">العدد</th><th style="width:120px">السعر (ج.م)</th>
+            <th style="width:110px" class="num">القيمة</th><th style="width:50px" class="c no-print">حذف</th>
+          </tr></thead>
+          <tbody id="lb-body"></tbody>
+        </table>
+      </div>
+      <div class="card-foot"><button class="btn ghost small" id="lb-add">+ سطر مصنعية</button></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>المعدات</h2><span class="kv">العدد × السعر</span></div>
+      <div class="table-wrap">
+        <table class="min stack" id="eq-table">
+          <thead><tr>
+            <th style="width:36%">الوصف</th><th style="width:80px">الوحدة</th>
+            <th style="width:90px">العدد</th><th style="width:120px">السعر (ج.م)</th>
+            <th style="width:110px" class="num">القيمة</th><th style="width:50px" class="c no-print">حذف</th>
+          </tr></thead>
+          <tbody id="eq-body"></tbody>
+        </table>
+      </div>
+      <div class="card-foot"><button class="btn ghost small" id="eq-add">+ سطر معدات</button></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>المصاريف والأرباح والضريبة</h2></div>
+      <div class="card-body">
+        <div class="grid g3">
+          <label class="fld"><span>مصاريف غير مباشرة % <em class="badge">أنت تحددها</em></span><input id="pc-oh" type="number" min="0" step="0.5" inputmode="decimal" placeholder="0"></label>
+          <label class="fld"><span>هامش ربح % <em class="badge">أنت تحددها</em></span><input id="pc-profit" type="number" min="0" step="0.5" inputmode="decimal" placeholder="0"></label>
+          <label class="fld"><span>ضريبة % <em class="badge">حسب عقدك</em></span><input id="pc-tax" type="number" min="0" step="0.5" inputmode="decimal" placeholder="0"></label>
+        </div>
+        <div class="kv" style="margin-top:8px">النسب تُحسب على التكلفة المباشرة، والربح على التكلفة الكاملة، والضريبة على السعر قبل الضريبة. الخطوات ظاهرة تحت بالتفصيل.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>سعر الوحدة والحساب التفصيلي</h2><span class="print-only" id="pr-bandname" style="font-weight:700;color:#0d3b66"></span><span id="pr-flag"></span></div>
+      <div class="card-body">
+        <div class="results" id="pr-stats"></div>
+        <div class="work" id="pr-working"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>ملخص البنود</h2>
+        <div class="row-actions">
+          <button class="btn ghost small" id="sum-csv">تصدير CSV</button>
+          <button class="btn ghost small" id="sum-print">طباعة</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="min stack" id="sum-table">
+          <thead><tr>
+            <th style="width:40px" class="c">م</th><th>البند</th><th style="width:70px">الوحدة</th>
+            <th style="width:110px" class="num">سعر الوحدة</th><th style="width:100px" class="num">الكمية</th>
+            <th style="width:130px" class="num">الإجمالي</th><th style="width:90px">الحالة</th>
+          </tr></thead>
+          <tbody id="sum-body"></tbody>
+          <tfoot><tr><td colspan="5">الإجمالي (البنود المكتملة فقط)</td><td class="num" id="sum-total">0.00</td><td></td></tr></tfoot>
+        </table>
+      </div>
+      <div class="card-foot kv" id="sum-foot"></div>
+    </div>
+  </section>
+
+  <!-- ==================== مكتبة الأسعار ==================== -->
+  <section class="tab-panel" id="panel-library">
+    <div class="notice warn">
+      <strong>كل سعر هنا مسؤوليتك أنت.</strong>
+      الأداة مبتعرفش سعر السوق. اكتب السعر من عرض سعر المورد، والتاريخ بيتسجل تلقائي.
+      السعر اللي عدى عليه أكتر من 30 يوم بيظهر عليه تنبيه إنه قديم.
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>مجموعات الأسعار</h2>
+        <div class="row-actions">
+          <button class="btn ghost small" id="lib-csv">تصدير CSV</button>
+          <button class="btn ghost small" id="lib-print">طباعة</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="bar">
+          <label class="fld" style="flex:2 1 200px"><span>اسم مجموعة جديدة</span><input id="set-name" type="text" placeholder="مثال: أسعار يناير 2027"></label>
+          <button class="btn ghost" id="set-save">حفظ نسخة من الأسعار الحالية</button>
+        </div>
+        <div class="bar" style="margin-top:10px">
+          <label class="fld" style="flex:2 1 220px"><span>المجموعات المحفوظة</span><select id="set-select"></select></label>
+          <button class="btn ghost" id="set-load">تحميل المجموعة</button>
+          <button class="btn ghost danger" id="set-del">حذف</button>
+        </div>
+        <div class="kv" id="set-meta" style="margin-top:8px"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>أسعار المواد</h2><span class="kv" id="lib-note"></span></div>
+      <div class="table-wrap">
+        <table class="min stack" id="lib-table">
+          <thead><tr>
+            <th>المادة</th><th style="width:110px">الوحدة</th>
+            <th style="width:130px">السعر (ج.م)</th><th style="width:110px">تاريخ الإدخال</th>
+            <th style="width:150px">ملاحظة</th><th style="width:50px" class="c no-print">حذف</th>
+          </tr></thead>
+          <tbody id="lib-body"></tbody>
+        </table>
+      </div>
+      <div class="card-foot">
+        <div class="row-actions">
+          <input id="lib-addname" type="text" placeholder="اسم مادة جديدة" style="max-width:220px">
+          <input id="lib-addunit" type="text" placeholder="الوحدة" style="max-width:110px">
+          <button class="btn ghost small" id="lib-addbtn">+ أضف مادة</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>النسخ الاحتياطي</h2></div>
+      <div class="card-body">
+        <p class="kv">كل بياناتك محفوظة في المتصفح على الجهاز ده فقط. خد نسخة JSON بين حين وآخر، تقدر ترجعها على أي جهاز.</p>
+        <div class="row-actions">
+          <button class="btn ghost small" id="backup-export">تنزيل نسخة JSON</button>
+          <label class="btn ghost small" style="display:inline-flex;align-items:center">استيراد نسخة
+            <input id="backup-import" type="file" accept="application/json,.json" style="display:none">
+          </label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== طريقة الحساب ==================== -->
+  <section class="tab-panel" id="panel-help">
+    <div class="card"><div class="card-body help">
+      <h2 style="font-size:17px;color:var(--brand)">إيه اللي الأداة بتحسبه، وإيه اللي إنت اللي بتدخله</h2>
+      <p>الأداة مقصودة تكون شفافة: كل رقم خارج من معادلة مكتوبة، وكل سطر في جدول الكميات معاه صيغته.</p>
+
+      <h3>حصر الكميات</h3>
+      <div class="formula">حجم الخرسانة = العدد × الطول × العرض × الارتفاع</div>
+      <div class="formula">وزن الحديد التقديري (طن) = الحجم (م³) × نسبة التسليح (كجم/م³) ÷ 1000</div>
+      <div class="formula">وزن متر السيخ (كجم/م) = القطر² ÷ 162</div>
+      <div class="formula">عدد الوحدات = المساحة ÷ ((طول الوحدة + اللحمة) × (ارتفاع الوحدة + اللحمة)) × (1 + الهالك)</div>
+      <div class="formula">حجم المونة = حجم الحائط − حجم الوحدات الصافي</div>
+      <div class="formula">مونة المحارة (م³) = المساحة × السمك</div>
+      <div class="formula">لترات الدهان = المساحة × عدد الأوشة ÷ تغطية اللتر × (1 + الهالك)</div>
+      <div class="formula">عدد البلاط = المساحة ÷ مساحة البلاطة × (1 + الهالك)</div>
+      <p class="kv">نسب التسليح ومعدلات المونة والهالك قيم افتراضية هندسية قابلة للتعديل، ومسؤولية تأكيدها على المكتب الفني.</p>
+
+      <h3>تحليل الأسعار</h3>
+      <div class="formula">تكلفة المواد = Σ (معدل الاستهلاك × سعر الوحدة)</div>
+      <div class="formula">التكلفة المباشرة = مواد + مصنعية + معدات</div>
+      <div class="formula">إجمالي التكلفة = المباشرة + (المباشرة × المصاريف غير المباشرة %)</div>
+      <div class="formula">قبل الضريبة = إجمالي التكلفة + (إجمالي التكلفة × هامش الربح %)</div>
+      <div class="formula">سعر الوحدة = قبل الضريبة + (قبل الضريبة × الضريبة %)</div>
+      <div class="formula">إجمالي البند = سعر الوحدة × الكمية</div>
+
+      <h3>ليه الأسعار فاضية</h3>
+      <p>سعر الأسمنت والحديد والمصنعية في مصر بيتحرك كل شوية. الأداة مش بتحط أرقام من عندها، عشان ما تسعّرش مشروع بسعر قديم وأنت مش واخد بالك. الأسعار بتدخلها أنت من عروض الموردين، وبتتحفظ بتاريخها، وتقدر تحفظ مجموعة أسعار لكل فترة.</p>
+
+      <h3>الحفظ والتصدير</h3>
+      <p>كل اللي تكتبه بيتحفظ تلقائي في متصفح الجهاز ده (localStorage). لو مسحت بيانات المتصفح بتضيع، فخد نسخة JSON من تبويب «مكتبة الأسعار». كل جدول ليه تصدير CSV يفتح في Excel، وطباعة بتطلع الصفحة اللي إنت واقف عليها بس.</p>
+
+      <h3>حدود النسخة الأولى</h3>
+      <ul class="tight">
+        <li>مفيش تسعير تلقائي للبنود من جدول الكميات — التسعير يدوي لكل بند.</li>
+        <li>مفيش رسومات أو تفريد حديد (BBS) — جدول الأسياخ بالإجماليات فقط.</li>
+        <li>مفيش عقود أو جداول زمنية في النسخة دي.</li>
+        <li>الخوازيق والعزل والنجارة ليها بنود تسعير جاهزة، لكن مفيش حصر مخصص ليهم لسه.</li>
+      </ul>
+    </div></div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>/* ---- 01-core.js ---- */
+'use strict';
+
+/* =========================================================
+   M.Samy AI — Technical office tools: حصر كميات وتحليل أسعار
+   ملف واحد يعمل بدون إنترنت وبدون سيرفر.
+   ========================================================= */
+
+var LS_KEY = 'mft_tool_v1';
+
+/* ---------- مواد المكتبة (بدون أسعار — الأسعار يدخلها المستخدم) ---------- */
+var MATS = [
+  { id: 'm-cement',   name: 'أسمنت بورتلاندي',        unit: 'شيكارة 50 كجم', cat: 'مواد أساسية' },
+  { id: 'm-sand',     name: 'رمل',                     unit: 'م³',            cat: 'مواد أساسية' },
+  { id: 'm-agg',      name: 'سن / زلط',                unit: 'م³',            cat: 'مواد أساسية' },
+  { id: 'm-water',    name: 'مياه',                    unit: 'م³',            cat: 'مواد أساسية' },
+  { id: 'm-steel',    name: 'حديد تسليح',              unit: 'كجم',           cat: 'حديد' },
+  { id: 'm-wire',     name: 'سلك رباط',                unit: 'كجم',           cat: 'حديد' },
+  { id: 'm-block',    name: 'بلوك أسمنتي 20×20×40',    unit: 'عدد',           cat: 'مباني' },
+  { id: 'm-brick',    name: 'طوب طفلي 25×12×6',        unit: 'عدد',           cat: 'مباني' },
+  { id: 'm-tile',     name: 'بلاط / سيراميك',          unit: 'م²',            cat: 'تشطيبات' },
+  { id: 'm-adhesive', name: 'مادة لاصقة للسيراميك',    unit: 'كجم',           cat: 'تشطيبات' },
+  { id: 'm-paint',    name: 'دهان بلاستيك',            unit: 'لتر',           cat: 'تشطيبات' },
+  { id: 'm-putty',    name: 'معجون',                   unit: 'كجم',           cat: 'تشطيبات' },
+  { id: 'm-primer',   name: 'برايمر',                  unit: 'لتر',           cat: 'تشطيبات' },
+  { id: 'm-membrane', name: 'رول عزل بيتوميني',        unit: 'م²',            cat: 'عزل' },
+  { id: 'm-wood',     name: 'خشب شدة (موسكي)',         unit: 'م²',            cat: 'نجارة' },
+  { id: 'm-nails',    name: 'مسامير',                  unit: 'كجم',           cat: 'نجارة' }
+];
+
+/* ---------- بنود قياسية + معدلات استهلاك افتراضية (كلها قابلة للتعديل) ---------- */
+var BANDS_DEFAULT = [
+  { id: 'bd-concrete', name: 'خرسانة مسلحة', unit: 'م³',
+    mat: [['m-cement', 7], ['m-sand', 0.45], ['m-agg', 0.85], ['m-water', 0.2], ['m-steel', 100]],
+    labour: [['نجار مسلح', 'م³', 1], ['حداد مسلح', 'م³', 1], ['عمالة', 'م³', 1]],
+    equip: [['هزاز خرسانة', 'م³', 1], ['مضخة خرسانة', 'م³', 1]] },
+
+  { id: 'bd-masonry', name: 'مباني بلوك أسمنتي 20 سم', unit: 'م²',
+    mat: [['m-block', 12.5], ['m-cement', 0.15], ['m-sand', 0.02]],
+    labour: [['مباني', 'م²', 1], ['عمالة', 'م²', 1]],
+    equip: [['سقالة', 'م²', 1]] },
+
+  { id: 'bd-plaster', name: 'محارة أسمنتية', unit: 'م²',
+    mat: [['m-cement', 0.18], ['m-sand', 0.025]],
+    labour: [['محارة', 'م²', 1], ['عمالة', 'م²', 1]],
+    equip: [['سقالة', 'م²', 1]] },
+
+  { id: 'bd-paint', name: 'دهان بلاستيك', unit: 'م²',
+    mat: [['m-putty', 1.5], ['m-primer', 0.1], ['m-paint', 0.25]],
+    labour: [['دهان', 'م²', 1], ['عمالة', 'م²', 1]],
+    equip: [['سقالة', 'م²', 1]] },
+
+  { id: 'bd-tiles', name: 'سيراميك أرضيات', unit: 'م²',
+    mat: [['m-tile', 1.1], ['m-adhesive', 4], ['m-cement', 0.1], ['m-sand', 0.03]],
+    labour: [['سيراميك', 'م²', 1], ['عمالة', 'م²', 1]],
+    equip: [] },
+
+  { id: 'bd-waterproof', name: 'عزل مائي بيتوميني', unit: 'م²',
+    mat: [['m-membrane', 1.1], ['m-primer', 0.3]],
+    labour: [['عزل', 'م²', 1], ['عمالة', 'م²', 1]],
+    equip: [] },
+
+  { id: 'bd-steel', name: 'حديد تسليح (توريد وتركيب)', unit: 'طن',
+    mat: [['m-steel', 1050], ['m-wire', 8]],
+    labour: [['حداد مسلح', 'طن', 1], ['عمالة', 'طن', 1]],
+    equip: [['ونش / ماكينة قص', 'طن', 1]] },
+
+  { id: 'bd-formwork', name: 'نجارة مسلحة (شدة)', unit: 'م²',
+    mat: [['m-wood', 0.35], ['m-nails', 0.25]],
+    labour: [['نجار مسلح', 'م²', 1], ['عمالة', 'م²', 1]],
+    equip: [] }
+];
+
+/* ---------- أنواع الخرسانة ---------- */
+var CONCRETE = {
+  footings: { label: 'قواعد', d: ['الطول (م)', 'العرض (م)', 'الارتفاع (م)'], ratio: 80 },
+  ties:     { label: 'سملات', d: ['الطول (م)', 'العرض (م)', 'الارتفاع (م)'], ratio: 100 },
+  columns:  { label: 'أعمدة', d: ['العرض (م)', 'العمق (م)', 'الارتفاع (م)'], ratio: 140 },
+  beams:    { label: 'كمرات', d: ['الطول (م)', 'العرض (م)', 'الارتفاع (م)'], ratio: 130 },
+  slabs:    { label: 'بلاطات', d: ['الطول (م)', 'العرض (م)', 'السماكة (م)'], ratio: 90 },
+  stairs:   { label: 'سلالم', d: ['الطول (م)', 'العرض (م)', 'السماكة المتوسطة (م)'], ratio: 110 }
+};
+
+var DIAS = [6, 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32];
+
+/* ---------- حالة التطبيق ---------- */
+var S = null;
+
+function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+function uid(p) {
+  return (p || 'x') + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+}
+
+function today() {
+  var d = new Date();
+  var m = String(d.getMonth() + 1).padStart(2, '0');
+  var day = String(d.getDate()).padStart(2, '0');
+  return d.getFullYear() + '-' + m + '-' + day;
+}
+
+function daysSince(iso) {
+  if (!iso) return null;
+  var t = new Date(iso + 'T00:00:00');
+  if (isNaN(t)) return null;
+  return Math.floor((Date.now() - t.getTime()) / 86400000);
+}
+
+function normBand(b) {
+  return {
+    id: b.id || uid('bd'),
+    name: b.name || 'بند جديد',
+    unit: b.unit || 'م²',
+    custom: !!b.custom,
+    mat: (b.mat || []).map(function (r) {
+      return Array.isArray(r) ? { matId: r[0], rate: r[1] } : { matId: r.matId, rate: r.rate };
+    }),
+    labour: (b.labour || []).map(function (r) {
+      return Array.isArray(r) ? { desc: r[0], unit: r[1], qty: r[2], rate: null }
+                              : { desc: r.desc, unit: r.unit, qty: r.qty, rate: r.rate };
+    }),
+    equip: (b.equip || []).map(function (r) {
+      return Array.isArray(r) ? { desc: r[0], unit: r[1], qty: r[2], rate: null }
+                              : { desc: r.desc, unit: r.unit, qty: r.qty, rate: r.rate };
+    }),
+    overhead: b.overhead || 0,
+    profit: b.profit || 0,
+    tax: b.tax || 0
+  };
+}
+
+function blankState() {
+  var st = {
+    v: 1,
+    boq: [],
+    prices: {},
+    customMats: [],
+    sets: [],
+    bands: BANDS_DEFAULT.map(normBand),
+    activeBand: BANDS_DEFAULT[0].id,
+    qty: {},
+    updatedAt: null
+  };
+  return st;
+}
+
+function load() {
+  var raw = null;
+  try { raw = localStorage.getItem(LS_KEY); } catch (e) { raw = null; }
+  if (!raw) { S = blankState(); return; }
+  try {
+    var p = JSON.parse(raw);
+    S = blankState();
+    if (Array.isArray(p.boq)) S.boq = p.boq;
+    if (p.prices && typeof p.prices === 'object') S.prices = p.prices;
+    if (Array.isArray(p.customMats)) S.customMats = p.customMats;
+    if (Array.isArray(p.sets)) S.sets = p.sets;
+    if (Array.isArray(p.bands) && p.bands.length) S.bands = p.bands.map(normBand);
+    if (p.activeBand) S.activeBand = p.activeBand;
+    if (p.qty && typeof p.qty === 'object') S.qty = p.qty;
+    if (p.updatedAt) S.updatedAt = p.updatedAt;
+    if (!bandById(S.activeBand)) S.activeBand = S.bands[0].id;
+  } catch (e) {
+    S = blankState();
+  }
+}
+
+var saveTimer = null;
+function save() {
+  S.updatedAt = new Date().toISOString();
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(function () {
+    try {
+      localStorage.setItem(LS_KEY, JSON.stringify(S));
+      setSaveState('محفوظ ' + timeNow(), false);
+    } catch (e) {
+      setSaveState('التخزين غير متاح — خد نسخة JSON', true);
+    }
+  }, 180);
+}
+
+function fmtDate(iso) {
+  var d = new Date(iso);
+  if (isNaN(d)) return '';
+  var p = function (n) { return String(n).padStart(2, '0'); };
+  return p(d.getDate()) + '/' + p(d.getMonth() + 1) + '/' + d.getFullYear() + ' — ' +
+         p(d.getHours()) + ':' + p(d.getMinutes());
+}
+
+function timeNow() {
+  var d = new Date();
+  return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+}
+
+function setSaveState(txt, bad) {
+  var el = document.getElementById('saveState');
+  if (!el) return;
+  el.textContent = txt;
+  el.className = 'save-state' + (bad ? ' bad' : '');
+}
+
+/* ---------- مساعدات ---------- */
+function $(id) { return document.getElementById(id); }
+function all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+function num(el) {
+  if (!el) return 0;
+  var v = parseFloat(String(el.value).replace(',', '.'));
+  return isFinite(v) ? v : 0;
+}
+
+function fmt(n, d) {
+  if (d === undefined) d = 2;
+  if (!isFinite(n)) n = 0;
+  return n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+}
+
+function fmtQ(n) {
+  if (!isFinite(n)) n = 0;
+  var r = Math.round(n * 1000) / 1000;
+  var s = r.toLocaleString('en-US', { maximumFractionDigits: 3 });
+  return s;
+}
+
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function toast(msg) {
+  var t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._t);
+  t._t = setTimeout(function () { t.classList.remove('show'); }, 2200);
+}
+
+/* ---------- مكتبة المواد ---------- */
+function allMats() { return MATS.concat(S.customMats || []); }
+
+function matById(id) {
+  var m = allMats().filter(function (x) { return x.id === id; });
+  return m[0] || null;
+}
+
+function priceRec(id) { return S.prices[id] || null; }
+
+function priceOf(id) {
+  var r = priceRec(id);
+  if (!r || r.price === null || r.price === undefined || r.price === '') return null;
+  var v = parseFloat(r.price);
+  return isFinite(v) ? v : null;
+}
+
+function setPrice(id, val) {
+  var v = (val === '' || val === null || val === undefined) ? null : parseFloat(val);
+  if (v !== null && !isFinite(v)) v = null;
+  var old = S.prices[id] || { note: '' };
+  S.prices[id] = {
+    price: v,
+    at: v === null ? (old.at || null) : today(),
+    note: old.note || ''
+  };
+  save();
+}
+
+function bandById(id) {
+  var b = S.bands.filter(function (x) { return x.id === id; });
+  return b[0] || null;
+}
+
+function activeBand() { return bandById(S.activeBand) || S.bands[0]; }
+
+/* ---------- CSV ---------- */
+function csvCell(v) {
+  var s = String(v == null ? '' : v);
+  if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+  return s;
+}
+
+function download(name, text, mime) {
+  var blob = new Blob(['\ufeff' + text], { type: (mime || 'text/csv') + ';charset=utf-8' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function () {
+    URL.revokeObjectURL(a.href);
+    a.remove();
+  }, 500);
+}
+
+function exportCSV(name, rows) {
+  var txt = rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n');
+  download(name, txt, 'text/csv');
+  toast('تم تصدير ' + name);
+}
+
+function stamp() {
+  return today().replace(/-/g, '');
+}
+
+/* ---------- التبويبات ---------- */
+var TAB_TITLES = {
+  takeoff: 'جدول الكميات',
+  pricing: 'تحليل الأسعار',
+  library: 'مكتبة الأسعار',
+  help: 'طريقة الحساب'
+};
+
+function initTabs() {
+  all('#tabs button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = b.getAttribute('data-tab');
+      all('#tabs button').forEach(function (x) { x.classList.toggle('active', x === b); });
+      all('.tab-panel').forEach(function (p) { p.classList.toggle('active', p.id === 'panel-' + t); });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      var pt = $('printTitle'), pm = $('printMeta');
+      if (pt) pt.textContent = 'M.Samy AI — ' + (TAB_TITLES[t] || '');
+      if (pm) pm.textContent = 'تاريخ الطباعة: ' + today();
+    });
+  });
+}
+
+/* ---------- الطباعة ---------- */
+function printTab() {
+  var t = document.querySelector('.tab-panel.active');
+  var id = t ? t.id.replace('panel-', '') : 'takeoff';
+  $('printTitle').textContent = 'M.Samy AI — ' + (TAB_TITLES[id] || '');
+  $('printMeta').textContent = 'تاريخ الطباعة: ' + today() + ' — البيانات محفوظة محلياً على الجهاز';
+  window.print();
+}
+
+function initPrint() {
+  window.addEventListener('beforeprint', function () {
+    all('details.calc').forEach(function (d) {
+      if (!d.open) { d.setAttribute('data-was-closed', '1'); d.open = true; }
+    });
+  });
+  window.addEventListener('afterprint', function () {
+    all('details.calc[data-was-closed]').forEach(function (d) {
+      d.open = false;
+      d.removeAttribute('data-was-closed');
+    });
+  });
+}
+
+
+/* ---- 02-takeoff.js ---- */
+/* ===================== حصر الكميات ===================== */
+
+var RB = [];           /* جدول أسياخ الحديد */
+var RB_SEEDED = false;
+
+function stat(k, v, u, cls) {
+  return '<div class="stat' + (cls ? ' ' + cls : '') + '">' +
+    '<div class="k">' + k + '</div>' +
+    '<div class="v">' + v + (u ? '<u>' + u + '</u>' : '') + '</div></div>';
+}
+
+function stats(el, arr) {
+  el.innerHTML = arr.map(function (a) { return stat(a[0], a[1], a[2], a[3]); }).join('');
+}
+
+/* ---------- خرسانة ---------- */
+function ccData() {
+  var t = $('cc-type').value;
+  var cfg = CONCRETE[t];
+  var n = num($('cc-n')), a = num($('cc-a')), b = num($('cc-b')), c = num($('cc-c'));
+  var ratio = num($('cc-ratio'));
+  var per = a * b * c;
+  var tot = per * n;
+  return { t: t, cfg: cfg, n: n, a: a, b: b, c: c, ratio: ratio,
+           per: per, tot: tot, tons: tot * ratio / 1000 };
+}
+
+function ccRender() {
+  var d = ccData();
+  stats($('cc-out'), [
+    ['حجم العنصر الواحد', fmt(d.per, 3), 'م³'],
+    ['إجمالي الخرسانة', fmt(d.tot, 3), 'م³', 'hi'],
+    ['نسبة التسليح', fmt(d.ratio, 0), 'كجم/م³'],
+    ['وزن الحديد التقديري', fmt(d.tons, 3), 'طن', 'hi']
+  ]);
+}
+
+function ccTypeChange() {
+  var cfg = CONCRETE[$('cc-type').value];
+  $('cc-l1').textContent = cfg.d[0];
+  $('cc-l2').textContent = cfg.d[1];
+  $('cc-l3').textContent = cfg.d[2];
+  $('cc-ratio').value = cfg.ratio;
+  ccRender();
+}
+
+function ccAdd() {
+  var d = ccData();
+  if (!(d.tot > 0)) { toast('أدخل الأبعاد الأول'); return; }
+  var dims = [d.a, d.b, d.c].map(function (x) { return fmt(x, 2); }).join(' × ');
+  addBoqLine({
+    desc: 'خرسانة ' + d.cfg.label,
+    unit: 'م³',
+    qty: d.tot,
+    note: d.n + ' × (' + dims + ') = ' + fmt(d.tot, 3) + ' م³'
+  });
+  if (d.ratio > 0 && d.tons > 0) {
+    addBoqLine({
+      desc: 'حديد تسليح تقديري — ' + d.cfg.label,
+      unit: 'طن',
+      qty: d.tons,
+      note: fmt(d.tot, 3) + ' م³ × ' + fmt(d.ratio, 0) + ' كجم/م³ ÷ 1000 = ' + fmt(d.tons, 3) + ' طن'
+    });
+  }
+  toast('تمت إضافة ' + d.cfg.label);
+}
+
+/* ---------- حديد ---------- */
+function rbSeed() {
+  if (RB_SEEDED) return;
+  RB_SEEDED = true;
+  RB = [{ d: 16, n: 0, len: 12 }, { d: 12, n: 0, len: 12 }, { d: 8, n: 0, len: 12 }];
+}
+
+function rbRender() {
+  var body = $('rb-rows');
+  if (!RB.length) {
+    body.innerHTML = '<tr><td colspan="6" class="empty">مفيش سطور. اضغط «+ سطر».</td></tr>';
+  } else {
+    body.innerHTML = RB.map(function (r, i) {
+      var wpm = r.d * r.d / 162;
+      var w = r.n * r.len * wpm;
+      var opts = DIAS.map(function (d) {
+        return '<option value="' + d + '"' + (d === r.d ? ' selected' : '') + '>' + d + ' مم</option>';
+      }).join('');
+      return '<tr>' +
+        '<td><select data-i="' + i + '" data-k="d">' + opts + '</select></td>' +
+        '<td><input type="number" min="0" step="1" inputmode="numeric" data-i="' + i + '" data-k="n" value="' + (r.n || '') + '"></td>' +
+        '<td><input type="number" min="0" step="0.5" inputmode="decimal" data-i="' + i + '" data-k="len" value="' + (r.len || '') + '"></td>' +
+        '<td class="num">' + fmt(wpm, 3) + '</td>' +
+        '<td class="num">' + fmt(w, 2) + '</td>' +
+        '<td class="c"><button class="hbtn" data-del="' + i + '">×</button></td>' +
+        '</tr>';
+    }).join('');
+  }
+  rbSummary();
+}
+
+function rbGroups() {
+  var g = {};
+  RB.forEach(function (r) {
+    if (!(r.n > 0) || !(r.len > 0) || !(r.d > 0)) return;
+    var wpm = r.d * r.d / 162;
+    var x = g[r.d] || (g[r.d] = { d: r.d, bars: 0, len: 0, kg: 0, wpm: wpm });
+    x.bars += r.n;
+    x.len += r.n * r.len;
+    x.kg += r.n * r.len * wpm;
+  });
+  return Object.keys(g).map(function (k) { return g[k]; })
+    .sort(function (a, b) { return b.d - a.d; });
+}
+
+function rbSummary() {
+  var g = rbGroups();
+  if (!g.length) {
+    $('rb-out').innerHTML = '<div class="kv">اكتب عدد الأسياخ والطول، والإجماليات هتظهر هنا وفي جدول الكميات.</div>';
+    return;
+  }
+  var totKg = 0;
+  var rows = g.map(function (x) {
+    totKg += x.kg;
+    return '<tr><td class="num">' + x.d + '</td><td class="num">' + fmt(x.bars, 0) + '</td>' +
+      '<td class="num">' + fmt(x.len, 2) + '</td><td class="num">' + fmt(x.wpm, 3) + '</td>' +
+      '<td class="num">' + fmt(x.kg, 2) + '</td><td class="num">' + Math.ceil(x.len / 12) + '</td></tr>';
+  }).join('');
+  $('rb-out').innerHTML =
+    '<div class="table-wrap"><table class="min"><thead><tr>' +
+    '<th class="num">القطر (مم)</th><th class="num">عدد الأسياخ</th><th class="num">الطول الكلي (م)</th>' +
+    '<th class="num">وزن المتر</th><th class="num">الوزن (كجم)</th><th class="num">أسياخ 12 م</th>' +
+    '</tr></thead><tbody>' + rows + '</tbody>' +
+    '<tfoot><tr><td colspan="4">الإجمالي</td><td class="num">' + fmt(totKg, 2) + '</td>' +
+    '<td class="num">' + fmt(totKg / 1000, 3) + ' طن</td></tr></tfoot></table></div>';
+}
+
+function rbAdd() {
+  var g = rbGroups();
+  if (!g.length) { toast('أدخل عدد وطول الأسياخ'); return; }
+  g.forEach(function (x) {
+    addBoqLine({
+      desc: 'حديد تسليح قطر ' + x.d + ' مم',
+      unit: 'طن',
+      qty: x.kg / 1000,
+      note: x.bars + ' سيخ × ' + fmt(x.len / x.bars, 2) + ' م = ' + fmt(x.len, 2) + ' م.ط × ' +
+            fmt(x.wpm, 3) + ' كجم/م = ' + fmt(x.kg, 1) + ' كجم (أسياخ 12 م: ' + Math.ceil(x.len / 12) + ')'
+    });
+  });
+  toast('تمت إضافة ' + g.length + ' سطر حديد');
+}
+
+/* ---------- مباني ---------- */
+function msUnitLabel() {
+  var t = $('ms-type').value;
+  if (t === 'block') return 'بلوك';
+  if (t === 'brick') return 'طوب';
+  return 'وحدات';
+}
+
+function msData() {
+  var bl = num($('ms-bl')) / 100, bh = num($('ms-bh')) / 100, bt = num($('ms-bt')) / 100;
+  var th = num($('ms-thick')) / 100, j = num($('ms-joint')) / 100;
+  var waste = num($('ms-waste')) / 100;
+  var gross = num($('ms-len')) * num($('ms-h')) * num($('ms-n'));
+  var area = Math.max(0, gross - num($('ms-open')));
+  var unitArea = (bl + j) * (bh + j);
+  var blocksNominal = unitArea > 0 ? area / unitArea : 0;
+  var blocks = Math.ceil(blocksNominal * (1 + waste));
+  var wallVol = area * th;
+  var unitVol = bl * bh * bt;
+  var mortar = Math.max(0, wallVol - blocksNominal * unitVol);
+  var cement = mortar * num($('ms-cf'));
+  return { bl: bl, bh: bh, bt: bt, th: th, j: j, waste: waste, area: area, gross: gross,
+           unitArea: unitArea, blocksNominal: blocksNominal, blocks: blocks,
+           wallVol: wallVol, mortar: mortar, cement: cement };
+}
+
+function msRender() {
+  var d = msData();
+  stats($('ms-out'), [
+    ['المساحة الصافية', fmt(d.area, 2), 'م²'],
+    ['حجم الحائط', fmt(d.wallVol, 3), 'م³'],
+    ['عدد ' + msUnitLabel() + ' (بالهالك)', fmt(d.blocks, 0), 'وحدة', 'hi'],
+    ['حجم المونة', fmt(d.mortar, 3), 'م³'],
+    ['أسمنت المونة', fmt(d.cement, 2), 'شيكارة']
+  ]);
+}
+
+function msTypeChange() {
+  var t = $('ms-type').value;
+  if (t === 'block') { $('ms-bl').value = 40; $('ms-bh').value = 20; $('ms-bt').value = 20; $('ms-thick').value = 20; }
+  if (t === 'brick') { $('ms-bl').value = 25; $('ms-bh').value = 12; $('ms-bt').value = 6; $('ms-thick').value = 12; }
+  msRender();
+}
+
+function msAdd() {
+  var d = msData();
+  if (!(d.area > 0)) { toast('أدخل الطول والارتفاع'); return; }
+  addBoqLine({
+    desc: 'مباني ' + msUnitLabel() + ' سمك ' + fmt(d.th * 100, 0) + ' سم',
+    unit: 'م²',
+    qty: d.area,
+    note: 'مساحة صافية ' + fmt(d.area, 2) + ' م² (خصم ' + fmt(num($('ms-open')), 2) + ' م²) — ' +
+          d.blocks + ' ' + msUnitLabel() + ' — مونة ' + fmt(d.mortar, 3) + ' م³ — أسمنت ' +
+          fmt(d.cement, 2) + ' شيكارة'
+  });
+  toast('تمت إضافة المباني');
+}
+
+/* ---------- محارة ---------- */
+function plData() {
+  var gross = num($('pl-len')) * num($('pl-h')) * num($('pl-n'));
+  var area = Math.max(0, gross - num($('pl-open')));
+  var thick = num($('pl-thick')) / 100;
+  var mortar = area * thick;
+  return { area: area, thick: thick, mortar: mortar,
+           cement: mortar * num($('pl-cf')), sand: mortar * num($('pl-sf')) };
+}
+
+function plRender() {
+  var d = plData();
+  stats($('pl-out'), [
+    ['المساحة', fmt(d.area, 2), 'م²', 'hi'],
+    ['سمك المحارة', fmt(d.thick * 100, 1), 'سم'],
+    ['حجم المونة', fmt(d.mortar, 3), 'م³'],
+    ['أسمنت', fmt(d.cement, 2), 'شيكارة'],
+    ['رمل', fmt(d.sand, 2), 'م³']
+  ]);
+}
+
+function plAdd() {
+  var d = plData();
+  if (!(d.area > 0)) { toast('أدخل الطول والارتفاع'); return; }
+  addBoqLine({
+    desc: 'محارة أسمنتية سمك ' + fmt(d.thick * 100, 1) + ' سم',
+    unit: 'م²',
+    qty: d.area,
+    note: fmt(d.area, 2) + ' م² × ' + fmt(d.thick * 100, 1) + ' سم = ' + fmt(d.mortar, 3) +
+          ' م³ مونة — أسمنت ' + fmt(d.cement, 1) + ' شيكارة — رمل ' + fmt(d.sand, 2) + ' م³'
+  });
+  toast('تمت إضافة المحارة');
+}
+
+/* ---------- دهانات ---------- */
+function ptData() {
+  var gross = num($('pt-len')) * num($('pt-h')) * num($('pt-n'));
+  var area = Math.max(0, gross - num($('pt-open')));
+  var coats = Math.max(1, num($('pt-coats')));
+  var cov = num($('pt-cov'));
+  var waste = num($('pt-waste')) / 100;
+  var litres = cov > 0 ? (area * coats / cov) * (1 + waste) : 0;
+  return { area: area, coats: coats, cov: cov, litres: litres,
+           putty: area * num($('pt-putty')) };
+}
+
+function ptRender() {
+  var d = ptData();
+  stats($('pt-out'), [
+    ['المساحة', fmt(d.area, 2), 'م²', 'hi'],
+    ['عدد الأوشة', fmt(d.coats, 0), 'وش'],
+    ['دهان مطلوب', fmt(d.litres, 2), 'لتر', 'hi'],
+    ['معجون', fmt(d.putty, 1), 'كجم']
+  ]);
+}
+
+function ptAdd() {
+  var d = ptData();
+  if (!(d.area > 0)) { toast('أدخل الطول والارتفاع'); return; }
+  addBoqLine({
+    desc: 'دهان بلاستيك ' + fmt(d.coats, 0) + ' وش',
+    unit: 'م²',
+    qty: d.area,
+    note: fmt(d.area, 2) + ' م² × ' + fmt(d.coats, 0) + ' وش ÷ ' + fmt(d.cov, 1) + ' م²/لتر = ' +
+          fmt(d.litres, 2) + ' لتر (بالهالك) — معجون ' + fmt(d.putty, 1) + ' كجم'
+  });
+  toast('تمت إضافة الدهان');
+}
+
+/* ---------- بلاط ---------- */
+function tlData() {
+  var gross = num($('tl-len')) * num($('tl-w')) * num($('tl-n'));
+  var area = Math.max(0, gross - num($('tl-open')));
+  var tl = num($('tl-tl')) / 100, tw = num($('tl-tw')) / 100;
+  var tileArea = tl * tw;
+  var waste = num($('tl-waste')) / 100;
+  var pieces = tileArea > 0 ? Math.ceil(area / tileArea * (1 + waste)) : 0;
+  return { area: area, tileArea: tileArea, pieces: pieces,
+           adh: area * num($('tl-adh')), tl: tl * 100, tw: tw * 100 };
+}
+
+function tlRender() {
+  var d = tlData();
+  stats($('tl-out'), [
+    ['المساحة', fmt(d.area, 2), 'م²', 'hi'],
+    ['مساحة البلاطة', fmt(d.tileArea, 3), 'م²'],
+    ['عدد القطع (بالهالك)', fmt(d.pieces, 0), 'قطعة', 'hi'],
+    ['مادة لاصقة', fmt(d.adh, 1), 'كجم']
+  ]);
+}
+
+function tlAdd() {
+  var d = tlData();
+  if (!(d.area > 0)) { toast('أدخل الطول والعرض'); return; }
+  addBoqLine({
+    desc: 'سيراميك ' + fmt(d.tl, 0) + '×' + fmt(d.tw, 0) + ' سم',
+    unit: 'م²',
+    qty: d.area,
+    note: fmt(d.area, 2) + ' م² ÷ ' + fmt(d.tileArea, 4) + ' م² للبلاطة × (1+' +
+          fmt(num($('tl-waste')), 0) + '%) = ' + d.pieces + ' قطعة — لاصق ' + fmt(d.adh, 1) + ' كجم'
+  });
+  toast('تمت إضافة السيراميك');
+}
+
+/* ---------- جدول الكميات ---------- */
+function addBoqLine(o) {
+  S.boq.push({
+    id: uid('boq'),
+    desc: o.desc,
+    unit: o.unit,
+    qty: o.qty,
+    note: o.note,
+    at: today()
+  });
+  save();
+  renderBoq();
+}
+
+function renderBoq() {
+  var body = $('boq-body');
+  if (!S.boq.length) {
+    body.innerHTML = '<tr><td colspan="6" class="empty">لسه مفيش سطور. احسب أي بند فوق واضغط «أضف إلى جدول الكميات».</td></tr>';
+    $('boq-foot').textContent = 'لسه مفيش سطور.';
+    $('boq-count').textContent = '0 سطر';
+    return;
+  }
+  body.innerHTML = S.boq.map(function (r, i) {
+    return '<tr>' +
+      '<td class="c idx" data-label="م">' + (i + 1) + '</td>' +
+      '<td class="rdesc" data-label="">' + esc(r.desc) + '</td>' +
+      '<td data-label="الوحدة">' + esc(r.unit) + '</td>' +
+      '<td class="num" data-label="الكمية">' + fmtQ(r.qty) + '</td>' +
+      '<td class="mono wide" data-label="مصدر الرقم">' + esc(r.note) + '</td>' +
+      '<td class="c no-print act" data-label=""><button class="hbtn" data-boqdel="' + r.id + '">حذف</button></td>' +
+      '</tr>';
+  }).join('');
+
+  var byUnit = {};
+  S.boq.forEach(function (r) {
+    byUnit[r.unit] = (byUnit[r.unit] || 0) + r.qty;
+  });
+  var chips = Object.keys(byUnit).map(function (u) {
+    return '<span class="chip">' + fmt(byUnit[u], 2) + ' ' + esc(u) + '</span>';
+  }).join(' ');
+  $('boq-count').textContent = S.boq.length + ' سطر';
+  $('boq-foot').innerHTML = 'إجماليات بالوحدات: ' + chips;
+}
+
+function boqCSV() {
+  if (!S.boq.length) { toast('الجدول فاضي'); return; }
+  var rows = [['م', 'البند', 'الوحدة', 'الكمية', 'مصدر الرقم', 'تاريخ الإضافة']];
+  S.boq.forEach(function (r, i) {
+    rows.push([i + 1, r.desc, r.unit, (Math.round(r.qty * 1000) / 1000), r.note, r.at || '']);
+  });
+  exportCSV('جدول-الكميات-' + stamp() + '.csv', rows);
+}
+
+/* ---------- ربط الأحداث ---------- */
+function initTakeoff() {
+  rbSeed();
+
+  /* خرسانة */
+  $('cc-type').addEventListener('change', ccTypeChange);
+  ['cc-n', 'cc-a', 'cc-b', 'cc-c', 'cc-ratio'].forEach(function (id) {
+    $(id).addEventListener('input', ccRender);
+  });
+  $('cc-add').addEventListener('click', ccAdd);
+  ccTypeChange();
+
+  /* حديد */
+  $('rb-rows').addEventListener('input', function (e) {
+    var t = e.target;
+    if (!t.dataset || t.dataset.i === undefined) return;
+    var i = +t.dataset.i, k = t.dataset.k;
+    if (!RB[i]) return;
+    RB[i][k] = k === 'd' ? +t.value : num(t);
+    if (k === 'd') rbRender(); else rbSummary();
+  });
+  $('rb-rows').addEventListener('change', function (e) {
+    if (e.target.tagName === 'SELECT') rbRender();
+  });
+  $('rb-rows').addEventListener('click', function (e) {
+    var d = e.target.getAttribute && e.target.getAttribute('data-del');
+    if (d === null || d === undefined) return;
+    RB.splice(+d, 1);
+    rbRender();
+  });
+  $('rb-addrow').addEventListener('click', function () { RB.push({ d: 12, n: 0, len: 12 }); rbRender(); });
+  $('rb-clear').addEventListener('click', function () {
+    RB = [{ d: 16, n: 0, len: 12 }];
+    rbRender();
+  });
+  $('rb-add').addEventListener('click', rbAdd);
+  rbRender();
+
+  /* مباني */
+  $('ms-type').addEventListener('change', msTypeChange);
+  ['ms-bl', 'ms-bh', 'ms-bt', 'ms-thick', 'ms-joint', 'ms-waste', 'ms-cf',
+   'ms-len', 'ms-h', 'ms-n', 'ms-open'].forEach(function (id) {
+    $(id).addEventListener('input', msRender);
+  });
+  $('ms-add').addEventListener('click', msAdd);
+  msRender();
+
+  /* محارة */
+  ['pl-len', 'pl-h', 'pl-n', 'pl-open', 'pl-thick', 'pl-cf', 'pl-sf'].forEach(function (id) {
+    $(id).addEventListener('input', plRender);
+  });
+  $('pl-add').addEventListener('click', plAdd);
+  plRender();
+
+  /* دهانات */
+  ['pt-len', 'pt-h', 'pt-n', 'pt-open', 'pt-coats', 'pt-cov', 'pt-waste', 'pt-putty'].forEach(function (id) {
+    $(id).addEventListener('input', ptRender);
+  });
+  $('pt-add').addEventListener('click', ptAdd);
+  ptRender();
+
+  /* بلاط */
+  ['tl-len', 'tl-w', 'tl-n', 'tl-open', 'tl-tl', 'tl-tw', 'tl-waste', 'tl-adh'].forEach(function (id) {
+    $(id).addEventListener('input', tlRender);
+  });
+  $('tl-add').addEventListener('click', tlAdd);
+  tlRender();
+
+  /* الجدول */
+  $('boq-body').addEventListener('click', function (e) {
+    var id = e.target.getAttribute && e.target.getAttribute('data-boqdel');
+    if (!id) return;
+    S.boq = S.boq.filter(function (r) { return r.id !== id; });
+    save();
+    renderBoq();
+  });
+  $('boq-csv').addEventListener('click', boqCSV);
+  $('boq-print').addEventListener('click', printTab);
+  $('boq-clear').addEventListener('click', function () {
+    if (!S.boq.length) return;
+    if (!confirm('مسح كل سطور جدول الكميات؟')) return;
+    S.boq = [];
+    save();
+    renderBoq();
+    toast('تم مسح الجدول');
+  });
+  renderBoq();
+}
+
+
+/* ---- 03-pricing.js ---- */
+/* ===================== تحليل الأسعار ===================== */
+
+function bandQty(b) {
+  var q = S.qty[b.id];
+  return (q === undefined || q === null || q === '') ? 0 : +q;
+}
+
+function rowsTotal(rows) {
+  var s = 0, miss = 0;
+  rows.forEach(function (r) {
+    if (r.rate === null || r.rate === undefined || r.rate === '') { miss++; return; }
+    s += (r.qty || 0) * r.rate;
+  });
+  return { s: s, miss: miss };
+}
+
+function bandTotals(b) {
+  var matRows = [], matCost = 0, missMat = 0;
+  b.mat.forEach(function (r) {
+    var p = priceOf(r.matId);
+    var amt = (p === null) ? null : p * (r.rate || 0);
+    if (p === null) missMat++;
+    if (amt !== null) matCost += amt;
+    matRows.push({ matId: r.matId, mat: matById(r.matId), rate: r.rate, price: p, amt: amt });
+  });
+  var lab = rowsTotal(b.labour);
+  var eq = rowsTotal(b.equip);
+  var direct = matCost + lab.s + eq.s;
+  var oh = direct * (b.overhead || 0) / 100;
+  var totalCost = direct + oh;
+  var profit = totalCost * (b.profit || 0) / 100;
+  var preTax = totalCost + profit;
+  var tax = preTax * (b.tax || 0) / 100;
+  var unit = preTax + tax;
+  var qty = bandQty(b);
+  return {
+    matRows: matRows, matCost: matCost, missMat: missMat,
+    lab: lab, eq: eq, direct: direct, oh: oh, totalCost: totalCost,
+    profit: profit, preTax: preTax, tax: tax, unit: unit, qty: qty,
+    total: unit * qty,
+    missing: missMat + lab.miss + eq.miss
+  };
+}
+
+function priceTag(id) {
+  var p = priceOf(id);
+  if (p === null) return '<span class="tag miss">بدون سعر</span>';
+  var r = priceRec(id);
+  var d = daysSince(r.at);
+  var cls = (d !== null && d > 30) ? 'old' : 'ok';
+  var extra = (d !== null && d > 30) ? ' — قديم ' + d + ' يوم' : '';
+  return '<span class="tag ' + cls + '">' + esc(r.at || '') + extra + '</span>';
+}
+
+/* ---------- عرض البند ---------- */
+function renderBandPicker() {
+  var sel = $('band-select');
+  sel.innerHTML = S.bands.map(function (b) {
+    return '<option value="' + b.id + '"' + (b.id === S.activeBand ? ' selected' : '') + '>' +
+      esc(b.name) + ' — ' + esc(b.unit) + '</option>';
+  }).join('');
+  var b = activeBand();
+  $('band-name').value = b.name;
+  $('band-unit').value = b.unit;
+  $('band-qty').value = bandQty(b) || '';
+}
+
+function renderMaterials(b) {
+  var body = $('pm-body');
+  if (!b.mat.length) {
+    body.innerHTML = '<tr><td colspan="7" class="empty">مفيش مواد في البند. اختار مادة من تحت واضغط «أضف مادة للبند».</td></tr>';
+  } else {
+    body.innerHTML = b.mat.map(function (r, i) {
+      var m = matById(r.matId) || { name: '(مادة محذوفة)', unit: '—' };
+      var p = priceOf(r.matId);
+      var amt = (p === null) ? null : p * (r.rate || 0);
+      return '<tr>' +
+        '<td class="rname" data-label="">' + esc(m.name) + '</td>' +
+        '<td data-label="الوحدة">' + esc(m.unit) + '</td>' +
+        '<td data-label="معدل الاستهلاك"><input type="number" min="0" step="0.01" inputmode="decimal" data-mrate="' + i + '" value="' + (r.rate === 0 ? '0' : (r.rate || '')) + '"></td>' +
+        '<td data-label="سعر الوحدة"><input type="number" min="0" step="0.01" inputmode="decimal" class="' + (p === null ? 'missing' : '') + '" data-mprice="' + esc(r.matId) + '" value="' + (p === null ? '' : p) + '" placeholder="أدخل السعر"></td>' +
+        '<td data-label="تاريخ السعر">' + priceTag(r.matId) + '</td>' +
+        '<td class="num" data-label="القيمة">' + (amt === null ? '—' : fmt(amt, 2)) + '</td>' +
+        '<td class="c no-print act" data-label=""><button class="hbtn" data-mdel="' + i + '">حذف</button></td>' +
+        '</tr>';
+    }).join('');
+  }
+
+  var sel = $('pm-addsel');
+  var used = b.mat.map(function (r) { return r.matId; });
+  var avail = allMats().filter(function (m) { return used.indexOf(m.id) === -1; });
+  sel.innerHTML = avail.map(function (m) {
+    return '<option value="' + m.id + '">' + esc(m.name) + ' (' + esc(m.unit) + ')</option>';
+  }).join('') || '<option value="">كل المواد مضافة</option>';
+  $('pm-note').textContent = b.mat.length + ' مادة — المعدلات افتراضية قابلة للتعديل';
+}
+
+function renderLabourEquip(b, kind, bodyId) {
+  var rows = b[kind];
+  var body = $(bodyId);
+  if (!rows.length) {
+    body.innerHTML = '<tr><td colspan="6" class="empty">مفيش سطور.</td></tr>';
+    return;
+  }
+  body.innerHTML = rows.map(function (r, i) {
+    var amt = (r.rate === null || r.rate === undefined || r.rate === '') ? null : (r.qty || 0) * r.rate;
+    return '<tr>' +
+      '<td class="rdesc" data-label="الوصف"><input type="text" data-le="' + kind + '" data-i="' + i + '" data-k="desc" value="' + esc(r.desc) + '"></td>' +
+      '<td data-label="الوحدة"><input type="text" data-le="' + kind + '" data-i="' + i + '" data-k="unit" value="' + esc(r.unit) + '"></td>' +
+      '<td data-label="العدد"><input type="number" min="0" step="0.1" inputmode="decimal" data-le="' + kind + '" data-i="' + i + '" data-k="qty" value="' + (r.qty || '') + '"></td>' +
+      '<td data-label="السعر"><input type="number" min="0" step="0.01" inputmode="decimal" class="' + (amt === null ? 'missing' : '') + '" data-le="' + kind + '" data-i="' + i + '" data-k="rate" value="' + (r.rate === null || r.rate === undefined ? '' : r.rate) + '" placeholder="أدخل السعر"></td>' +
+      '<td class="num" data-label="القيمة">' + (amt === null ? '—' : fmt(amt, 2)) + '</td>' +
+      '<td class="c no-print act" data-label=""><button class="hbtn" data-ledel="' + kind + '" data-i="' + i + '">حذف</button></td>' +
+      '</tr>';
+  }).join('');
+}
+
+function wline(label, val, cls) {
+  return '<div class="wline ' + (cls || '') + '"><span>' + label + '</span><span>' + val + '</span></div>';
+}
+
+function renderWorking(b, t) {
+  var h = '';
+  h += '<h4>١) المواد</h4>';
+  if (!t.matRows.length) {
+    h += wline('مفيش مواد في البند', '0.00');
+  } else {
+    t.matRows.forEach(function (r) {
+      var m = r.mat || { name: '—', unit: '' };
+      var lbl = esc(m.name) + ' — ' + fmt(r.rate || 0, 2) + ' ' + esc(m.unit) + ' × ' +
+                (r.price === null ? '<span class="tag miss">بدون سعر</span>' : fmt(r.price, 2) + ' ج.م');
+      h += wline(lbl, r.amt === null ? '—' : fmt(r.amt, 2));
+    });
+  }
+  h += wline('إجمالي المواد', fmt(t.matCost, 2), 'sub');
+
+  h += '<h4 style="margin-top:12px">٢) المصنعية</h4>';
+  if (!b.labour.length) h += wline('مفيش سطور مصنعية', '0.00');
+  b.labour.forEach(function (r) {
+    var amt = (r.rate === null || r.rate === undefined || r.rate === '') ? null : (r.qty || 0) * r.rate;
+    h += wline(esc(r.desc) + ' — ' + fmt(r.qty || 0, 2) + ' ' + esc(r.unit) + ' × ' +
+      (amt === null ? '<span class="tag miss">بدون سعر</span>' : fmt(r.rate, 2) + ' ج.م'),
+      amt === null ? '—' : fmt(amt, 2));
+  });
+  h += wline('إجمالي المصنعية', fmt(t.lab.s, 2), 'sub');
+
+  h += '<h4 style="margin-top:12px">٣) المعدات</h4>';
+  if (!b.equip.length) h += wline('مفيش سطور معدات', '0.00');
+  b.equip.forEach(function (r) {
+    var amt = (r.rate === null || r.rate === undefined || r.rate === '') ? null : (r.qty || 0) * r.rate;
+    h += wline(esc(r.desc) + ' — ' + fmt(r.qty || 0, 2) + ' ' + esc(r.unit) + ' × ' +
+      (amt === null ? '<span class="tag miss">بدون سعر</span>' : fmt(r.rate, 2) + ' ج.م'),
+      amt === null ? '—' : fmt(amt, 2));
+  });
+  h += wline('إجمالي المعدات', fmt(t.eq.s, 2), 'sub');
+
+  h += '<h4 style="margin-top:12px">٤) التجميع</h4>';
+  h += wline('التكلفة المباشرة (مواد + مصنعية + معدات)', fmt(t.direct, 2));
+  h += wline('مصاريف غير مباشرة ' + fmt(b.overhead || 0, 1) + '%', fmt(t.oh, 2));
+  h += wline('إجمالي التكلفة', fmt(t.totalCost, 2));
+  h += wline('هامش ربح ' + fmt(b.profit || 0, 1) + '%', fmt(t.profit, 2));
+  h += wline('السعر قبل الضريبة', fmt(t.preTax, 2));
+  h += wline('ضريبة ' + fmt(b.tax || 0, 1) + '%', fmt(t.tax, 2));
+  h += wline('سعر الوحدة (' + esc(b.unit) + ')', fmt(t.unit, 2) + ' ج.م', 'tot big');
+  h += wline('إجمالي البند = ' + fmt(t.qty, 2) + ' ' + esc(b.unit) + ' × ' + fmt(t.unit, 2),
+    fmt(t.total, 2) + ' ج.م', 'tot');
+  $('pr-working').innerHTML = h;
+
+  stats($('pr-stats'), [
+    ['سعر الوحدة', fmt(t.unit, 2), 'ج.م/' + b.unit, 'hi'],
+    ['إجمالي البند', fmt(t.total, 2), 'ج.م', 'hi'],
+    ['التكلفة المباشرة', fmt(t.direct, 2), 'ج.م'],
+    ['حالة التسعير', t.missing ? t.missing + ' بند بدون سعر' : 'مكتمل',
+      '', t.missing ? 'warnbox' : '']
+  ]);
+
+  var pbn = $('pr-bandname');
+  if (pbn) pbn.textContent = b.name + ' (' + b.unit + ')';
+  $('pr-flag').innerHTML = t.missing
+    ? '<span class="tag miss">ناقص ' + t.missing + ' سعر</span>'
+    : '<span class="tag ok">الأسعار مكتملة</span>';
+}
+
+function renderSummary() {
+  var body = $('sum-body');
+  var total = 0, incomplete = 0;
+  body.innerHTML = S.bands.map(function (b, i) {
+    var t = bandTotals(b);
+    var ok = t.missing === 0 && t.unit > 0;
+    if (ok) total += t.total; else incomplete++;
+    return '<tr>' +
+      '<td class="c idx" data-label="م">' + (i + 1) + '</td>' +
+      '<td class="rname" data-label="">' + esc(b.name) + '</td>' +
+      '<td data-label="الوحدة">' + esc(b.unit) + '</td>' +
+      '<td class="num" data-label="سعر الوحدة">' + (t.missing ? '—' : fmt(t.unit, 2)) + '</td>' +
+      '<td class="num" data-label="الكمية">' + (t.qty ? fmt(t.qty, 2) : '—') + '</td>' +
+      '<td class="num" data-label="الإجمالي">' + (t.missing ? '—' : fmt(t.total, 2)) + '</td>' +
+      '<td data-label="الحالة">' + (t.missing ? '<span class="tag miss">ناقص ' + t.missing + '</span>'
+                          : (ok ? '<span class="tag ok">مكتمل</span>' : '<span class="tag date">بدون كمية</span>')) + '</td>' +
+      '</tr>';
+  }).join('');
+  $('sum-total').textContent = fmt(total, 2);
+  $('sum-foot').innerHTML = '<strong>الإجمالي (البنود المكتملة فقط): ' + fmt(total, 2) + ' ج.م</strong> — ' +
+    (incomplete
+      ? incomplete + ' بند مش مكتمل (أسعار أو كمية ناقصة) ومش داخل في الإجمالي.'
+      : 'كل البنود مكتملة. الإجمالي بيتحسب بسعر الوحدة × الكمية لكل بند.');
+}
+
+function renderPricing() {
+  var b = activeBand();
+  renderBandPicker();
+  renderMaterials(b);
+  renderLabourEquip(b, 'labour', 'lb-body');
+  renderLabourEquip(b, 'equip', 'eq-body');
+  $('pc-oh').value = b.overhead ? b.overhead : '';
+  $('pc-profit').value = b.profit ? b.profit : '';
+  $('pc-tax').value = b.tax ? b.tax : '';
+  var t = bandTotals(b);
+  renderWorking(b, t);
+  renderSummary();
+  save();
+}
+
+/* ---------- أحداث ---------- */
+function initPricing() {
+  $('band-select').addEventListener('change', function () {
+    S.activeBand = this.value;
+    renderPricing();
+  });
+
+  $('band-name').addEventListener('change', function () {
+    activeBand().name = this.value.trim() || 'بند';
+    renderPricing();
+  });
+  $('band-unit').addEventListener('change', function () {
+    activeBand().unit = this.value.trim() || 'م²';
+    renderPricing();
+  });
+  $('band-qty').addEventListener('input', function () {
+    S.qty[activeBand().id] = num(this);
+    renderSummary();
+    var b = activeBand();
+    renderWorking(b, bandTotals(b));
+    save();
+  });
+
+  $('band-new').addEventListener('click', function () {
+    var name = $('newband-name').value.trim();
+    if (!name) { toast('اكتب اسم البند'); return; }
+    var nb = normBand({ name: name, unit: $('newband-unit').value.trim() || 'م²', custom: true, mat: [], labour: [], equip: [] });
+    S.bands.push(nb);
+    S.activeBand = nb.id;
+    $('newband-name').value = '';
+    $('newband-unit').value = '';
+    renderPricing();
+    toast('تمت إضافة البند');
+  });
+
+  $('band-del').addEventListener('click', function () {
+    if (S.bands.length <= 1) { toast('لازم يفضل بند واحد على الأقل'); return; }
+    var b = activeBand();
+    if (!confirm('حذف البند «' + b.name + '»؟')) return;
+    S.bands = S.bands.filter(function (x) { return x.id !== b.id; });
+    delete S.qty[b.id];
+    S.activeBand = S.bands[0].id;
+    renderPricing();
+    toast('تم حذف البند');
+  });
+
+  /* المواد */
+  $('pm-body').addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.dataset.mprice) {
+      setPrice(t.dataset.mprice, t.value === '' ? null : t.value);
+      renderPricing();
+      return;
+    }
+    if (t.dataset.mrate !== undefined && t.dataset.mrate !== '') {
+      var i = +t.dataset.mrate;
+      activeBand().mat[i].rate = num(t);
+      renderPricing();
+    }
+  });
+  $('pm-body').addEventListener('click', function (e) {
+    var i = e.target.getAttribute && e.target.getAttribute('data-mdel');
+    if (i === null || i === undefined) return;
+    activeBand().mat.splice(+i, 1);
+    renderPricing();
+  });
+  $('pm-addbtn').addEventListener('click', function () {
+    var id = $('pm-addsel').value;
+    if (!id) return;
+    activeBand().mat.push({ matId: id, rate: 0 });
+    renderPricing();
+  });
+
+  /* المصنعية والمعدات */
+  ['lb-body', 'eq-body'].forEach(function (bodyId) {
+    $(bodyId).addEventListener('change', function (e) {
+      var t = e.target;
+      var kind = t.dataset.le;
+      if (!kind) return;
+      var i = +t.dataset.i, k = t.dataset.k;
+      var row = activeBand()[kind][i];
+      if (!row) return;
+      if (k === 'desc' || k === 'unit') row[k] = t.value;
+      else if (k === 'qty') row.qty = num(t);
+      else row.rate = (t.value === '') ? null : num(t);
+      renderPricing();
+    });
+    $(bodyId).addEventListener('click', function (e) {
+      var kind = e.target.getAttribute && e.target.getAttribute('data-ledel');
+      if (!kind) return;
+      activeBand()[kind].splice(+e.target.getAttribute('data-i'), 1);
+      renderPricing();
+    });
+  });
+
+  $('lb-add').addEventListener('click', function () {
+    activeBand().labour.push({ desc: 'مصنعية', unit: activeBand().unit, qty: 1, rate: null });
+    renderPricing();
+  });
+  $('eq-add').addEventListener('click', function () {
+    activeBand().equip.push({ desc: 'معدة', unit: activeBand().unit, qty: 1, rate: null });
+    renderPricing();
+  });
+
+  /* النسب */
+  [['pc-oh', 'overhead'], ['pc-profit', 'profit'], ['pc-tax', 'tax']].forEach(function (p) {
+    $(p[0]).addEventListener('input', function () {
+      activeBand()[p[1]] = num(this);
+      var b = activeBand();
+      renderWorking(b, bandTotals(b));
+      renderSummary();
+      save();
+    });
+  });
+
+  /* تصدير وطباعة */
+  $('sum-csv').addEventListener('click', function () {
+    var rows = [['م', 'البند', 'الوحدة', 'سعر الوحدة', 'الكمية', 'الإجمالي', 'الحالة']];
+    S.bands.forEach(function (b, i) {
+      var t = bandTotals(b);
+      rows.push([i + 1, b.name, b.unit, t.missing ? '' : t.unit.toFixed(2),
+        t.qty || '', t.missing ? '' : t.total.toFixed(2), t.missing ? 'ناقص ' + t.missing : 'مكتمل']);
+    });
+    exportCSV('ملخص-الأسعار-' + stamp() + '.csv', rows);
+  });
+  $('sum-print').addEventListener('click', printTab);
+
+  $('band-csv').addEventListener('click', function () {
+    var b = activeBand();
+    var t = bandTotals(b);
+    var rows = [['تحليل سعر: ' + b.name + ' (' + b.unit + ')'], [''],
+      ['المواد'], ['المادة', 'الوحدة', 'معدل الاستهلاك', 'سعر الوحدة', 'تاريخ السعر', 'القيمة']];
+    t.matRows.forEach(function (r) {
+      var m = r.mat || { name: '', unit: '' };
+      rows.push([m.name, m.unit, r.rate || 0, r.price === null ? '' : r.price,
+        (priceRec(r.matId) || {}).at || '', r.amt === null ? '' : r.amt.toFixed(2)]);
+    });
+    rows.push(['إجمالي المواد', '', '', '', '', t.matCost.toFixed(2)], ['']);
+    rows.push(['المصنعية'], ['الوصف', 'الوحدة', 'العدد', 'السعر', '', 'القيمة']);
+    b.labour.forEach(function (r) {
+      var amt = (r.rate === null || r.rate === undefined) ? '' : ((r.qty || 0) * r.rate).toFixed(2);
+      rows.push([r.desc, r.unit, r.qty || 0, r.rate === null ? '' : r.rate, '', amt]);
+    });
+    rows.push(['إجمالي المصنعية', '', '', '', '', t.lab.s.toFixed(2)], ['']);
+    rows.push(['المعدات'], ['الوصف', 'الوحدة', 'العدد', 'السعر', '', 'القيمة']);
+    b.equip.forEach(function (r) {
+      var amt = (r.rate === null || r.rate === undefined) ? '' : ((r.qty || 0) * r.rate).toFixed(2);
+      rows.push([r.desc, r.unit, r.qty || 0, r.rate === null ? '' : r.rate, '', amt]);
+    });
+    rows.push(['إجمالي المعدات', '', '', '', '', t.eq.s.toFixed(2)], ['']);
+    rows.push(['التكلفة المباشرة', '', '', '', '', t.direct.toFixed(2)]);
+    rows.push(['مصاريف غير مباشرة %', b.overhead || 0, '', '', '', t.oh.toFixed(2)]);
+    rows.push(['إجمالي التكلفة', '', '', '', '', t.totalCost.toFixed(2)]);
+    rows.push(['هامش ربح %', b.profit || 0, '', '', '', t.profit.toFixed(2)]);
+    rows.push(['السعر قبل الضريبة', '', '', '', '', t.preTax.toFixed(2)]);
+    rows.push(['ضريبة %', b.tax || 0, '', '', '', t.tax.toFixed(2)]);
+    rows.push(['سعر الوحدة', '', '', '', '', t.unit.toFixed(2)]);
+    rows.push(['الكمية', t.qty || 0, '', '', '', '']);
+    rows.push(['إجمالي البند', '', '', '', '', t.total.toFixed(2)]);
+    exportCSV('تحليل-' + b.name.replace(/[\\/:*?"<>|]/g, '-') + '-' + stamp() + '.csv', rows);
+  });
+}
+
+
+/* ---- 04-library.js ---- */
+/* ===================== مكتبة الأسعار ===================== */
+
+function renderLibrary() {
+  var body = $('lib-body');
+  var mats = allMats();
+  var filled = 0;
+  body.innerHTML = mats.map(function (m) {
+    var p = priceOf(m.id);
+    if (p !== null) filled++;
+    var rec = priceRec(m.id) || {};
+    var custom = (S.customMats || []).some(function (x) { return x.id === m.id; });
+    return '<tr>' +
+      '<td class="rname" data-label="">' + esc(m.name) + (custom ? ' <span class="tag date">مضافة</span>' : '') + '</td>' +
+      '<td data-label="الوحدة">' + esc(m.unit) + '</td>' +
+      '<td data-label="السعر"><input type="number" min="0" step="0.01" inputmode="decimal" class="' + (p === null ? 'missing' : '') +
+        '" data-libprice="' + esc(m.id) + '" value="' + (p === null ? '' : p) + '" placeholder="أدخل السعر"></td>' +
+      '<td data-label="تاريخ السعر">' + (p === null ? '<span class="tag miss">بدون سعر</span>' : priceTag(m.id)) + '</td>' +
+      '<td data-label="ملاحظة"><input type="text" data-libnote="' + esc(m.id) + '" value="' + esc(rec.note || '') + '" placeholder="المورد / المصدر"></td>' +
+      '<td class="c no-print act" data-label="">' + (custom ? '<button class="hbtn" data-libdel="' + esc(m.id) + '">حذف</button>' : '') + '</td>' +
+      '</tr>';
+  }).join('');
+
+  $('lib-note').textContent = filled + ' من ' + mats.length + ' مادة ليهم سعر';
+
+  var sel = $('set-select');
+  if (!S.sets.length) {
+    sel.innerHTML = '<option value="">مفيش مجموعات محفوظة</option>';
+  } else {
+    sel.innerHTML = S.sets.map(function (s) {
+      var n = Object.keys(s.prices || {}).filter(function (k) {
+        var v = s.prices[k];
+        return v && v.price !== null && v.price !== undefined;
+      }).length;
+      return '<option value="' + s.id + '">' + esc(s.name) + ' — ' + esc(s.at || '') + ' — ' + n + ' سعر</option>';
+    }).join('');
+  }
+  $('set-meta').textContent = S.updatedAt ? 'آخر تعديل على البيانات: ' + fmtDate(S.updatedAt) : '';
+}
+
+function libPriceChange(e) {
+  var id = e.target.getAttribute('data-libprice');
+  if (!id) return;
+  setPrice(id, e.target.value === '' ? null : e.target.value);
+  renderLibrary();
+  renderPricing();
+}
+
+function initLibrary() {
+  $('lib-body').addEventListener('change', function (e) {
+    if (e.target.getAttribute('data-libprice')) { libPriceChange(e); return; }
+    var nid = e.target.getAttribute('data-libnote');
+    if (nid) {
+      if (!S.prices[nid]) S.prices[nid] = { price: null, at: null, note: '' };
+      S.prices[nid].note = e.target.value;
+      save();
+    }
+  });
+
+  $('lib-body').addEventListener('click', function (e) {
+    var id = e.target.getAttribute && e.target.getAttribute('data-libdel');
+    if (!id) return;
+    if (!confirm('حذف المادة من المكتبة؟')) return;
+    S.customMats = (S.customMats || []).filter(function (m) { return m.id !== id; });
+    delete S.prices[id];
+    S.bands.forEach(function (b) {
+      b.mat = b.mat.filter(function (r) { return r.matId !== id; });
+    });
+    save();
+    renderLibrary();
+    renderPricing();
+  });
+
+  $('lib-addbtn').addEventListener('click', function () {
+    var name = $('lib-addname').value.trim();
+    var unit = $('lib-addunit').value.trim() || 'عدد';
+    if (!name) { toast('اكتب اسم المادة'); return; }
+    S.customMats.push({ id: uid('mat'), name: name, unit: unit, cat: 'مضافة' });
+    $('lib-addname').value = '';
+    $('lib-addunit').value = '';
+    save();
+    renderLibrary();
+    toast('تمت إضافة المادة');
+  });
+
+  /* مجموعات الأسعار */
+  $('set-save').addEventListener('click', function () {
+    var name = $('set-name').value.trim();
+    if (!name) { toast('اكتب اسم المجموعة'); return; }
+    var n = Object.keys(S.prices).filter(function (k) {
+      return S.prices[k] && S.prices[k].price !== null && S.prices[k].price !== undefined;
+    }).length;
+    if (!n) { toast('مفيش أسعار محفوظة بعد'); return; }
+    S.sets.push({ id: uid('set'), name: name, at: today(), prices: clone(S.prices) });
+    $('set-name').value = '';
+    save();
+    renderLibrary();
+    toast('تم حفظ ' + n + ' سعر في «' + name + '»');
+  });
+
+  $('set-load').addEventListener('click', function () {
+    var id = $('set-select').value;
+    var s = S.sets.filter(function (x) { return x.id === id; })[0];
+    if (!s) { toast('اختار مجموعة'); return; }
+    if (!confirm('تحميل أسعار «' + s.name + '» (' + s.at + ')؟ الأسعار الحالية هتتغيّر.')) return;
+    S.prices = clone(s.prices);
+    save();
+    renderLibrary();
+    renderPricing();
+    toast('تم تحميل أسعار ' + s.at);
+  });
+
+  $('set-del').addEventListener('click', function () {
+    var id = $('set-select').value;
+    var s = S.sets.filter(function (x) { return x.id === id; })[0];
+    if (!s) return;
+    if (!confirm('حذف مجموعة «' + s.name + '»؟')) return;
+    S.sets = S.sets.filter(function (x) { return x.id !== id; });
+    save();
+    renderLibrary();
+  });
+
+  $('lib-csv').addEventListener('click', function () {
+    var rows = [['المادة', 'الوحدة', 'السعر (ج.م)', 'تاريخ السعر', 'ملاحظة']];
+    allMats().forEach(function (m) {
+      var p = priceOf(m.id);
+      var rec = priceRec(m.id) || {};
+      rows.push([m.name, m.unit, p === null ? '' : p, rec.at || '', rec.note || '']);
+    });
+    exportCSV('مكتبة-الأسعار-' + stamp() + '.csv', rows);
+  });
+  $('lib-print').addEventListener('click', printTab);
+
+  /* النسخ الاحتياطي */
+  $('backup-export').addEventListener('click', backupExport);
+  $('btnBackup').addEventListener('click', backupExport);
+  $('backup-import').addEventListener('change', function (e) {
+    var f = e.target.files && e.target.files[0];
+    if (!f) return;
+    var r = new FileReader();
+    r.onload = function () {
+      try {
+        var p = JSON.parse(String(r.result));
+        if (!p || !Array.isArray(p.bands)) throw new Error('bad');
+        if (!confirm('استيراد نسخة بتاريخ ' + (p.updatedAt ? new Date(p.updatedAt).toLocaleString('ar-EG') : 'غير معروف') + '؟ البيانات الحالية هتتستبدل.')) return;
+        try { localStorage.setItem(LS_KEY, JSON.stringify(p)); } catch (err) {}
+        load();
+        renderAll();
+        toast('تم استيراد النسخة');
+      } catch (err) {
+        toast('الملف مش نسخة صالحة');
+      }
+    };
+    r.readAsText(f);
+    e.target.value = '';
+  });
+}
+
+function backupExport() {
+  var txt = JSON.stringify(S, null, 2);
+  download('نسخة-M.Samy-AI-' + stamp() + '.json', txt, 'application/json');
+  toast('تم تنزيل النسخة');
+}
+
+/* ===================== التشغيل ===================== */
+function renderAll() {
+  renderBoq();
+  renderPricing();
+  renderLibrary();
+}
+
+function init() {
+  load();
+  initTabs();
+  initPrint();
+  initTakeoff();
+  initPricing();
+  initLibrary();
+  renderAll();
+
+  window.addEventListener('beforeunload', function () {
+    try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch (e) {}
+  });
+
+  setSaveState(S.updatedAt ? 'محفوظ ' + timeNow() : 'جاهز', false);
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
+</script>
+</body>
+</html>
